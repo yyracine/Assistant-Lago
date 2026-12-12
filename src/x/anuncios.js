@@ -4,7 +4,7 @@
 // licença vitalícia sem anúncios em até 10 computadores (não é versão Pro: só some o anúncio).
 // Servidor: plugin Xerife Vendas >= 1.14.0 (rotas /apoio/pix, /apoio/status, /apoio/chave com programa "Assistente Zeus"),
 // que também registra a venda na aba Vendas e no /painel.
-// Canais: x:ads:state, x:ads:pix, x:ads:status, x:ads:ativar, x:ads:click, x:ads:hover, x:ads:sair
+// Canais: x:ads:quadro, x:ads:state, x:ads:pix, x:ads:status, x:ads:ativar, x:ads:click, x:ads:hover, x:ads:sair
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto'); const os = require('os');
 const { execFile } = require('child_process');
 
@@ -52,6 +52,24 @@ module.exports = function registerAnuncios(c) {
     }
     estado.sem = true; avisar(); return d;
   }
+  // ---------- quadro quadrado das abas: só a partir do 2º dia de uso e no máximo 1 a cada 15 min (a faixa do rodapé não muda)
+  const INTERVALO_QUADRO = 15 * 60 * 1000;
+  const arqInicio = () => path.join(c.getPath('userData'), 'anuncios-inicio.json');
+  const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function dadosInicio() {
+    let d = null; try { d = JSON.parse(fs.readFileSync(arqInicio(), 'utf8')); } catch {}
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.primeiroDia || '')) { d = { primeiroDia: hoje(), ultimoQuadro: 0 }; salvarInicio(d); }
+    return d;
+  }
+  function salvarInicio(d) { try { fs.mkdirSync(path.dirname(arqInicio()), { recursive: true }); fs.writeFileSync(arqInicio(), JSON.stringify(d, null, 2)); } catch {} }
+  const quadroLiberado = () => process.env.ZEUS_QUADRO_JA === '1' || hoje() > dadosInicio().primeiroDia;
+  function pedirQuadro() {
+    if (estado.sem || !quadroLiberado()) return { ok: true, pode: false };
+    const d = dadosInicio(); const agora = Date.now();
+    if (agora - (Number(d.ultimoQuadro) || 0) < INTERVALO_QUADRO) return { ok: true, pode: false };
+    d.ultimoQuadro = agora; salvarInicio(d); return { ok: true, pode: true };
+  }
+
   function apagar() { try { fs.unlinkSync(arquivo()); } catch {} estado.sem = false; avisar(); }
 
   // ---------- site
@@ -83,7 +101,7 @@ module.exports = function registerAnuncios(c) {
   function avisar() { try { c.broadcast('x:ads:changed', publico()); } catch {} }
   function publico() {
     const d = ler();
-    return { ok: true, semAnuncios: !!estado.sem, chave: d ? d.chave : '', teste: !!(d && d.teste), simular: simular(), site: site(), formatos: Object.keys(FORMATOS), programa: PROGRAMA };
+    return { ok: true, semAnuncios: !!estado.sem, chave: d ? d.chave : '', teste: !!(d && d.teste), simular: simular(), site: site(), formatos: Object.keys(FORMATOS), programa: PROGRAMA, quadros: !estado.sem && quadroLiberado() };
   }
   async function conferir() {
     let d = ler();
@@ -127,6 +145,8 @@ module.exports = function registerAnuncios(c) {
   H('sair', async () => { apagar(); return { ok: true }; });
   // o clique no anúncio acontece dentro do quadro do patrocinador; a tela avisa para liberar a página que ele abrir
   H('click', async () => { estado.clicouEm = Date.now(); return { ok: true }; });
+  H('quadro', async () => pedirQuadro());
+  dadosInicio(); // marca o primeiro dia de uso já na primeira abertura
   H('hover', async ({ on }) => { estado.emCima = !!on; return { ok: true }; });
   // usado pelo main.js (setWindowOpenHandler): só abre o que o anúncio pedir se a pessoa clicou nele agora
   c.adsAllowOpen = () => { const ok = Date.now() - estado.clicouEm < 3000; if (ok) estado.clicouEm = 0; return ok; };

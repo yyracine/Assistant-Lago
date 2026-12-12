@@ -35,5 +35,12 @@ const get = (url, host) => new Promise((res, rej) => { const u = new URL(url); h
   s = await hs['x:ads:state'](); assert.strictEqual(s.semAnuncios, true); assert.ok(sent.some(([ch, p]) => ch === 'x:ads:changed' && p.semAnuncios)); ok('pagou → sem anúncios e a tela é avisada');
   await hs['x:ads:sair'](); s = await hs['x:ads:state'](); assert.strictEqual(s.semAnuncios, false); ok('apagar a chave traz os anúncios de volta');
   const bad = await hs['x:ads:ativar']({ chave: 'XRF-AAAA-BBBB-CCCC-DDDD' }); assert.strictEqual(bad.ok, false); const good = await hs['x:ads:ativar']({ chave: 'XRF-TEST-1111-2222-3333' }); assert.strictEqual(good.ok, true); ok('"Tenho uma chave" ativa e recusa chave errada');
+  s = await hs['x:ads:sair'](); s = await hs['x:ads:state'](); assert.strictEqual(s.quadros, false); assert.strictEqual((await hs['x:ads:quadro']()).pode, false); assert.strictEqual(s.semAnuncios, false); ok('1º dia: sem quadro quadrado (a faixa continua)');
+  const fi = path.join(ud, 'anuncios-inicio.json'); fs.writeFileSync(fi, JSON.stringify({ primeiroDia: '2000-01-01', ultimoQuadro: 0 }));
+  s = await hs['x:ads:state'](); assert.strictEqual(s.quadros, true); assert.strictEqual((await hs['x:ads:quadro']()).pode, true); assert.strictEqual((await hs['x:ads:quadro']()).pode, false); ok('2º dia: quadro aparece, mas só 1 vez a cada 15 min');
+  const rn = Date.now; Date.now = () => rn() + 16 * 60000; try { assert.strictEqual((await hs['x:ads:quadro']()).pode, true); } finally { Date.now = rn; } ok('depois de 15 min pode aparecer de novo');
+  await hs['x:ads:ativar']({ chave: 'XRF-TEST-1111-2222-3333' }); Date.now = () => rn() + 40 * 60000; try { assert.strictEqual((await hs['x:ads:quadro']()).pode, false); } finally { Date.now = rn; } ok('com a chave, nunca aparece quadro');
+  const rs = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'x', 'anuncios.js'), 'utf8'); const abas = JSON.parse(rs.match(/const ABAS = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
+  for (const proib of ['inicio', 'facil', 'familia', 'seguranca', 'ajustes']) assert.ok(!abas.includes(proib), proib); assert.ok(abas.length <= 6); ok('quadros de anúncio só em abas permitidas (nunca Início, Modo fácil, Família, Segurança, Ajustes)');
   console.log(`unit116: ${n} testes ok`);
 })().catch((e) => { console.error('FALHOU:', e); process.exit(1); });

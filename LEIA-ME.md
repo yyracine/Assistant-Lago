@@ -1,4 +1,4 @@
-# Zeus — Assistente de voz para Windows  (v1.16.0)
+# Zeus — Assistente de voz para Windows  (v1.16.1)
 Criado por **Xerife Tech** · https://www.youtube.com/@xerifetech
 
 ## Como gerar o .exe
@@ -12,6 +12,11 @@ Criado por **Xerife Tech** · https://www.youtube.com/@xerifetech
 3. Escolha microfone e alto-falante em Ajustes. Se algum modelo do Gemini não funcionar, use **Listar modelos** e escolha outro.
 4. Diga: "Oi Zeus, ..." / "Opa Zeus" / "Fala Zeus" / "E aí Zeus" / "Zeus, faça isso".
    Troque o nome quando quiser: "Zeus, muda seu nome para Atena" ou em Ajustes.
+
+## Novidades da 1.16.1
+- Além da faixa do rodapé, um quadro de anúncio (300x250) no **fim** das abas Info, Otimizar, Sistema, Programas, Internet e Manutenção. Ele só começa no **2º dia de uso**, aparece de vez em quando (no máximo 1 a cada 15 minutos, só quando a pessoa rola até o fim) e sai quando ela troca de aba. A faixa do rodapé continua igual.
+- Nunca há anúncio no Início/chat, Modo fácil, Família, Segurança ("É golpe?"), Ajustes nem na tela de pagamento. Nada de janela que abre sozinha.
+- Cada quadro tem "✕ Tirar anúncios", que abre a mesma oferta de R$ 7,99 (chave vitalícia, até 10 PCs). Com a chave, somem a faixa e todos os quadros.
 
 ## Novidades da 1.16.0
 - O Zeus continua **totalmente grátis**. Agora mostra um anúncio discreto dos patrocinadores no rodapé do painel (nunca abre janelas sozinho; só abre a página se você clicar no anúncio).

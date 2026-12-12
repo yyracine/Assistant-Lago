@@ -1,7 +1,7 @@
 {
   "name": "zeus-assistente",
   "productName": "Zeus",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "description": "Zeus - assistente de voz para Windows. Criado por Xerife Tech",
   "main": "main.js",
   "author": "Xerife Tech",

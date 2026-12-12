@@ -30,9 +30,44 @@
   }
   function desmontar() { if (bar) bar.remove(); bar = null; frame = null; fmtAtual = ''; const m = $('main'); if (m) m.classList.remove('has-ad'); }
   // clique dentro do anúncio: a janela perde o foco para o quadro → libera a página que o anúncio abrir (só nesse clique)
-  window.addEventListener('blur', () => setTimeout(() => { if (frame && document.activeElement === frame) { K.call('ads:click'); try { frame.blur(); } catch {} } }, 0));
-  let rzT = null; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(montar, 250); });
-  K.api.on('panel:mode', () => setTimeout(montar, 300));
+  window.addEventListener('blur', () => setTimeout(() => { const f = algumFrame(); if (f) { K.call('ads:click'); try { f.blur(); } catch {} } }, 0));
+  let rzT = null; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { montar(); inline(); }, 250); });
+  K.api.on('panel:mode', () => setTimeout(() => { montar(); inline(); }, 300));
+
+  // ---------- quadro quadrado no fim de algumas abas: só a partir do 2º dia de uso, de vez em quando
+  // (no máximo 1 a cada 15 min, quem decide é o x:ads:quadro), só quando a pessoa rola até o fim; sai quando ela troca de aba.
+  // Nunca no Início/chat, Modo fácil, Família, Segurança/"É golpe?", Ajustes nem na tela de pagamento. A faixa do rodapé não muda.
+  const ABAS = ['info', 'otimizar', 'sistema', 'programas', 'internet', 'manut'];
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver((ents) => {
+    for (const e of ents) { if (e.isIntersecting) carregarSlot(e.target); else if (e.target._fr && !e.target.parentElement.getClientRects().length) esvaziar(e.target); }
+  }, { threshold: 0.3 }) : null;
+  function fmtInline(sec) { const w = (sec && sec.clientWidth) || 0; return w >= 340 ? '300x250' : '320x50'; }
+  function esvaziar(slot) { slot._fr = null; slot._box.replaceChildren(); slot.classList.add('vazio'); }
+  async function carregarSlot(slot) {
+    if (st.semAnuncios || !st.quadros || !slot.isConnected || slot._fr || slot._pedindo) return;
+    slot._pedindo = true; let r = null; try { r = await K.call('ads:quadro'); } catch {} slot._pedindo = false;
+    if (!r || !r.pode || !slot.isConnected || !slot.getClientRects().length) return;
+    const fmt = fmtInline(slot.closest('.tab')); const [w, hh] = fmt.split('x').map(Number);
+    const fr = h('iframe', { class: 'adfr', title: 'Anúncio', width: String(w), height: String(hh), scrolling: 'no', referrerpolicy: 'no-referrer-when-downgrade' });
+    fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    fr.src = 'http://localhost:' + location.port + '/ad/' + fmt;
+    fr.addEventListener('mouseenter', () => K.call('ads:hover', { on: true })); fr.addEventListener('mouseleave', () => K.call('ads:hover', { on: false }));
+    slot._fr = fr; slot._box.style.cssText = `width:${w}px;height:${hh}px`; slot._box.replaceChildren(fr); slot.classList.remove('vazio');
+  }
+  function inline() {
+    for (const id of ABAS) {
+      const sec = document.getElementById('tab-' + id); if (!sec) continue;
+      let slot = sec.querySelector(':scope > .adinl');
+      if (st.semAnuncios || !st.quadros) { if (slot) { if (io) io.unobserve(slot); slot.remove(); } continue; }
+      if (!slot) {
+        slot = h('div', { class: 'adinl vazio' }, h('div', { class: 'adtop' }, h('span', { class: 'adlbl', text: 'Patrocinado' }), h('button', { class: 'adx', type: 'button', text: '✕ Tirar anúncios', title: 'Tirar os anúncios', onclick: abrirModal })));
+        slot._box = h('div', { class: 'adbox' }); slot.append(slot._box, h('div', { class: 'adnote', text: 'Os patrocinadores mantêm o Zeus grátis.' }));
+        sec.append(slot); if (io) io.observe(slot);
+      } else if (slot !== sec.lastElementChild && !slot._fr) sec.append(slot); // a aba montou conteúdo depois: o quadro continua no fim
+      if (slot._fr && !sec.getClientRects().length) esvaziar(slot);
+    }
+  }
+  const algumFrame = () => { const a = document.activeElement; return a && a.tagName === 'IFRAME' && a.classList.contains('adfr') ? a : null; };
 
   // ---------- janela "Tirar os anúncios"
   function fecharModal() { clearInterval(poll); poll = null; if (modal) modal.remove(); modal = null; }
@@ -94,8 +129,10 @@
       K.row(h('button', { type: 'button', text: '✕ Tirar os anúncios', onclick: abrirModal })));
   }
 
-  function aplicar(s) { if (s && s.ok) st = s; montar(); cartaoAjustes(); }
+  function aplicar(s) { if (s && s.ok) st = s; montar(); inline(); cartaoAjustes(); }
   K.on('ads:changed', aplicar);
-  K.whenReady(async () => { aplicar(await K.call('ads:state')); });
-  window.__zads = { abrir: abrirModal, estado: () => st, montar };
+  K.whenReady(async () => { aplicar(await K.call('ads:state')); setTimeout(inline, 1500); });
+  setInterval(async () => { if (!st.semAnuncios && !st.quadros) { const s = await K.call('ads:state'); if (s && s.ok && s.quadros) aplicar(s); } }, 30 * 60 * 1000); // virou o dia com o Zeus aberto
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('nav button, .subnav button')) setTimeout(inline, 400); }, true);
+  window.__zads = { abrir: abrirModal, estado: () => st, montar, inline };
 })();
