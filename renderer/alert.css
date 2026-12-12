@@ -1,0 +1,30 @@
+:root{--ac:#00e5ff;--ok:#39ff88;--bad:#ff4d6d;--warn:#ffd23f;--tx:#e8f6ff;--mu:#8fb8c9}
+*{box-sizing:border-box}html,body{margin:0;background:transparent;overflow:hidden;font:13px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--tx);user-select:none}
+#stack{display:flex;flex-direction:column;gap:8px;padding:8px;height:100vh;justify-content:flex-start}
+.al{background:linear-gradient(160deg,#0b1428f2,#070b16f6);border:1px solid #00e5ff77;border-radius:16px;padding:12px 14px;animation:in .28s cubic-bezier(.2,.9,.3,1.2);position:relative;overflow:hidden}
+.al.alarm{border-color:#ffd23fbb;}.al.timer{border-color:#39ff88aa}
+.al h5{margin:0 0 3px;font-size:12px;letter-spacing:.4px;color:var(--ac)}.al.alarm h5{color:var(--warn)}.al.timer h5{color:var(--ok)}
+.al p{margin:0 0 10px;font-size:15px;font-weight:600;word-break:break-word}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{font:inherit;border:0;border-radius:9px;padding:6px 11px;cursor:pointer;background:#ffffff14;color:var(--tx);font-weight:600}
+.row button.main{background:var(--ac);color:#001018}.row button:hover{filter:brightness(1.2)}
+.more{color:var(--mu);font-size:11px;text-align:center}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);animation:bar linear forwards}
+@keyframes in{from{opacity:0;transform:translateX(30px) scale(.96)}to{opacity:1;transform:none}}@keyframes bar{from{width:100%}to{width:0}}
+
+/* 1.11 — contagem regressiva que pisca mais rápido perto da hora */
+.al.up{position:relative;overflow:hidden;padding:10px 14px}.al.up p{margin:0 0 6px;font-size:14px}
+.cdrow{display:flex;align-items:center;gap:8px}.cdrow .sub{color:var(--mu);font-size:12px}.cdrow b{font-size:20px;font-variant-numeric:tabular-nums;margin-right:auto}
+.cdrow button{font:inherit;border:0;border-radius:8px;padding:2px 8px;cursor:pointer;background:#ffffff14;color:var(--tx)}
+.ubarw{height:3px;background:#ffffff18;border-radius:3px;margin-top:6px}.ubar{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .25s linear}
+@keyframes glow{0%,100%{border-color:#00e5ff66}50%{border-color:#00e5ffff}}
+@keyframes glowAm{0%,100%{border-color:#ffd23f88;background:linear-gradient(160deg,#0b1428f2,#070b16f6)}50%{border-color:#ffd23f;background:linear-gradient(160deg,#2a2208f2,#161204f6)}}
+@keyframes glowRed{0%,100%{border-color:#ff4d6d88;background:linear-gradient(160deg,#0b1428f2,#070b16f6)}50%{border-color:#ff4d6d;background:linear-gradient(160deg,#3a0c18f2,#1c050cf6)}}
+.al.up.ph-calm{animation:glow 2.4s ease-in-out infinite}
+.al.up.ph-soon{animation:glow 1.2s ease-in-out infinite}
+.al.up.ph-near{animation:glowAm .6s ease-in-out infinite}.al.up.ph-near .cd{color:var(--warn)}
+.al.up.ph-now{animation:glowRed .25s ease-in-out infinite}.al.up.ph-now .cd{color:var(--bad)}
+.al.fired.blink{animation:glowRed .7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.al.up,.al.fired.blink{animation-duration:3s!important}}
+
+/* 1.14: sem sombra nenhuma (a janela cortava a sombra e ela aparecia quadrada) */
+.al,.al *{box-shadow:none!important}

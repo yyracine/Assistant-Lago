@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>Zeus</title><link rel="stylesheet" href="orb.css"></head>
+<body>
+<div id="orb" class="idle" title="Zeus">
+  <div class="zz"><i>z</i><i>z</i><i>Z</i></div>
+  <img id="cust" alt="" draggable="false">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="#173a5e"/><stop offset="1" stop-color="#050a18"/></radialGradient>
+      <radialGradient id="sc" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe9ff"/></radialGradient>
+      <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <clipPath id="cL"><ellipse cx="36" cy="44" rx="11.5" ry="13"/></clipPath>
+      <clipPath id="cR"><ellipse cx="64" cy="44" rx="11.5" ry="13"/></clipPath>
+    </defs>
+    <g class="tent" filter="url(#glow)">
+      <path class="t t1" d="M27 76 q-9 6 -4 15 q3 4 8 1"/>
+      <path class="t t2" d="M38 80 q-5 8 0 15"/>
+      <path class="t t3" d="M50 82 q0 8 0 14"/>
+      <path class="t t4" d="M62 80 q5 8 0 15"/>
+      <path class="t t5" d="M73 76 q9 6 4 15 q-3 4 -8 1"/>
+    </g>
+    <circle class="ring" cx="50" cy="46" r="40" filter="url(#glow)"/>
+    <circle class="body" cx="50" cy="46" r="38" fill="url(#bg)"/>
+    <g class="eyes">
+      <ellipse cx="36" cy="44" rx="11.5" ry="13" fill="url(#sc)"/>
+      <ellipse cx="64" cy="44" rx="11.5" ry="13" fill="url(#sc)"/>
+      <g class="pw" id="pL"><circle class="pupil" cx="36" cy="44" r="6.2"/><circle class="hl" cx="38.4" cy="41.4" r="2"/></g>
+      <g class="pw" id="pR"><circle class="pupil" cx="64" cy="44" r="6.2"/><circle class="hl" cx="66.4" cy="41.4" r="2"/></g>
+      <rect class="lid" clip-path="url(#cL)" x="22" y="29" width="28" height="30"/>
+      <rect class="lid" clip-path="url(#cR)" x="50" y="29" width="28" height="30"/>
+    </g>
+  </svg>
+</div>
+<script src="orb.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+'use strict';
+// Ferramentas de voz da versão 1.10 (pomodoro, tarefas, gastos, macros, modos, utilidades).
+const { fold } = require('../text');
+module.exports = function x110(def, d, { S, N, obj }) {
+  const X = () => { const c = d.x && d.x(); if (!c || !c.prod) throw new Error('Os recursos novos ainda estão iniciando. Tente de novo em alguns segundos.'); return c; };
+  const ok = (message, extra = {}) => ({ ok: true, message, ...extra }); const fmt = (s) => `${Math.floor(s / 60)} min ${String(Math.floor(s % 60)).padStart(2, '0')} s`;
+  def('pomodoro', 'Pomodoro (foco em blocos com pausas): iniciar, pausar/retomar, parar, pular ou ver o tempo restante.', obj({ acao: S('iniciar, pausar, parar, pular ou status', { enum: ['iniciar', 'pausar', 'parar', 'pular', 'status'] }) }, ['acao']), (a) => {
+    const p = X().prod; const nome = { work: 'foco', short: 'pausa curta', long: 'pausa longa', idle: 'parado' };
+    if (a.acao === 'iniciar') { const s = p.pomoStart('work'); return ok(`Pomodoro iniciado: ${s.cfg.work} minutos de foco.`); }
+    if (a.acao === 'pausar') { const s = p.pomoPause(); return ok(s.running ? 'Pomodoro retomado.' : 'Pomodoro pausado.'); }
+    if (a.acao === 'parar') { p.pomoStop(); return ok('Pomodoro parado.'); } if (a.acao === 'pular') { const s = p.pomoSkip(); return ok(`Pulei para: ${nome[s.phase]}.`); }
+    const s = p.pomoState(); return ok(s.phase === 'idle' ? 'Nenhum pomodoro rodando.' : `${nome[s.phase]}: faltam ${fmt(s.left)}${s.running ? '' : ' (pausado)'}.`); });
+  def('tarefa', 'Gerencia a lista de tarefas com prazo: adicionar, listar (o que falta fazer) ou concluir.', obj({ acao: S('adicionar, listar ou concluir', { enum: ['adicionar', 'listar', 'concluir'] }), titulo: S('Texto da tarefa'), prazo: S('Data AAAA-MM-DD (opcional)') }, ['acao']), (a) => {
+    const p = X().prod; if (a.acao === 'adicionar') { if (!a.titulo) return { ok: false, message: 'Qual é a tarefa?' }; const t = p.addTask({ title: a.titulo, due: a.prazo || null }); return ok(`Tarefa anotada: ${t.title}.`); }
+    if (a.acao === 'concluir') { const k = fold(a.titulo || ''); const t = p.listTasks({ filter: 'abertas' }).find((x) => fold(x.title).includes(k)); if (!t) return { ok: false, message: 'Não achei essa tarefa aberta.' }; p.toggleTask(t.id); return ok(`Concluí: ${t.title}. Parabéns!`); }
+    return ok(p.todaySummary().text); });
+  def('resumo_manha', 'Resumo da manhã: clima, agenda, tarefas, lembretes, cotações e manchetes.', obj(), async () => { const r = await X().morningRun({ speak: false }); return ok(r.text); });
+  def('gasto', 'Registra um gasto (valor e categoria) ou diz quanto já gastou no mês.', obj({ acao: S('registrar ou resumo', { enum: ['registrar', 'resumo'] }), valor: S('Valor em reais'), categoria: S('Categoria ou descrição') }), (a) => {
+    const p = X().prod; if (a.acao === 'resumo') { const r = p.moneySummary(); return ok(`Neste mês você gastou ${r.saidas.toFixed(2).replace('.', ',')} reais${r.categorias[0] ? `, principalmente em ${r.categorias[0].cat}` : ''}.`); }
+    const e = p.addMoney({ type: 'saida', cat: cap(a.categoria || 'Outros'), desc: a.categoria || '', value: a.valor }); return ok(`Anotei ${e.value.toFixed(2).replace('.', ',')} reais em ${e.cat}.`); });
+  const cap = (s) => { s = String(s || '').trim(); return s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : 'Outros'; };
+  def('macro', 'Executa uma macro (sequência de passos) criada pelo usuário, como “modo trabalho”.', obj({ nome: S('Nome da macro') }, ['nome']), async (a) => { const r = await X().x.runMacro(a.nome, false); return r.ok === false ? r : ok(r.message || 'Macro executada.'); });
+  def('modo_edicao', 'Prepara o PC para editar vídeo: alto desempenho, Boost, Modo Foco e abre a pasta e o editor configurados.', obj(), async () => { const r = await X().x.flowRun(); return ok('Modo edição: ' + r.log.length + ' passos executados.', { detail: r.message }); });
+  def('senha_forte', 'Gera uma senha forte e a copia para a área de transferência.', obj(), () => { const D = require('../x/devtools'); const p = D.passwordGen({ length: 20, symbols: true }); d.clipboardWrite ? d.clipboardWrite(p) : null; return ok('Gerei uma senha forte e copiei. Cole com Control V.'); });
+  def('ditado', 'Liga ou desliga o ditado: eu digito o que você falar no programa onde o cursor está.', obj({ acao: S('ligar ou desligar', { enum: ['ligar', 'desligar'] }) }), (a) => { const r = X().x.dictate(a.acao !== 'desligar'); return ok(r && r.on ? 'Ditado ligado.' : 'Ditado desligado.'); });
+  def('privacidade_total', 'Modo privacidade total: esconde o Zeus, limpa a área de transferência e arquivos recentes, tranca o cofre e para de ouvir.', obj(), async () => { await X().x.privacy(true); return ok('Feito. Aperte o atalho do modo privacidade para voltar.'); });
+  def('converter_selecao', 'Abre o conversor de arquivos com o arquivo que está selecionado no Explorer.', obj(), async () => { await X().x.hot('convert'); return ok('Abri o conversor.'); });
+  def('desenhar_tela', 'Liga o modo de desenhar na tela (setas, caneta, retângulos e texto).', obj(), () => { X().x.toggleDraw(true); return ok('Pronto: desenhe na tela. Esc fecha.'); });
+  def('mostrar_teclas', 'Mostra na tela as teclas de atalho e os cliques do mouse (para gravar tutoriais).', obj({ acao: S('ligar ou desligar', { enum: ['ligar', 'desligar'] }) }), (a) => { const r = X().x.toggleKeys(a.acao !== 'desligar'); return ok(r.on ? 'Mostrando teclas e cliques.' : r.message || 'Desligado.'); });
+  def('backup_agora', 'Executa agora todos os backups configurados.', obj(), async () => { const n = await X().runAllBackups(); return ok(n ? `${n} backup${n > 1 ? 's' : ''} executado${n > 1 ? 's' : ''}.` : 'Você ainda não configurou nenhum backup (aba Arquivos → Backup).'); });
+  def('habito', 'Marca um hábito como feito hoje.', obj({ nome: S('Nome do hábito') }, ['nome']), (a) => { const p = X().prod; const k = fold(a.nome || ''); const h = p.habits().find((x) => fold(x.name).includes(k) || k.includes(fold(x.name))); if (!h) return { ok: false, message: 'Não achei esse hábito.' }; if (!h.today) p.toggleHabit(h.id); return ok(`Marquei “${h.name}” hoje. Sequência: ${h.streak + (h.today ? 0 : 1)} dia(s).`); });
+  def('tempo_uso', 'Diz quanto tempo você usou os programas do PC (precisa do registro de tempo ligado em Manutenção → Relatório).', obj(), () => { const c = X(); if (!c.usage.running()) return ok('O registro de tempo por programa está desligado. Ligue em Manutenção → Relatório.'); const r = c.usage.report(1); const t = r.top.slice(0, 3).map((a) => `${a.name} ${Math.round(a.s / 60)} minutos`).join(', '); return ok(t ? 'Hoje: ' + t + '.' : 'Ainda sem dados hoje.'); });
+};
