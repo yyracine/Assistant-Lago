@@ -1,5 +1,5 @@
 'use strict';
-// Rede do Zeus: usa a pilha de rede do Chromium (net.fetch) — respeita proxy e certificados do Windows/antivírus —
+// Rede do Assistant Lago: usa a pilha de rede do Chromium (net.fetch) — respeita proxy e certificados do Windows/antivírus —
 // e cai para o fetch do Node se der erro de conexão. Também traduz o erro técnico para algo que se entende.
 function makeFetch(net, base = (typeof fetch === 'function' ? fetch : null)) {
   const nets = net && typeof net.fetch === 'function' ? (u, o) => net.fetch(u, o) : null;

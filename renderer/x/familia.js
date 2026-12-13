@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — aba Família: remédios, controle dos pais e tradutor.
+// Assistant Lago 1.15 — aba Família: remédios, controle dos pais e tradutor.
 (function () {
   'use strict';
   const K = window.__x; if (!K) return;
@@ -36,7 +36,7 @@
     const avisar = K.check('Avisar um familiar se eu não confirmar', false); const msg2 = K.msg();
     const lerCfg = () => ({ pessoa: pessoa.value, topico: topico.value.trim(), espera: espera.value, avisar: avisar.input.checked });
     const cfgCard = K.card('📲 Aviso para um familiar (grátis, pelo ntfy)',
-      K.sub('Se você não confirmar o remédio, o Zeus repete o aviso uma vez e depois manda uma mensagem para o celular de um familiar.'),
+      K.sub('Se você não confirmar o remédio, o Assistant Lago repete o aviso uma vez e depois manda uma mensagem para o celular de um familiar.'),
       K.row(h('span', { class: 'sub', text: 'Esperar' }), espera, h('span', { class: 'sub', text: 'minutos antes de repetir/avisar' })), pessoa, avisar,
       K.row(topico, K.btn('🎲 Gerar tópico', async () => { const r = await K.call('familia:rem:topico'); if (r.ok) topico.value = r.topico; })),
       K.row(K.btn('💾 Salvar', async () => { const r = await K.call('familia:rem:cfg', { cfg: lerCfg() }); msg2.say(r.message || '', r.ok); if (r.ok) { avisar.input.checked = r.cfg.avisar; est.cfg = r.cfg; } }),
@@ -103,15 +103,15 @@
       return K.card('🚫 Bloquear sites', estado,
         K.sub('Marque as listas e/ou escreva outros sites. O Windows vai pedir permissão de administrador uma vez.'), ...cats, livre,
         K.row(K.btn('🚫 Aplicar bloqueio', async () => { const lista = juntar(); if (!lista.length) { msg.say('Marque uma lista ou escreva um site.', false); return; } if (!K.ask(`Bloquear ${lista.length} sites neste computador?`)) return; msg.say('Aguarde a janela de permissão do Windows…'); const r = await K.call('familia:pais:sitesAplicar', { pin, dominios: lista }); msg.say(r.message, r.ok); if (r.ok) await carrega(); }),
-          K.btn('♻️ Remover bloqueio', async () => { if (!K.ask('Remover todos os sites bloqueados pelo Zeus?')) return; msg.say('Aguarde a janela de permissão do Windows…'); const r = await K.call('familia:pais:sitesRemover', { pin }); msg.say(r.message, r.ok); if (r.ok) await carrega(); }, { cls: 'ghost' }), msg),
-        K.sub('O Zeus só mexe no trecho marcado "ZEUS-PAIS" do arquivo hosts; o resto do arquivo não é alterado.'),
+          K.btn('♻️ Remover bloqueio', async () => { if (!K.ask('Remover todos os sites bloqueados pelo Assistant Lago?')) return; msg.say('Aguarde a janela de permissão do Windows…'); const r = await K.call('familia:pais:sitesRemover', { pin }); msg.say(r.message, r.ok); if (r.ok) await carrega(); }, { cls: 'ghost' }), msg),
+        K.sub('O Assistant Lago só mexe no trecho marcado "ZEUS-PAIS" do arquivo hosts; o resto do arquivo não é alterado.'),
         K.sub('Para reforçar: use também o DNS "Cloudflare Família" (aba Internet) e desligue o "DNS seguro" do navegador.'));
     }
 
     function blocoHora() {
       const hr = est.hora; const msg = K.msg(); const on = K.check('Limitar o horário de uso do computador', hr.on, null); const linhas = [];
       const grade = DIAS.map((nomeDia, i) => { const d = hr.dias[i]; const c = K.check(nomeDia, d.on, null); const a = h('input', { type: 'time' }), b = h('input', { type: 'time' }); a.value = d.ini; b.value = d.fim; a.style.maxWidth = b.style.maxWidth = '120px'; linhas.push({ c, a, b }); return K.row(c, h('span', { class: 'sub', text: 'das' }), a, h('span', { class: 'sub', text: 'às' }), b); });
-      return K.card('⏰ Horário de uso', K.sub('Marque os dias que terão limite e a janela permitida. Fora dela o Zeus avisa 5 minutos antes e bloqueia o Windows (repete a cada 2 minutos). Dias desmarcados não têm limite.'), on, ...grade,
+      return K.card('⏰ Horário de uso', K.sub('Marque os dias que terão limite e a janela permitida. Fora dela o Assistant Lago avisa 5 minutos antes e bloqueia o Windows (repete a cada 2 minutos). Dias desmarcados não têm limite.'), on, ...grade,
         K.row(K.btn('💾 Salvar horário', async () => { const dias = {}; linhas.forEach((l, i) => (dias[i] = { on: l.c.input.checked, ini: l.a.value, fim: l.b.value })); const r = await K.call('familia:pais:salvar', { pin, hora: { on: on.input.checked, dias } }); msg.say(r.message, r.ok); if (r.ok) await carrega(); }), msg));
     }
 
@@ -172,7 +172,7 @@
     pane.append(K.card('🌍 Tradutor', K.row(de, K.btn('⇄', inverter, { title: 'Inverter idiomas', cls: 'ghost' }), para), entrada,
       K.row(K.btn('🌍 Traduzir', traduzir), K.btn('📋 Traduzir o que copiei', async () => { const r = await K.call('familia:clipLer'); if (!r.ok || !r.texto.trim()) { msg.say('A área de transferência está vazia.', false); return; } entrada.value = r.texto; await traduzir(); }, { cls: 'ghost' }), btnVoz, msg),
       saida,
-      K.row(K.btn('🔊 Ouvir', async () => { const t = saida.get(); if (!t) { msg.say('Traduza algo primeiro.', false); return; } const r = await K.call('familia:falar', { texto: t }); if (!r.ok) msg.say(r.message, false); else if (para.value !== 'pt') msg.say('Obs.: o Zeus fala com a voz em português, a pronúncia em outro idioma pode ficar estranha.'); }, { cls: 'ghost' })),
+      K.row(K.btn('🔊 Ouvir', async () => { const t = saida.get(); if (!t) { msg.say('Traduza algo primeiro.', false); return; } const r = await K.call('familia:falar', { texto: t }); if (!r.ok) msg.say(r.message, false); else if (para.value !== 'pt') msg.say('Obs.: o Assistant Lago fala com a voz em português, a pronúncia em outro idioma pode ficar estranha.'); }, { cls: 'ghost' })),
       K.sub('Usa a IA grátis configurada em Ajustes (Groq, OpenRouter ou a local).')));
   }
 

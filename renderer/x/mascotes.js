@@ -1,4 +1,4 @@
-// Zeus 1.14 — bonequinhos, robôs e IAs para o ícone (SVG próprio, 256x256, tudo dentro do círculo central para não cortar).
+// Assistant Lago 1.14 — bonequinhos, robôs e IAs para o ícone (SVG próprio, 256x256, tudo dentro do círculo central para não cortar).
 (function () {
   'use strict';
   const eye = (x, y, r = 13, c = '#0b1020') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x + r * 0.35}" cy="${y - r * 0.4}" r="${r * 0.35}" fill="#fff"/>`;

@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — Família: remédios com aviso a um familiar (ntfy), controle dos pais e tradutor.
+// Assistant Lago 1.15 — Família: remédios com aviso a um familiar (ntfy), controle dos pais e tradutor.
 const fs = require('fs'); const os = require('os'); const path = require('path'); const crypto = require('crypto');
 const P = require('../powershell');
 
@@ -29,7 +29,7 @@ function lerBlocoHosts() {
   const set = new Set(); for (const l of L.slice(i + 1, f)) { const m = /^0\.0\.0\.0\s+(\S+)/.exec(l.trim()); if (m) set.add(m[1].replace(/^www\./, '')); }
   return { ok: true, ativo: true, dominios: [...set] };
 }
-// script PowerShell (roda como administrador): só mexe entre as marcas do Zeus
+// script PowerShell (roda como administrador): só mexe entre as marcas do Assistant Lago
 const PS_HOSTS = `param($lista)
 $ErrorActionPreference = 'Stop'
 $f = Join-Path $env:SystemRoot 'System32\\drivers\\etc\\hosts'
@@ -87,7 +87,7 @@ module.exports = function register(c) {
     if (!/^[A-Za-z0-9_-]{6,64}$/.test(String(topico || ''))) throw new Error('O tópico precisa ter de 6 a 64 letras, números, - ou _.');
     const f = c.fetch || fetch; const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await f('https://ntfy.sh/' + topico, { method: 'POST', headers: { Title: 'Zeus - aviso de remedio', Priority: 'high', Tags: 'pill', 'Content-Type': 'text/plain; charset=utf-8' }, body: Buffer.from(String(texto), 'utf8'), signal: ctl.signal });
+      const r = await f('https://ntfy.sh/' + topico, { method: 'POST', headers: { Title: 'Assistant Lago - aviso de remedio', Priority: 'high', Tags: 'pill', 'Content-Type': 'text/plain; charset=utf-8' }, body: Buffer.from(String(texto), 'utf8'), signal: ctl.signal });
       if (!r.ok) throw new Error('O ntfy respondeu ' + r.status + '.');
     } catch (e) { if (e && e.name === 'AbortError') throw new Error('O ntfy demorou demais para responder.'); throw e; } finally { clearTimeout(t); }
   }
@@ -100,7 +100,7 @@ module.exports = function register(c) {
       const diff = nowMs - doseMs; let st = pend.get(key);
       const rotulo = `${dose.nome}${dose.dose ? ' - ' + dose.dose : ''}`;
       if (!st) {
-        if (dose.status === 'perdeu' || diff < 0 || diff > 10 * 60000) continue; // só avisa na hora (ou até 10 min depois, se o Zeus abriu agora)
+        if (dose.status === 'perdeu' || diff < 0 || diff > 10 * 60000) continue; // só avisa na hora (ou até 10 min depois, se o Assistant Lago abriu agora)
         st = { n: 1, t: nowMs, tent: 0, dose }; pend.set(key, st); ultimoAviso = key;
         alerta('💊 Hora do remédio', `${rotulo} (${dose.hora})\nConfirme na aba Família → Remédios.`, `Hora do remédio ${dose.nome}`); avisarTela('rem');
       } else if (st.n === 1 && nowMs - st.t >= espera) {
@@ -153,7 +153,7 @@ module.exports = function register(c) {
   });
   H('familia:rem:testar', async () => {
     const r = rem(); if (!r.cfg.topico) throw new Error('Escreva ou gere um tópico primeiro e clique em Salvar.');
-    await ntfy(r.cfg.topico, `${r.cfg.pessoa || 'Zeus'}: teste do aviso de remédio. Se você leu isto no celular, está tudo certo!`);
+    await ntfy(r.cfg.topico, `${r.cfg.pessoa || 'Assistant Lago'}: teste do aviso de remédio. Se você leu isto no celular, está tudo certo!`);
     return { ok: true, message: 'Aviso de teste enviado. Veja se chegou no celular do familiar.' };
   });
 
@@ -212,7 +212,7 @@ module.exports = function register(c) {
   });
   H('familia:pais:sitesRemover', async ({ pin }) => {
     conferePin(pin); const r = await aplicarHosts(null); if (!r.ok) return r;
-    return { ok: true, hosts: r.hosts, message: 'Bloqueio removido. Só as linhas do Zeus foram tiradas do arquivo hosts.' };
+    return { ok: true, hosts: r.hosts, message: 'Bloqueio removido. Só as linhas do Assistant Lago foram tiradas do arquivo hosts.' };
   });
 
   // vigia de horário e de limite diário (a cada 30 s)
@@ -252,24 +252,24 @@ module.exports = function register(c) {
   setInterval(async () => { if (rodando) return; rodando = true; try { await remTick(); } catch (e) { c.logger && c.logger.warn && c.logger.warn('familia remTick: ' + e.message); } try { await paisTick(); } catch (e) { c.logger && c.logger.warn && c.logger.warn('familia paisTick: ' + e.message); } rodando = false; }, 30000);
 
   // =====================================================================  TRADUTOR
-  const IDIOMAS = { pt: 'português do Brasil', en: 'inglês', es: 'espanhol', fr: 'francês', it: 'italiano', de: 'alemão', ja: 'japonês', zh: 'chinês (simplificado)' };
+  const IDIOMAS = { pt: 'portugais du Brésil', en: 'anglais', es: 'espagnol', fr: 'français', it: 'italien', de: 'allemand', ja: 'japonais', zh: 'chinois (simplifié)' };
   H('familia:traduzir', async ({ texto, de, para }) => {
     const t = String(texto || '').trim(); if (!t) throw new Error('Escreva ou cole o texto.'); if (t.length > 6000) throw new Error('Texto grande demais (máximo 6000 letras).');
     const alvo = IDIOMAS[para]; if (!alvo) throw new Error('Idioma de destino inválido.'); const origem = de && de !== 'auto' ? IDIOMAS[de] : null;
-    const system = `Traduza fielmente${origem ? ' do ' + origem : ''} para ${alvo}. Responda SOMENTE com a tradução, sem explicações, sem aspas e sem notas.`;
+    const system = `Traduis fidèlement${origem ? ' du ' + origem : ''} vers ${alvo}. Réponds UNIQUEMENT avec la traduction, sans explications, sans guillemets et sans notes.`;
     const hist = [{ role: 'user', parts: [{ text: t }] }]; let ultimoErro = null;
     for (const id of ['groq', 'openrouter', 'omniroute']) {
       try { if (!(c.cloud && c.cloud.enabled(id)) || (c.cloud.coolLeft && c.cloud.coolLeft(id) > 0)) continue; const r = await c.cloud.chat(id, hist, { system, maxTokens: 1800 }); if (r && String(r).trim()) return { ok: true, texto: String(r).trim(), motor: id }; } catch (e) { ultimoErro = e; }
     }
     try { if (c.ollama) { const r = await c.ollama.chat(hist, { system }); if (r && String(r).trim()) return { ok: true, texto: String(r).trim(), motor: 'ollama' }; } } catch (e) { ultimoErro = ultimoErro || e; }
-    return { ok: false, message: 'Para traduzir preciso de uma IA: cole a chave grátis do Groq em Ajustes → IAs e chaves.' + (ultimoErro ? ' (' + String(ultimoErro.message || ultimoErro).slice(0, 100) + ')' : '') };
+    return { ok: false, message: 'Pour traduire, j’ai besoin d’une IA : collez la clé gratuite de Groq dans Réglages → IA et clés.' + (ultimoErro ? ' (' + String(ultimoErro.message || ultimoErro).slice(0, 100) + ')' : '') };
   });
   H('familia:clipLer', () => ({ ok: true, texto: c.electron.clipboard.readText() || '' }));
-  // c.speak não aceita idioma/voz: fala com a voz configurada do Zeus (português)
-  H('familia:falar', async ({ texto }) => { const t = String(texto || '').trim(); if (!t) throw new Error('Não há nada para falar.'); c.speak(t); return { ok: true }; });
+  // c.speak não aceita idioma/voz: fala com a voz configurada do Assistant Lago (português)
+  H('familia:falar', async ({ texto }) => { const t = String(texto || '').trim(); if (!t) throw new Error('Il n’y a rien à dire.'); c.speak(t); return { ok: true }; });
   // transcrição do que foi falado (a tela grava o microfone e manda um WAV); o Groq entende português
   H('familia:ouvir', async ({ wav, de }) => {
-    if (!wav) throw new Error('Não recebi áudio.'); if (!(c.cloud && c.cloud.key('groq'))) throw new Error('Para falar e traduzir, cole a chave grátis do Groq em Ajustes → IAs e chaves.');
-    const txt = await c.cloud.transcribe(String(wav), 'Zeus', 25000, /^(pt|en|es|fr|it|de|ja|zh)$/.test(String(de || '')) ? de : ''); return txt ? { ok: true, texto: txt } : { ok: false, message: 'Não entendi nada. Fale mais perto do microfone.' };
+    if (!wav) throw new Error('Je n’ai reçu aucun audio.'); if (!(c.cloud && c.cloud.key('groq'))) throw new Error('Pour parler et traduire, collez la clé gratuite de Groq dans Réglages → IA et clés.');
+    const txt = await c.cloud.transcribe(String(wav), 'Assistant Lago', 25000, /^(pt|en|es|fr|it|de|ja|zh)$/.test(String(de || '')) ? de : ''); return txt ? { ok: true, texto: txt } : { ok: false, message: 'Je n’ai rien compris. Parlez plus près du micro.' };
   });
 };

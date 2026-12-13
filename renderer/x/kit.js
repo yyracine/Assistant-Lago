@@ -1,4 +1,4 @@
-// Zeus 1.10 — kit de interface: ajudantes de DOM, fábrica de abas/sub-abas e utilidades de arquivo.
+// Assistant Lago 1.10 — kit de interface: ajudantes de DOM, fábrica de abas/sub-abas e utilidades de arquivo.
 (function () {
   'use strict';
   const Z = window.__z, Zp = window.__zp; if (!Z || !Zp) return;

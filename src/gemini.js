@@ -119,7 +119,7 @@ class Gemini {
     const res = {}; const tried = {}; const { pcm16ToWav } = require('../renderer/vad');
     const silent = Buffer.from(pcm16ToWav(Buffer.alloc(16000 * 2), 16000)).toString('base64');
     const probe = { chat: { contents: [{ role: 'user', parts: [{ text: 'Responda apenas: ok' }] }], generationConfig: { maxOutputTokens: 256 } },
-      transcribe: { contents: [{ role: 'user', parts: [{ text: 'Transcreva o áudio em português. Se não houver fala, responda: [vazio]' }, { inline_data: { mime_type: 'audio/wav', data: silent } }] }], generationConfig: { maxOutputTokens: 256 } },
+      transcribe: { contents: [{ role: 'user', parts: [{ text: 'Transcris l’audio en français. S’il n’y a pas de parole, réponds : [vide]' }, { inline_data: { mime_type: 'audio/wav', data: silent } }] }], generationConfig: { maxOutputTokens: 256 } },
       tts: { contents: [{ parts: [{ text: 'Diga: ok' }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } } };
     for (const kind of ['chat', 'transcribe', 'tts']) {
       tried[kind] = [];
@@ -132,17 +132,17 @@ class Gemini {
     }
     return { res, tried };
   }
-  async transcribe(wavB64, name = 'Zeus') {
+  async transcribe(wavB64, name = 'Assistant Lago') {
     const j = await this.generate('transcribe', {
-      contents: [{ role: 'user', parts: [{ text: `Transcreva em português do Brasil. Nome do assistente: "${name}". Sem fala humana clara: [vazio]. Só a transcrição.` }, { inline_data: { mime_type: 'audio/wav', data: wavB64 } }] }],
+      contents: [{ role: 'user', parts: [{ text: `Transcris en français. Nom de l'assistant : "${name}". Sans parole humaine claire : [vide]. Uniquement la transcription.` }, { inline_data: { mime_type: 'audio/wav', data: wavB64 } }] }],
       generationConfig: { temperature: 0, maxOutputTokens: 512 },
     });
     const t = (j.candidates?.[0]?.content?.parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join('').trim();
-    return /^\[?\s*vazio\s*\]?\.?$/i.test(t) ? '' : t;
+    return /^\[?\s*(?:vazio|vide)\s*\]?\.?$/i.test(t) ? '' : t;
   }
   // Entende o pedido de busca/abrir (a transcrição pode ter erros) e devolve a ação exata. Rápido: 1 chamada de texto, até ~8 s.
   static refinePrompt(text, local = {}) {
-    return `Pedido falado em português do Brasil (pode ter erros de transcrição em nomes próprios): "${text}"\nInterpretação simples já feita: ${JSON.stringify(local)}\n\nDecida a ação EXATA, corrigindo nomes de artistas, músicas, canais, jogos e sites com seu conhecimento.\n- youtube_musica: tocar uma música (consulta no formato "Artista - Música" quando souber)\n- youtube_video: assistir um vídeo específico (consulta com título/assunto exato)\n- youtube_canal: abrir um canal do YouTube (consulta = nome do canal)\n- google: pesquisar no Google (consulta otimizada)\n- loja: pesquisar em amazon, shopee, mercadolivre, olx ou maps (campo onde + consulta)\n- site: abrir um site pelo nome (url oficial completa com https:// se você tiver certeza)\n- app: abrir um programa do Windows (campo nome)\n- manter: a interpretação simples já está certa`;
+    return `Demande dictée en français (la transcription peut contenir des erreurs sur les noms propres) : "${text}"\nInterprétation simple déjà faite : ${JSON.stringify(local)}\n\nDécide l'action EXACTE en corrigeant les noms d'artistes, de morceaux, de chaînes, de jeux et de sites grâce à tes connaissances.\n- youtube_musica: jouer un morceau (requête au format "Artiste - Titre" quand tu le sais)\n- youtube_video: regarder une vidéo précise (requête avec le titre/sujet exact)\n- youtube_canal: ouvrir une chaîne YouTube (requête = nom de la chaîne)\n- google: chercher sur Google (requête optimisée)\n- loja: chercher sur amazon, shopee, mercadolivre, olx ou maps (champ onde + requête)\n- site: ouvrir un site par son nom (url officielle complète avec https:// si tu es sûr)\n- app: ouvrir un programme Windows (champ nome)\n- manter: l'interprétation simple est déjà correcte`;
   }
   async refine(text, local = {}) {
     const body = { contents: [{ role: 'user', parts: [{ text: Gemini.refinePrompt(text, local) }] }],
@@ -163,7 +163,7 @@ class Gemini {
       for (const c of calls) { const out = await execTool(c.functionCall.name, c.functionCall.args || {}); resp.push({ functionResponse: { name: c.functionCall.name, response: { result: out } } }); }
       contents.push({ role: 'user', parts: resp });
     }
-    return 'Fiz o que pude, mas me perdi no meio do caminho. Pode repetir?';
+    return 'J’ai fait ce que j’ai pu, mais je me suis perdue en route. Tu peux répéter ?';
   }
   async ask(prompt, { grounded = false, system = '' } = {}) {
     const j = await this.generate(grounded ? 'chat' : 'text', { systemInstruction: system ? { parts: [{ text: system }] } : undefined, contents: [{ role: 'user', parts: [{ text: prompt }] }], tools: grounded ? [{ google_search: {} }] : undefined, generationConfig: { temperature: 0.4, maxOutputTokens: 2048 } });
@@ -183,7 +183,7 @@ class Gemini {
 }
 
 // Teste real, de ponta a ponta: lista modelos, conversa, voz (TTS) e transcrição (usa o áudio gerado pelo próprio TTS).
-Gemini.prototype.selfTest = async function (name = 'Zeus') {
+Gemini.prototype.selfTest = async function (name = 'Assistant Lago') {
   const out = []; const add = (step, ok, message, model) => out.push({ step, ok, message, model });
   if (!this.hasKey()) { add('Chave', false, 'Cole a chave do Gemini e salve.'); return out; }
   try { const l = await this.listModels(); add('Chave e modelos', true, l.length + ' modelos disponíveis para sua chave.'); }
@@ -191,7 +191,7 @@ Gemini.prototype.selfTest = async function (name = 'Zeus') {
   try { const t = await this.ask('Responda apenas com a palavra: funcionando'); add('Conversa', !!t, t ? 'Respondeu: ' + t.slice(0, 40) : 'Resposta vazia.', this.model('chat')); } catch (e) { add('Conversa', false, friendly(e), this.model('chat')); }
   let wav = null;
   try { const r = await this.tts('Oi ' + name + ', abre o youtube'); const { pcm16ToWav } = require('../renderer/vad'); wav = Buffer.from(pcm16ToWav(Buffer.from(r.pcmB64, 'base64'), r.rate)).toString('base64'); add('Voz (TTS)', true, 'Gerou áudio de resposta.', this.model('tts')); }
-  catch (e) { add('Voz (TTS)', false, friendly(e) + ' (sem isso o Zeus responde com a voz do Windows)', this.model('tts')); }
+  catch (e) { add('Voz (TTS)', false, friendly(e) + ' (sem isso o Assistant Lago responde com a voz do Windows)', this.model('tts')); }
   if (wav) { try { const t = await this.transcribe(wav, name); add('Transcrição (te ouvir)', !!t, t ? 'Entendeu: “' + t.slice(0, 60) + '”' : 'Voltou vazio.', this.model('transcribe')); } catch (e) { add('Transcrição (te ouvir)', false, friendly(e), this.model('transcribe')); } }
   else { try { const { pcm16ToWav } = require('../renderer/vad'); const n = 16000; const b = Buffer.alloc(n * 2); const w = Buffer.from(pcm16ToWav(b, 16000)).toString('base64'); await this.transcribe(w, name); add('Transcrição (te ouvir)', true, 'Aceitou áudio.', this.model('transcribe')); } catch (e) { add('Transcrição (te ouvir)', false, friendly(e), this.model('transcribe')); } }
   return out;

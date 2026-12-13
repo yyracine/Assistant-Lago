@@ -1,14 +1,14 @@
 'use strict';
-// Zeus 1.16 — anúncios dos patrocinadores + licença sem anúncios.
-// O Zeus é grátis. O "✕ Fechar anúncio" oferece um Pix único de R$ 7,99 que gera uma chave XRF-XXXX-XXXX-XXXX-XXXX:
+// Assistant Lago 1.16 — anúncios dos patrocinadores + licença sem anúncios.
+// O Assistant Lago é grátis. O "✕ Fechar anúncio" oferece um Pix único de R$ 7,99 que gera uma chave XRF-XXXX-XXXX-XXXX-XXXX:
 // licença vitalícia sem anúncios em até 10 computadores (não é versão Pro: só some o anúncio).
-// Servidor: plugin Xerife Vendas >= 1.14.0 (rotas /apoio/pix, /apoio/status, /apoio/chave com programa "Assistente Zeus"),
+// Servidor: plugin Xerife Vendas >= 1.14.0 (rotas /apoio/pix, /apoio/status, /apoio/chave com programa "Assistente Assistant Lago"),
 // que também registra a venda na aba Vendas e no /painel.
 // Canais: x:ads:quadro, x:ads:state, x:ads:pix, x:ads:status, x:ads:ativar, x:ads:click, x:ads:hover, x:ads:sair
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto'); const os = require('os');
 const { execFile } = require('child_process');
 
-const PROGRAMA = 'Assistente Zeus';
+const PROGRAMA = 'Assistente Assistant Lago';
 const REVER_MS = 7 * 24 * 3600 * 1000;
 const FORMATOS = require('../uiserver').AD_KEYS;
 

@@ -14,7 +14,7 @@
   api.on('chat', ({ role, text, ok }) => msg(role === 'user' ? 'u' : 'z', text, ok === false ? 'bad' : ''));
   api.on('heard', ({ text }) => msg('u', text));
   // faixa "ouvindo": nível do microfone + o que foi entendido (mesmo sem dizer o nome), para ver que está funcionando
-  const nmNow = () => ($('#nm').textContent || 'Zeus'); let lvl = 0;
+  const nmNow = () => ($('#nm').textContent || 'Assistant Lago'); let lvl = 0;
   api.on('level', ({ rms }) => { lvl = Math.max(rms * 9, lvl * 0.8); $('#lvlBar').style.width = Math.min(100, Math.round(lvl * 100)) + '%'; });
   api.on('vad', ({ speaking }) => { if (speaking) $('#hearTxt').textContent = '🎙️ Te ouvindo…'; });
   api.on('stt', ({ state, text, message, sec }) => { const t = $('#hearTxt'); if (state === 'transcribing') t.textContent = '⏳ Entendendo o que você disse…'; else if (state === 'empty') t.textContent = '🎤 Só ouvi ruído, sem fala. Fale mais perto do microfone.'; else if (state === 'standby') t.textContent = '😴 Em repouso. Diga “' + nmNow() + ', começar” para eu voltar.'; else if (state === 'ignored') t.textContent = '👂 Ouvi: “' + text + '”. Comece com “Oi ' + nmNow() + '” para eu obedecer.'; else if (state === 'heard') t.textContent = '✅ Entendi: “' + text + '”'; else if (state === 'long') t.textContent = '👂 Fala longa ignorada (economizo sua cota do Gemini). Comandos curtos: “Oi ' + nmNow() + ', …”'; else if (state === 'limit') t.textContent = '⏳ Limite do Gemini atingido; volto a te ouvir em ' + sec + ' s (você pode digitar).'; else if (state === 'error') t.textContent = '⚠️ ' + message; });
@@ -92,7 +92,7 @@
   }
   function palRender2() { const raw = $('#palIn').value.trim(); if (!raw) return; const ask = palItems.filter((i) => i.kind === 'ask'); palItems = palItems.filter((i) => i.kind !== 'ask' && i.kind !== 'find' && i.kind !== 'item'); palItems.push(...palExtra.files, ...ask); palDraw(); }
   function subTabs() { const out = []; $$('section.tab[data-subs]').forEach((sec) => { const tab = sec.id.replace('tab-', ''); sec.dataset.subs.split(',').forEach((x) => { const [id, label] = x.split(':'); out.push({ tab: tab + '/' + id, label, ico: '▸' }); }); }); return out; }
-  function palDraw() { $('#palList').replaceChildren(...palItems.map((it, i) => h('div', { class: 'pi' + (i === palSel ? ' on' : ''), onclick: () => palGo(it), onmousemove: () => { palSel = i; palMark(); } }, it.kind === 'tab' ? it.ico + ' Ir para ' + it.label : it.kind === 'ask' ? '💬 Perguntar ao Zeus: ' + it.text : it.label))); }
+  function palDraw() { $('#palList').replaceChildren(...palItems.map((it, i) => h('div', { class: 'pi' + (i === palSel ? ' on' : ''), onclick: () => palGo(it), onmousemove: () => { palSel = i; palMark(); } }, it.kind === 'tab' ? it.ico + ' Ir para ' + it.label : it.kind === 'ask' ? '💬 Perguntar ao Assistant Lago: ' + it.text : it.label))); }
   function palMark() { $$('#palList .pi').forEach((e, i) => e.classList.toggle('on', i === palSel)); }
   function palOpen() { $('#pal').classList.remove('hide'); $('#palIn').value = ''; palSel = 0; palRender(); $('#palIn').focus(); }
   function palClose() { $('#pal').classList.add('hide'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
@@ -111,7 +111,7 @@
   $('#bMic').onclick = () => { api.invoke('voice:talk'); msg('h', 'Pode falar…'); };
   $('#cfY').onclick = () => api.invoke('brain:confirm', { yes: true }); $('#cfN').onclick = () => api.invoke('brain:confirm', { yes: false });
   $$('[data-run]').forEach((b) => b.addEventListener('click', () => api.invoke('tools:run', { name: b.dataset.run, args: b.dataset.args ? JSON.parse(b.dataset.args) : {} })));
-  let micOn = true; function micSet(on) { micOn = on; const b = $('#bMic'); b.classList.toggle('micon', on); b.classList.toggle('micoff', !on); b.textContent = on ? '🎙️ Mic' : '🔇 Mic'; b.title = on ? 'Microfone ligado: fale com o Zeus. Clique para desligar (uso manual).' : 'Microfone desligado: uso manual. Clique para ligar a voz.'; }
+  let micOn = true; function micSet(on) { micOn = on; const b = $('#bMic'); b.classList.toggle('micon', on); b.classList.toggle('micoff', !on); b.textContent = on ? '🎙️ Mic' : '🔇 Mic'; b.title = on ? 'Microfone ligado: fale com o Assistant Lago. Clique para desligar (uso manual).' : 'Microfone desligado: uso manual. Clique para ligar a voz.'; }
   // 1.14: a voz começa desligada; ao ligar sem a chave grátis do Groq, mostra o tutorial
   const vtShow = (on) => { $('#vtut').classList.toggle('hide', !on); if (on) { $('#vtMsg').textContent = ''; setTimeout(() => $('#vtKey').focus(), 50); } };
   window.__zVoiceTut = () => vtShow(true); api.on('voice:tut', () => vtShow(true));
@@ -120,7 +120,7 @@
   $('#vtKey').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#vtSave').click(); if (e.key === 'Escape') vtShow(false); });
   $('#vtSave').onclick = async () => { const v = $('#vtKey').value.trim(); const m = $('#vtMsg'); if (!/^gsk_\w{20,}/.test(v)) { m.textContent = 'Essa não parece uma chave do Groq (ela começa com gsk_). Copie de novo no site.'; m.style.color = 'var(--bad)'; return; }
     m.textContent = 'Conferindo a chave…'; m.style.color = ''; await api.invoke('secret:set', { key: 'groq', value: v }); const t = await api.invoke('cloud:test', { id: 'groq' });
-    if (!t.ok) { m.textContent = t.message; m.style.color = 'var(--bad)'; return; } $('#vtKey').value = ''; vtShow(false); micSet(true); await api.invoke('tools:run', { name: 'interface', args: { acao: 'mudo_mic', valor: false } }); toast('Pronto! Voz ligada. Diga “Oi ' + ((S && S.name) || 'Zeus') + '”.'); };
+    if (!t.ok) { m.textContent = t.message; m.style.color = 'var(--bad)'; return; } $('#vtKey').value = ''; vtShow(false); micSet(true); await api.invoke('tools:run', { name: 'interface', args: { acao: 'mudo_mic', valor: false } }); toast('Pronto! Voz ligada. Diga “Oi ' + ((S && S.name) || 'Assistant Lago') + '”.'); };
   $('#bMic').onclick = async () => { if (!micOn && S && S.flags && !S.flags.hasGroqKey && !S.flags.hasGeminiKey) return vtShow(true); micSet(!micOn); const r = await api.invoke('tools:run', { name: 'interface', args: { acao: 'mudo_mic', valor: !micOn ? true : false } }); if (r && r.ok === false) micSet(!micOn); };
   $('#chipMute').onclick = () => api.invoke('tools:run', { name: 'interface', args: { acao: 'mudo_mic', valor: S ? S.voice.listening : true } });
 
@@ -137,7 +137,7 @@
   $('#gkTest').onclick = async () => { const r = await api.invoke('gemini:test'); toast(r.message, r.ok ? '' : 'erro'); };
 
   // ---------- v1.6: clima, notícias, cotações, modelos, tema
-  const fmtDay = (iso, i) => (i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
+  const fmtDay = (iso, i) => (i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''));
   async function loadWx(force) {
     const city = ($('#cityIn').value || (S && S.system.city) || '').trim(); if (document.activeElement !== $('#cityIn') && !$('#cityIn').value && S) $('#cityIn').value = S.system.city || '';
     if (!city) { $('#wxMsg').textContent = 'Digite sua cidade acima para ver o clima.'; return; }
@@ -153,12 +153,12 @@
     const sel = topics || nwTopicSel || (S && S.info && S.info.topics) || ['brasil']; $('#nwMsg').textContent = 'Carregando notícias…'; const r = await api.invoke('info:news', { topics: sel });
     if (!r.ok) { $('#nwMsg').textContent = r.message; return; } $('#nwMsg').textContent = ''; nwTopicSel = sel;
     $('#nwTopics').replaceChildren(...r.topics.map(([k, label]) => h('button', { class: sel.includes(k) ? 'on' : '', text: label, onclick: () => { const n = sel.includes(k) ? sel.filter((x) => x !== k) : [...sel, k]; if (!n.length) return; api.invoke('settings:set', { info: { topics: n } }); loadNews(n); } })));
-    $('#nwList').replaceChildren(...r.data.map((n) => h('div', { class: 'nw', onclick: () => api.invoke('info:open', { url: n.link }) }, n.img ? h('img', { src: n.img, referrerpolicy: 'no-referrer', onerror: (e) => e.target.remove() }) : null, h('div', {}, h('b', { text: n.title }), h('small', { text: n.source + (n.at ? ' · ' + new Date(n.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') })))));
+    $('#nwList').replaceChildren(...r.data.map((n) => h('div', { class: 'nw', onclick: () => api.invoke('info:open', { url: n.link }) }, n.img ? h('img', { src: n.img, referrerpolicy: 'no-referrer', onerror: (e) => e.target.remove() }) : null, h('div', {}, h('b', { text: n.title }), h('small', { text: n.source + (n.at ? ' · ' + new Date(n.at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') })))));
   }
   let qCoins = {}; let qData = [];
-  const money = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
+  const money = (v) => v.toLocaleString('fr-FR', { minimumFractionDigits: v < 1 ? 4 : 2, maximumFractionDigits: v < 1 ? 4 : 2 });
   async function loadQuotes(codes) {
-    $('#qtMsg').textContent = 'Carregando…'; const r = await api.invoke('info:quotes', { codes }); if (!r.ok) { $('#qtMsg').textContent = r.message; return; } $('#qtMsg').textContent = ''; qCoins = r.coins; qData = r.data; $('#qtAt').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    $('#qtMsg').textContent = 'Carregando…'; const r = await api.invoke('info:quotes', { codes }); if (!r.ok) { $('#qtMsg').textContent = r.message; return; } $('#qtMsg').textContent = ''; qCoins = r.coins; qData = r.data; $('#qtAt').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     $('#qtList').replaceChildren(...r.data.map((q) => h('div', { class: 'qc' }, h('small', { text: q.name + ' (' + q.code + ')' }), h('b', { text: 'R$ ' + money(q.bid) }), h('small', { class: q.pct >= 0 ? 'up' : 'dn', text: (q.pct >= 0 ? '▲ ' : '▼ ') + Math.abs(q.pct).toFixed(2).replace('.', ',') + '%' }))));
     const have = r.data.map((q) => q.code); const all = Object.keys(r.coins);
     $('#qtPick').replaceChildren(...all.map((c) => h('button', { class: have.includes(c) ? 'on' : '', text: c, title: r.coins[c], onclick: () => { const n = have.includes(c) ? have.filter((x) => x !== c) : [...have, c]; if (!n.length) return; api.invoke('settings:set', { info: { quotes: n } }); loadQuotes(n); } })));
@@ -167,13 +167,13 @@
   function convShow() { const v = Number($('#cvV').value) || 0, a = $('#cvA').value, b = $('#cvB').value; const rate = (c) => (c === 'BRL' ? 1 : (qData.find((q) => q.code === c) || {}).bid); const x = rate(a), y = rate(b); $('#cvR').textContent = x && y ? '= ' + money(v * x / y) + ' ' + b : ''; }
   ['#cvV', '#cvA', '#cvB'].forEach((i) => $(i).addEventListener('input', convShow)); $('#qtRef').onclick = () => loadQuotes();
   setInterval(() => { if (!shell.classList.contains('open')) return; if (tabNow === 'cotacoes') loadQuotes(); else if (tabNow === 'clima') loadWx(false); else if (tabNow === 'noticias') loadNews(); }, 120000);
-  async function loadModels() { const r = await api.invoke('models:stats'); if (!r.ok) return; $('#mdlStats').replaceChildren(...(r.data.length ? r.data : []).slice(0, 14).map((m) => h('div', { class: 'mdl' }, h('span', { text: m.model + (m.model === r.last ? ' ← agora' : '') }), h('small', { text: m.ok + ' ok' }), h('small', { text: m.coolSec > 0 ? '⏳ ' + m.coolSec + ' s' : m.limited ? m.limited + ' limites' : '' })))); if (!r.data.length) $('#mdlStats').replaceChildren(h('div', { class: 'sub', text: 'Os modelos aparecem aqui conforme são usados (o Zeus alterna entre todos os grátis da sua chave).' })); }
+  async function loadModels() { const r = await api.invoke('models:stats'); if (!r.ok) return; $('#mdlStats').replaceChildren(...(r.data.length ? r.data : []).slice(0, 14).map((m) => h('div', { class: 'mdl' }, h('span', { text: m.model + (m.model === r.last ? ' ← agora' : '') }), h('small', { text: m.ok + ' ok' }), h('small', { text: m.coolSec > 0 ? '⏳ ' + m.coolSec + ' s' : m.limited ? m.limited + ' limites' : '' })))); if (!r.data.length) $('#mdlStats').replaceChildren(h('div', { class: 'sub', text: 'Os modelos aparecem aqui conforme são usados (o Assistant Lago alterna entre todos os grátis da sua chave).' })); }
   api.on('usage', () => { if (tabNow === 'ajustes') loadModels(); });
   const THEMES = [['#00e5ff', 'Ciano'], ['#39ff88', 'Verde'], ['#b36bff', 'Roxo'], ['#ff9f1c', 'Laranja'], ['#ff5c8a', 'Rosa'], ['#ff4d4d', 'Vermelho'], ['#ffd23f', 'Amarelo'], ['#4d7cff', 'Azul']];
   $('#themeRow').replaceChildren(...THEMES.map(([c, n]) => h('button', { class: 'sw3', type: 'button', title: n, style: 'background:' + c + ';color:' + c, onclick: () => api.invoke('settings:set', { ui: { accent: c } }) })));
   const netShow = (r) => { $('#netD').textContent = r.down != null ? r.down : '—'; $('#netU').textContent = r.up != null ? r.up : '—'; $('#netP').textContent = r.ping != null ? r.ping : '—'; };
   api.on('net:progress', (p) => { if (p.phase === 'start') { $('#netGo').disabled = true; $('#netMsg').textContent = 'Medindo…'; $('#netD').textContent = $('#netU').textContent = $('#netP').textContent = '…'; } else if (p.phase === 'ping') { $('#netP').textContent = p.ping; $('#netMsg').textContent = 'Testando download…'; } else if (p.phase === 'down') { $('#netD').textContent = p.mbps ?? '—'; if (p.done) $('#netMsg').textContent = 'Testando upload…'; } else if (p.phase === 'up') { $('#netU').textContent = p.mbps ?? '—'; } else if (p.phase === 'error') { $('#netMsg').textContent = p.message; $('#netGo').disabled = false; } });
-  api.on('net:result', (r) => { netShow(r); $('#netMsg').textContent = '✔ Concluído às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); $('#netGo').disabled = false; });
+  api.on('net:result', (r) => { netShow(r); $('#netMsg').textContent = '✔ Concluído às ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); $('#netGo').disabled = false; });
   $('#netGo').onclick = () => { api.invoke('net:speed'); };
   const haMsg = (t, bad) => { const e = $('#haMsg'); e.textContent = t || ''; e.style.color = bad ? 'var(--bad)' : 'var(--ok)'; };
   $('#haSave').onclick = async () => { await api.invoke('secret:set', { key: 'ha_token', value: $('#haTok').value }); $('#haTok').value = ''; haMsg('Token salvo.'); };
@@ -181,7 +181,7 @@
   let aiBusy = false;
   async function aiLoad() {
     let st; try { st = await api.invoke('ai:status'); } catch { return; } if (!st) return;
-    $('#aiSt').textContent = st.running ? '✔ Ollama rodando. Modelo ligado: ' + (st.model || 'nenhum') : st.installed ? 'Ollama instalado, mas desligado (ele liga sozinho ao instalar um modelo ou ao abrir o Zeus).' : 'Ollama ainda não instalado: o botão “Instalar e ligar” já instala tudo.';
+    $('#aiSt').textContent = st.running ? '✔ Ollama rodando. Modelo ligado: ' + (st.model || 'nenhum') : st.installed ? 'Ollama instalado, mas desligado (ele liga sozinho ao instalar um modelo ou ao abrir o Assistant Lago).' : 'Ollama ainda não instalado: o botão “Instalar e ligar” já instala tudo.';
     const hw = st.hw || {}; $('#aiHw').textContent = hw.gpu ? `Placa de vídeo: ${hw.gpu} — ${(hw.vramMB / 1024).toFixed(0)} GB de VRAM. Sugestão para ela: ${hw.rec}.` : 'Não detectei placa NVIDIA: sugiro um modelo leve, que roda até no processador.';
     $('#aiDir').value = st.dir ? st.modelsDir : ''; $('#aiAppDir').disabled = !st.dir;
     $('#aiDirInfo').textContent = st.dir ? `Pasta: ${st.modelsDir}${st.freeGB != null ? ' · livre na unidade: ' + st.freeGB + ' GB' : ''}. Modelos que já estavam na pasta antiga continuam lá (mova ou apague à mão).` : 'Sem pasta escolhida: tudo vai para a unidade C: (padrão do Windows).';
@@ -246,7 +246,7 @@
   $('#clScan').onclick = scan;
   $('#clRun').onclick = async () => { const ids = $$('#cleanList input:checked').map((e) => e.dataset.id); if (!ids.length) return toast('Marque pelo menos um item.'); await api.invoke('clean:run', { itens: ids }); scan(); };
   const refSch = async () => { const r = await api.invoke('reminders:list'); const l = r.items.filter((i) => i.type === 'schedule'); $('#schList').replaceChildren(...l.map((i) => h('div', { class: 'li' }, h('span', { class: 'g', text: `${i.text} — ${i.repeat.time} ${i.repeat.days.length ? '(' + i.repeat.days.map((d) => 'DSTQQSS'[d]).join('') + ')' : '(todo dia)'}` }), h('button', { text: '✕', onclick: async () => { await api.invoke('reminders:cancel', { id: i.id }); refSch(); } })))); };
-  $('#schAdd').onclick = async () => { const days = $('#schFreq').value ? $('#schFreq').value.split(',').map(Number) : []; await api.invoke('reminders:schedule', { label: 'Limpeza automática', tool: 'limpar', args: { itens: ['temp', 'cache', 'miniaturas', 'navegadores', 'lixeira', 'dns'] }, time: $('#schTime').value || '03:00', days }); toast('Limpeza agendada (o Zeus precisa estar aberto no horário).'); refSch(); };
+  $('#schAdd').onclick = async () => { const days = $('#schFreq').value ? $('#schFreq').value.split(',').map(Number) : []; await api.invoke('reminders:schedule', { label: 'Limpeza automática', tool: 'limpar', args: { itens: ['temp', 'cache', 'miniaturas', 'navegadores', 'lixeira', 'dns'] }, time: $('#schTime').value || '03:00', days }); toast('Limpeza agendada (o Assistant Lago precisa estar aberto no horário).'); refSch(); };
 
   // ---------- sistema
   function meter(label, val, sub, hot) { return h('div', { class: 'meter' }, h('small', { text: label }), h('b', { text: val }), h('small', { text: sub || '' }), h('div', { class: 'bar' }, h('i', { class: hot ? 'hot' : '', style: `width:${Math.min(100, parseFloat(val) || 0)}%` }))); }
@@ -280,7 +280,7 @@
   async function refRem() {
     const r = await api.invoke('reminders:list'); const L = r.items.filter((i) => i.type !== 'schedule');
     $('#remList').replaceChildren(...(L.length ? L.map((i) => h('div', { class: 'li' }, h('span', { class: 'g', text: i.desc }), h('button', { text: '✕', onclick: async () => { await api.invoke('reminders:cancel', { id: i.id }); refRem(); } }))) : [h('div', { class: 'sub', text: 'Nada agendado.' })]));
-    $('#noteList').replaceChildren(...(r.notes || []).slice().reverse().map((n) => h('div', { class: 'li' }, h('span', { class: 'g', text: n.text, title: new Date(n.t).toLocaleString('pt-BR') }), h('button', { text: '✕', onclick: async () => { await api.invoke('notes:delete', { id: n.id }); refRem(); } }))));
+    $('#noteList').replaceChildren(...(r.notes || []).slice().reverse().map((n) => h('div', { class: 'li' }, h('span', { class: 'g', text: n.text, title: new Date(n.t).toLocaleString('fr-FR') }), h('button', { text: '✕', onclick: async () => { await api.invoke('notes:delete', { id: n.id }); refRem(); } }))));
     refSch();
   }
   api.on('reminders', () => { if (tabNow === 'rotinas') refRem(); });
@@ -297,7 +297,7 @@
   $('#ccAdd').onclick = async () => { try { const name = $('#ccName').value.trim(); const phrases = $('#ccPh').value.split(',').map((s) => s.trim()).filter(Boolean); if (!name || !phrases.length) throw new Error('Informe o nome e ao menos uma frase.'); const steps = parseSteps($('#ccSteps').value); if (!steps.length) throw new Error('Adicione ao menos um passo.'); await api.invoke('settings:set', { customCommands: [...S.customCommands.filter((c) => c.name !== name), { name, phrases, steps }] }); $('#ccErr').textContent = ''; $('#ccName').value = $('#ccPh').value = $('#ccSteps').value = ''; toast('Comando salvo!'); } catch (e) { $('#ccErr').textContent = e.message; } };
 
   // ---------- histórico
-  async function refHist() { const l = await api.invoke('history:get'); $('#hist').replaceChildren(...l.slice().reverse().map((e) => h('div', { class: 'li' }, h('small', { text: new Date(e.t).toLocaleTimeString('pt-BR') }), h('span', { class: 'g', text: `[${e.kind}] ${e.text}`, title: e.text })))); }
+  async function refHist() { const l = await api.invoke('history:get'); $('#hist').replaceChildren(...l.slice().reverse().map((e) => h('div', { class: 'li' }, h('small', { text: new Date(e.t).toLocaleTimeString('fr-FR') }), h('span', { class: 'g', text: `[${e.kind}] ${e.text}`, title: e.text })))); }
   $('#hRef').onclick = refHist; $('#hClr').onclick = async () => { await api.invoke('history:clear'); refHist(); }; $('#hOpen').onclick = () => api.invoke('app:openPath', { which: 'dados' });
 
   // ---------- início

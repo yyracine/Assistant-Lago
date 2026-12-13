@@ -14,7 +14,8 @@ const profilesMod = require('./src/profiles'); const organize = require('./src/o
 const VERSION = require('./package.json').version;
 const { makeFetch } = require('./src/http'); const { net } = require('electron'); const zfetch = makeFetch(net);
 
-app.setAppUserModelId('tech.xerife.zeus');
+try { app.setName('Assistant Lago'); } catch {} // nom affiché dans Windows (dossiers de données, notifications)
+app.setAppUserModelId('tech.assistantlago.app');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 let cloud, localai, ollama, settings, logger, gemini, reminders, monitor, gamer, spotify, phone, brain, voice, tools, ui = { origin: '' }, transfer = null;
@@ -24,12 +25,24 @@ let xCtx = null, xSvc = null, trayCustom = null, deps0 = null; let speakId = 0; 
 const PANEL_W = () => Math.min(settings.get().ui.compact.w, screen.getPrimaryDisplay().workArea.width - 60), PANEL_H = () => Math.min(settings.get().ui.compact.h, screen.getPrimaryDisplay().workArea.height - 60);
 const PAD = 12; // margem transparente (sombra) ao redor do painel
 
+// ---------------- version française : traduction des textes sortants
+const FRi = require('./src/i18n/fr'); const tr = FRi.t, trDeep = FRi.tDeep;
+// menus (barre d'état et menus contextuels) : libellés en français
+if (Menu && typeof Menu.buildFromTemplate === 'function') { const _buildMenu = Menu.buildFromTemplate.bind(Menu);
+  Menu.buildFromTemplate = (tpl) => _buildMenu((tpl || []).map((it) => (it && typeof it.label === 'string' ? { ...it, label: tr(it.label) } : it))); }
+// boîtes de dialogue natives
+function trDialogOpts(a) { if (!a || typeof a !== 'object') return a; const o = { ...a }; for (const k of ['title', 'message', 'detail', 'checkboxLabel', 'buttonLabel']) if (typeof o[k] === 'string') o[k] = tr(o[k]); if (Array.isArray(o.buttons)) o.buttons = o.buttons.map((s) => tr(s)); if (Array.isArray(o.filters)) o.filters = o.filters.map((f) => ({ ...f, name: tr(f.name) })); return o; }
+if (dialog) { const wrapD = (fn) => (typeof fn !== 'function' ? fn : function (a, b) { return fn.call(dialog, trDialogOpts(a), b); });
+  dialog.showMessageBox = wrapD(dialog.showMessageBox); dialog.showOpenDialog = wrapD(dialog.showOpenDialog); dialog.showSaveDialog = wrapD(dialog.showSaveDialog);
+  if (typeof dialog.showErrorBox === 'function') { const eb = dialog.showErrorBox.bind(dialog); dialog.showErrorBox = (a, b) => eb(tr(a), tr(b)); } }
+
 const all = () => [orb, panel, engine].filter((w) => w && !w.isDestroyed());
+// (les textes affichés sont traduits à l'écran par renderer/fr.js : envoyer les charges utiles intactes)
 const broadcast = (ch, p) => all().forEach((w) => { try { w.webContents.send(ch, p); } catch {} });
 const toPanel = (ch, p) => { if (panel && !panel.isDestroyed()) try { panel.webContents.send(ch, p); } catch {} };
 const emit = (ch, p, kind) => { if (ch === 'chime') return toEngine('engine:chime', { kind: p }); if (ch === 'toast') return toast(typeof p === 'string' ? p : (p && p.text) || '', kind || (p && p.kind) || 'info'); if (ch === 'player:load' && p && p.show) { showPanel(panelMode === 'full' ? 'full' : 'compact', { focus: false }); toPanel('ui:goto', 'player'); } broadcast(ch, p); };
 const toEngine = (ch, p) => { if (engine && !engine.isDestroyed()) try { engine.webContents.send(ch, p); } catch {} };
-function toast(text, kind = 'info') { logger && logger.add('aviso', text); broadcast('toast', { text, kind }); }
+function toast(text, kind = 'info') { logger && logger.add('aviso', text); broadcast('toast', { text: tr(text), kind }); }
 function openExternal(url) { if (!/^(https?:|spotify:)/i.test(String(url))) return Promise.resolve(); return shell.openExternal(String(url)); }
 
 // ---------------- estado / modo
@@ -39,12 +52,12 @@ function setMode(m) {
   if (m !== 'idle') { touch(); if (asleep && (m === 'thinking' || m === 'speaking')) wakeUp('voz'); }
   mode = m; broadcast('state', stateObj());
   broadcast('duck', { on: settings.get().system.duck && (m === 'thinking' || m === 'speaking') });
-  if (tray) tray.setToolTip(`${settings.get().name} — ${{ idle: 'aguardando', listening: 'ouvindo', thinking: 'pensando', speaking: 'falando', muted: 'privacidade (mudo)' }[stateObj().mode] || ''}`);
+  if (tray) tray.setToolTip(`${settings.get().name} — ${{ idle: 'en attente', listening: 'à l’écoute', thinking: 'réflexion', speaking: 'parle', muted: 'confidentialité (muet)' }[stateObj().mode] || ''}`);
 }
 
 // ---------------- janelas
 function webPrefs(throttle = false) { return { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: !!throttle, autoplayPolicy: 'no-user-gesture-required', spellcheck: false }; }
-// janelas novas: as do próprio Zeus abrem no navegador; as pedidas pelo quadro de anúncio só abrem se a pessoa clicou nele (nada de popunder)
+// janelas novas: as do próprio Assistant Lago abrem no navegador; as pedidas pelo quadro de anúncio só abrem se a pessoa clicou nele (nada de popunder)
 function lock(w) { w.webContents.setWindowOpenHandler(({ url, referrer }) => { const ref = String((referrer && referrer.url) || ''); if (ref.startsWith(ui.origin) || /^https:\/\/(www\.)?youtube(-nocookie)?\.com\//i.test(ref) || (xCtx && xCtx.adsAllowOpen && xCtx.adsAllowOpen())) openExternal(url); return { action: 'deny' }; }); w.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(ui.origin)) e.preventDefault(); }); }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function orbSize() { return settings.get().ui.orbSize + 16; }
@@ -66,7 +79,7 @@ function createOrb() {
   orb.setAlwaysOnTop(true, 'screen-saver'); orb.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true }); lock(orb);
   orb.loadURL(ui.origin + '/orb.html'); orb.once('ready-to-show', () => orb.showInactive());
 }
-// ---------------- adormecer (opcional): depois de um tempo sem uso o Zeus descarrega a tela pesada (painel) para liberar memória
+// ---------------- adormecer (opcional): depois de um tempo sem uso o Assistant Lago descarrega a tela pesada (painel) para liberar memória
 // e o ícone vira "dormindo". Qualquer clique, atalho, a palavra de ativação ou um aviso acordam tudo e recarregam o painel.
 function sleepEligible() {
   const c = settings.get().sleep || {}; if (!c.on || asleep) return false; if (panelMode !== 'hidden' || pinned || gesture) return false;
@@ -76,7 +89,7 @@ function sleepEligible() {
 function goSleep(force) {
   if (asleep || !panel || panel.isDestroyed()) return false; if (!force && !sleepEligible()) return false;
   asleep = true; try { panel.webContents.loadURL('about:blank'); } catch {} try { session.defaultSession.clearCache(); } catch {}
-  try { if (typeof global.gc === 'function') global.gc(); } catch {} broadcast('state', stateObj()); buildTray(); logger.add('info', 'Zeus adormeceu (painel descarregado).'); return true;
+  try { if (typeof global.gc === 'function') global.gc(); } catch {} broadcast('state', stateObj()); buildTray(); logger.add('info', 'Assistant Lago adormeceu (painel descarregado).'); return true;
 }
 function wakeUp(why, then) {
   if (!asleep) { if (then) then(); return; } asleep = false; touch(); broadcast('state', stateObj()); buildTray();
@@ -335,6 +348,7 @@ async function speak(text) { // fala e, ao terminar normalmente, toca o "tim" cu
   if (spoke && v.chime !== false && v.endChime !== false) toEngine('engine:chime', { kind: 'done' });
 }
 async function speakInner(text) {
+  text = tr(String(text == null ? '' : text)); // la voix parle toujours en français
   const v = settings.get().voice; if (!v.speak) return; if (v.quiet || (v.quietOnGame && gamer && gamer.active)) return; // modo silencioso: só mostra o texto
   let t = cleanSpeech(text); if (!t) return; const my = ++speakId;
   if (v.shortSpeech !== false && t.length > 320) { let o = ''; for (const x of t.split(/(?<=[.!?])\s+/)) { if (o && (o + ' ' + x).length > 300) break; o = (o + ' ' + x).trim(); } t = o || t.slice(0, 300); } // fala só o essencial; o texto completo fica no painel
@@ -367,7 +381,7 @@ function stopSpeaking() { speakId++; toEngine('engine:stop', {}); for (const [, 
 async function screenshot() {
   const d = screen.getPrimaryDisplay(); const sz = { width: Math.round(d.size.width * d.scaleFactor), height: Math.round(d.size.height * d.scaleFactor) };
   const src = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: sz }); const s = src.find((x) => x.display_id === String(d.id)) || src[0]; if (!s) return null;
-  const dir = path.join(app.getPath('pictures'), 'Zeus'); fs.mkdirSync(dir, { recursive: true });
+  const dir = path.join(app.getPath('pictures'), 'Assistant Lago'); fs.mkdirSync(dir, { recursive: true });
   const f = path.join(dir, 'print_' + new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19) + '.png'); fs.writeFileSync(f, s.thumbnail.toPNG()); return f;
 }
 async function screenshotB64(maxW = 1280) {
@@ -381,7 +395,7 @@ async function runSpeed() {
 }
 async function startTransferSvc() {
   if (transfer) return { ok: true, message: 'A transferência por Wi‑Fi já está ligada.', data: await transferInfo() };
-  const docs = path.join(app.getPath('documents'), 'Zeus'); const p = settings.get().phone;
+  const docs = path.join(app.getPath('documents'), 'Assistant Lago'); const p = settings.get().phone;
   transfer = startTransfer({ control: () => (((settings.get().x || {}).remote || {}).on && xCtx ? xCtx.remoteControl : null), shareDir: p.shareDir || path.join(docs, 'Compartilhado'), receiveDir: p.receiveDir || path.join(docs, 'Recebidos'), onEvent: (e) => {
     if (e.type === 'upload') toast('Recebi do celular: ' + e.name); else if (e.type === 'text') { clipboard.writeText(e.text); toast('Texto do celular copiado para sua área de transferência.'); } else if (e.type === 'stopped') { transfer = null; broadcast('phone:transfer', null); }
   } });
@@ -393,8 +407,8 @@ async function transferInfo() { if (!transfer) return null; let qr = null; try {
 
 async function dailySummary() {
   const parts = []; const now = new Date(); const h = now.getHours(); const set = settings.get();
-  parts.push(`${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}! Hoje é ${now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}.`);
-  if (set.system.city) { try { parts.push(info.weatherSpeech(await info.weather(set.system.city))); } catch { parts.push('Não consegui consultar o clima agora.'); } } else parts.push('Diga sua cidade na aba Clima para eu incluir o tempo.');
+  parts.push(`${h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'} ! Nous sommes le ${now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}.`);
+  if (set.system.city) { try { parts.push(info.weatherSpeech(await info.weather(set.system.city))); } catch { parts.push('Je n’ai pas pu consulter la météo.'); } } else parts.push('Indiquez votre ville dans l’onglet Météo pour que j’ajoute le temps.');
   const today = reminders.list(['reminder', 'alarm', 'timer']).filter((i) => new Date(i.at).toDateString() === now.toDateString());
   parts.push(today.length ? 'Seus lembretes de hoje: ' + today.map((i) => reminders.describe(i)).join('; ') + '.' : 'Você não tem lembretes para hoje.');
   try { const ag = await agenda(0); if (ag.length) parts.push(U.agendaSpeech(ag, 'hoje')); } catch {}
@@ -440,16 +454,16 @@ function buildTray() {
   const s = settings.get();
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: `${s.name} ${VERSION}`, enabled: false }, { type: 'separator' },
-    { label: 'Abrir painel', click: () => { pinned = true; showPanel('compact', { focus: true }); } }, { label: 'Fixar / soltar o painel', click: () => togglePin() }, { label: 'Janela completa', click: () => showPanel('full', { focus: true }) },
-    { label: 'PC Boost agora', click: () => { boostRun().catch(() => {}); } },
-    { label: 'Modo Foco (25 min)', type: 'checkbox', checked: !!(focus && focus.active), click: (mi) => { if (mi.checked) focus.start({ minutes: 25, silence: true, suspend: (settings.get().focus || {}).suspend || [], close: [] }); else focus.stop('manual'); } },
-    { label: 'Painel de hardware flutuante', type: 'checkbox', checked: !!settings.get().widget.on, click: (mi) => widgetSet(mi.checked) },
-    { label: 'Notas e lembretes (barra lateral)', click: () => { showPanel(panelMode === 'full' ? 'full' : 'compact', { focus: true }); toPanel('ui:dock', { open: true }); } },
-    { label: 'Ouvir agora (sem dizer o nome)', click: () => voice.forceNext() },
-    { label: 'Repouso (só ouve a frase de começar)', type: 'checkbox', checked: !!s.voice.standby, click: (mi) => setStandby(mi.checked) },
-    { label: 'Modo privacidade (parar de ouvir)', type: 'checkbox', checked: !s.voice.listening, click: (m) => setListening(!m.checked) },
-    { label: 'Iniciar com o Windows', type: 'checkbox', checked: s.system.autostart, click: (m) => { settings.set({ system: { autostart: m.checked } }); applyAutostart(); } },
-    { type: 'separator' }, { label: 'Sair', click: () => { quitting = true; app.quit(); } },
+    { label: 'Ouvrir le panneau', click: () => { pinned = true; showPanel('compact', { focus: true }); } }, { label: 'Fixer / détacher le panneau', click: () => togglePin() }, { label: 'Fenêtre complète', click: () => showPanel('full', { focus: true }) },
+    { label: 'Boost PC maintenant', click: () => { boostRun().catch(() => {}); } },
+    { label: 'Mode concentration (25 min)', type: 'checkbox', checked: !!(focus && focus.active), click: (mi) => { if (mi.checked) focus.start({ minutes: 25, silence: true, suspend: (settings.get().focus || {}).suspend || [], close: [] }); else focus.stop('manual'); } },
+    { label: 'Panneau matériel flottant', type: 'checkbox', checked: !!settings.get().widget.on, click: (mi) => widgetSet(mi.checked) },
+    { label: 'Notes et rappels (barre latérale)', click: () => { showPanel(panelMode === 'full' ? 'full' : 'compact', { focus: true }); toPanel('ui:dock', { open: true }); } },
+    { label: 'Écouter maintenant (sans dire le nom)', click: () => voice.forceNext() },
+    { label: 'Veille (n’écoute que la phrase de réveil)', type: 'checkbox', checked: !!s.voice.standby, click: (mi) => setStandby(mi.checked) },
+    { label: 'Mode confidentialité (arrêter d’écouter)', type: 'checkbox', checked: !s.voice.listening, click: (m) => setListening(!m.checked) },
+    { label: 'Démarrer avec Windows', type: 'checkbox', checked: s.system.autostart, click: (m) => { settings.set({ system: { autostart: m.checked } }); applyAutostart(); } },
+    { type: 'separator' }, { label: 'Quitter', click: () => { quitting = true; app.quit(); } },
   ]));
 }
 // 1.14: na versão portátil o process.execPath é uma pasta temporária que some; o Windows tem que abrir o .exe portátil de verdade
@@ -501,7 +515,7 @@ function setupIpc() {
   H('phone:connect', ({ hostport }) => phone.connect(String(hostport || '').trim())); H('phone:pair', ({ hostport, code }) => phone.pair(String(hostport || '').trim(), String(code || '').trim()));
   H('phone:disconnect', () => { phone.cancelPairing(); return phone.disconnectAll(); }); H('phone:qr', () => phone.qrPairing()); H('phone:qrCancel', () => { phone.cancelPairing(); return { ok: true }; });
   H('phone:push', async () => { const r = await dialog.showOpenDialog(panel, { properties: ['openFile', 'multiSelections'] }); if (r.canceled) return { ok: false, message: 'Cancelado.' }; let last; for (const f of r.filePaths) last = await phone.pushFile(f); return last; });
-  H('phone:pull', async () => { const dest = path.join(app.getPath('documents'), 'Zeus', 'Do celular'); return phone.pull('/sdcard/DCIM/Camera', dest); });
+  H('phone:pull', async () => { const dest = path.join(app.getPath('documents'), 'Assistant Lago', 'Do celular'); return phone.pull('/sdcard/DCIM/Camera', dest); });
   H('phone:airplay', () => phone.airplay()); H('phone:transferStart', () => startTransferSvc()); H('phone:transferStop', () => { if (transfer) transfer.stop(); return { ok: true }; });
   H('phone:batteries', async () => { const l = [...(await monitor.controllers()), ...(await phone.batteries())]; broadcast('batteries', l); return l; });
   H('spotify:connect', () => spotify.connect().then((r) => { broadcast('settings', settings.forUi()); return r; }));
@@ -529,7 +543,7 @@ function setupIpc() {
   H('gemini:models', async () => { try { return { ok: true, models: await gemini.listModels() }; } catch (e) { return { ok: false, message: friendly(e) }; } });
   H('history:get', () => logger.recent(120)); H('history:clear', () => { logger.clear(); return { ok: true }; });
   H('app:openExternal', ({ url }) => { openExternal(url); return { ok: true }; });
-  H('app:openPath', ({ which }) => { const p = which === 'recebidos' ? (transfer?.receiveDir || settings.get().phone.receiveDir || path.join(app.getPath('documents'), 'Zeus', 'Recebidos')) : which === 'prints' ? path.join(app.getPath('pictures'), 'Zeus') : which === 'backups' ? path.join(app.getPath('userData'), 'desinstalador-backups') : which === 'scripts' ? path.join(app.getPath('documents'), 'Zeus', 'Scripts') : which === 'gravacoes' ? path.join(app.getPath('videos'), 'Zeus') : app.getPath('userData'); fs.mkdirSync(p, { recursive: true }); shell.openPath(p); return { ok: true }; });
+  H('app:openPath', ({ which }) => { const p = which === 'recebidos' ? (transfer?.receiveDir || settings.get().phone.receiveDir || path.join(app.getPath('documents'), 'Assistant Lago', 'Recebidos')) : which === 'prints' ? path.join(app.getPath('pictures'), 'Assistant Lago') : which === 'backups' ? path.join(app.getPath('userData'), 'desinstalador-backups') : which === 'scripts' ? path.join(app.getPath('documents'), 'Assistant Lago', 'Scripts') : which === 'gravacoes' ? path.join(app.getPath('videos'), 'Assistant Lago') : app.getPath('userData'); fs.mkdirSync(p, { recursive: true }); shell.openPath(p); return { ok: true }; });
   H('app:info', () => ({ version: VERSION, packaged: app.isPackaged, platform: process.platform }));
   H('orb:preset', ({ name }) => { orbPreset(name); return { ok: true }; });
   H('devices:get', () => deviceList);
@@ -572,7 +586,7 @@ function setupIpc() {
     if (c.error) return broadcast('diag', { kind: 'mic', ok: false, message: c.error });
     const peakDb = c.peak > 0 ? Math.round(20 * Math.log10(c.peak)) : -99;
     if (c.peak < 0.01 && c.raw >= 0.01) { settings.set({ voice: { denoise: 'off' } }); return broadcast('diag', { kind: 'mic', ok: false, message: 'O microfone capta, mas o supressor de ruído estava anulando o som. Desliguei o supressor (Ajustes → Voz e áudio); teste de novo.' }); }
-    if (c.peak < 0.01) return broadcast('diag', { kind: 'mic', ok: false, message: `Nenhum som chegou (pico ${peakDb} dB). O microfone escolhido está mudo ou é o errado (em microfones USB, como o Fifine, veja se o botão/toque de mudo não está ativo e se outro programa, como OBS ou Discord, não o está usando). Clique em "Procurar microfone" para eu achar o que funciona, ou troque o "Microfone do Zeus" em Ajustes e confira Windows > Privacidade > Microfone.` });
+    if (c.peak < 0.01) return broadcast('diag', { kind: 'mic', ok: false, message: `Nenhum som chegou (pico ${peakDb} dB). O microfone escolhido está mudo ou é o errado (em microfones USB, como o Fifine, veja se o botão/toque de mudo não está ativo e se outro programa, como OBS ou Discord, não o está usando). Clique em "Procurar microfone" para eu achar o que funciona, ou troque o "Microfone do Assistant Lago" em Ajustes e confira Windows > Privacidade > Microfone.` });
         if (!cloud.key('groq') && !gemini.hasKey()) return broadcast('diag', { kind: 'mic', ok: true, message: `O microfone está captando (pico ${peakDb} dB). Falta salvar a chave grátis do Groq (Ajustes → IAs e chaves) para eu entender o que você diz.` });
     try { const t0 = Date.now(); const useG = !cloud.key('groq'); const t = useG ? await gemini.transcribe(c.wavB64, settings.get().name) : await cloud.transcribe(c.wavB64, settings.get().name); const via = useG ? (gemini.lastModel || 'Gemini') : 'Groq Whisper'; const sec = ((Date.now() - t0) / 1000).toFixed(1);
       broadcast('diag', { kind: 'mic', ok: !!t, message: t ? `Captei e entendi (${via}, ${sec} s): “${t}” (pico ${peakDb} dB)` : `O microfone capta (pico ${peakDb} dB), mas não achei fala. Fale mais perto/alto durante os 4 segundos.` }); }
@@ -587,9 +601,38 @@ function setupIpc() {
 }
 
 // ---------------- inicialização
+// Un profil venu de la version « Zeus » (portugaise) est adapté au français : nom, phrases de veille,
+// voix et thèmes par défaut.
+function migrateFrenchDefaults() {
+  try {
+    const s = settings.get(); const patch = {}; const voice = {};
+    if (/^\s*zeus\s*$/i.test(s.name || '')) { patch.name = 'Assistant Lago'; const al = (s.aliases || []).filter((a) => !/^\s*zeus\s*$/i.test(a)); patch.aliases = [...new Set(['Lago', 'Assistant', ...al])]; }
+    if (/^(começar|comecar)$/i.test(s.voice.startPhrase || '')) voice.startPhrase = 'commencer';
+    if (/^(descansar|parar)$/i.test(s.voice.stopPhrase || '')) voice.stopPhrase = 'repos';
+    if (/^pt-BR/i.test(s.voice.edgeVoice || '')) voice.edgeVoice = 'fr-FR-DeniseNeural';
+    if (/^(faber|cadu|jeff|edresson)$/i.test(s.voice.piperVoice || '')) voice.piperVoice = 'siwis';
+    if (Object.keys(voice).length) patch.voice = voice;
+    const topics = (s.info || {}).topics || [];
+    if (topics.includes('brasil')) patch.info = { topics: topics.map((t) => (t === 'brasil' ? 'france' : t)) };
+    if (Object.keys(patch).length) { settings.set(patch); if (logger) logger.add('info', 'profil adapté à la version française : ' + Object.keys(patch).join(', ')); }
+  } catch {}
+}
+
+// Reprend les réglages et la clé de l'ancienne version « Zeus » au premier lancement.
+function migrateOldProfile(dir) {
+  try {
+    const old = path.join(path.dirname(dir), 'Zeus');
+    if (old === dir || fs.existsSync(path.join(dir, 'settings.json')) || !fs.existsSync(path.join(old, 'settings.json'))) return;
+    fs.mkdirSync(dir, { recursive: true });
+    for (const f of ['settings.json', 'secrets.json', 'notas.json', 'lembretes.json']) { try { if (fs.existsSync(path.join(old, f))) fs.copyFileSync(path.join(old, f), path.join(dir, f)); } catch {} }
+  } catch {}
+}
+
 async function init() {
   const dir = app.getPath('userData');
+  migrateOldProfile(dir);
   settings = new Settings({ dir, crypto: { isAvailable: () => safeStorage.isEncryptionAvailable(), encrypt: (s) => safeStorage.encryptString(s).toString('base64'), decrypt: (b) => safeStorage.decryptString(Buffer.from(b, 'base64')) } });
+  migrateFrenchDefaults();
   try { const al = settings.get().alarms || {}; if (!al.v2) settings.set({ alarms: { v2: true, ...(al.lead === 10 || al.lead === undefined ? { lead: 2 } : {}), ...(!al.seconds ? { seconds: 30 } : {}) } }); } catch {} // 1.12.1: aviso só perto da hora e some sozinho
   logger = new Logger(dir); gemini = new Gemini({ settings, fetchImpl: zfetch }); ollama = new Ollama({ settings }); cloud = new CloudAI({ settings, fetchImpl: zfetch }); localai = new LocalAI({ dir: path.join(dir, 'ia-local'), settings, ollama }); localai.on('progress', (p) => broadcast('ai:progress', p)); gemini.onUsage = (u) => broadcast('usage', u); gemini.onResolve = (kind, m) => { const key = kind === 'tts' ? 'modelTts' : kind === 'transcribe' ? 'modelTranscribe' : 'modelChat'; settings.set({ gemini: { [key]: m } }); logger.add('aviso', 'Modelo Gemini ajustado automaticamente para ' + m); }; reminders = new Reminders({ file: path.join(dir, 'lembretes.json') }); monitor = new Monitor({ settings });
   gamer = new GameMode({ settings, freeRam: () => sys.freeRam() }); spotify = new Spotify({ settings, openExternal, fetchImpl: zfetch });
@@ -621,7 +664,7 @@ async function init() {
     const al = settings.get().alarms || {}; const sound = al.sound !== false && it.sound !== false; const overlay = al.overlay !== false && it.overlay !== false;
     broadcast('alert', { text: msg, type: it.type }); toast(msg, 'alerta');
     if (overlay) { upHidden.delete('r' + it.id); showAlert({ title: { timer: '⏱ Timer', alarm: '⏰ Alarme', reminder: '🔔 Lembrete' }[it.type] || 'Aviso', text: it.text || msg, type: it.type, src: { type: it.type, text: it.text, sound: it.sound, overlay: it.overlay } }); }
-    else { try { new Notification({ title: settings.get().name, body: msg }).show(); } catch {} }
+    else { try { new Notification({ title: settings.get().name, body: tr(msg) }).show(); } catch {} }
     if (sound) { toEngine('engine:chime', { kind: 'alarm' }); if (al.spoken !== false) speak(msg); }
   });
   reminders.on('change', () => { toPanel('reminders', {}); upcomingTick(); }); reminders.start(); setInterval(upcomingTick, 1000); setInterval(() => { try { goSleep(false); } catch {} }, 30000); setInterval(keepOnTop, 2500); ipcMain.handle('x:sleep:now', () => { pinned = false; try { hidePanel(true); } catch {} setTimeout(() => goSleep(true), 350); return { ok: true }; }); ipcMain.handle('x:sleep:wake', () => { wakeUp('manual'); return { ok: true }; }); notes.on('change', () => toPanel('notes:changed', {})); library.on('change', () => toPanel('lib:changed', {})); clipH.on('change', () => toPanel('clip:changed', {}));
@@ -637,12 +680,12 @@ async function init() {
   setMode('idle');
 
   if (!settings.get().firstRunDone) { settings.set({ firstRunDone: true }); setTimeout(() => { showPanel('full', { focus: true }); toPanel('ui:goto', 'ajustes'); }, 1500); }
-  logger.add('app', `Zeus ${VERSION} iniciado`);
+  logger.add('app', `Assistant Lago ${VERSION} iniciado`);
   setTimeout(prewarm, 4000);
 }
 // Aquecimento: deixa pronto o que costuma atrasar o primeiro comando (lista de modelos, conexão com o Gemini, frases curtas em áudio)
 async function prewarm() {
-  try { if (ollama.enabled() && !(await localai.running())) await localai.ensureRunning(); } catch {} // IA local escolhida: liga o Ollama junto com o Zeus
+  try { if (ollama.enabled() && !(await localai.running())) await localai.ensureRunning(); } catch {} // IA local escolhida: liga o Ollama junto com o Assistant Lago
   try { if (gemini.hasKey()) { await gemini.candidates('transcribe'); gemini.candidates('chat').catch(() => {}); } } catch {}
   try { const v = settings.get().voice; if (v.engine === 'edge' && v.speak && !edge.down()) for (const f of ['Pronto.', 'Feito.', 'Ok.', 'Não entendi.', 'Tudo bem, cancelei.']) { if (edge.down()) break; await edge.synth(f, { rate: v.rate || 1 }).catch(() => {}); } } catch {}
 }
@@ -650,9 +693,9 @@ async function prewarm() {
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', (_e, argv) => { if (xCtx && xCtx.handleArgv && xCtx.handleArgv(argv || [])) return; if (panel) { pinned = true; showPanel('compact', { focus: true }); } });
-  app.whenReady().then(init).catch((e) => { console.error(e); dialog.showErrorBox('Zeus', 'Erro ao iniciar: ' + (e && e.stack || e)); app.quit(); });
+  app.whenReady().then(init).catch((e) => { console.error(e); dialog.showErrorBox('Assistant Lago', 'Erreur au démarrage : ' + (e && e.stack || e)); app.quit(); });
   app.on('window-all-closed', (e) => { if (!quitting) e.preventDefault?.(); });
-  let cleaned = false; // ao sair: devolve as notificações do Windows e descongela o que o Zeus congelou
+  let cleaned = false; // ao sair: devolve as notificações do Windows e descongela o que o Assistant Lago congelou
   app.on('before-quit', (e) => { quitting = true; if (cleaned) return; if ((focus && focus.active) || frozenPids.size) { e.preventDefault(); cleaned = true; Promise.allSettled([focus && focus.active ? focus.stop('sair') : null, frozenPids.size ? procs.setSuspended([...frozenPids], false) : null]).then(() => app.quit()); } });
   app.on('will-quit', () => { globalShortcut.unregisterAll(); try { xSvc && xSvc.stop(); monitor && monitor.stop(); reminders && reminders.stop(); gamer && gamer.stop(); devWatch && devWatch.stop(); transfer && transfer.stop(); phone && phone.stopMirror(); } catch {} });
 }

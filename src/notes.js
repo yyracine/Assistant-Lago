@@ -1,6 +1,6 @@
 'use strict';
 // Anotações de verdade: várias notas com título, texto, cor e fixar. Salvas em disco a cada alteração
-// (gravação atômica + cópia .bak da versão anterior), então não se perdem se o Zeus fechar de repente.
+// (gravação atômica + cópia .bak da versão anterior), então não se perdem se o Assistant Lago fechar de repente.
 const fs = require('fs'); const { EventEmitter } = require('events');
 const COLORS = ['', '#ffd23f', '#39ff88', '#00e5ff', '#ff7ac6', '#ff9a3c', '#b69cff'];
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

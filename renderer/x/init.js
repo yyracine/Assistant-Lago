@@ -1,4 +1,4 @@
-// Zeus 1.10 — inicialização das telas novas: eventos do main, busca universal (Ctrl+K), tarefas "Enviar para".
+// Assistant Lago 1.10 — inicialização das telas novas: eventos do main, busca universal (Ctrl+K), tarefas "Enviar para".
 (function () {
   'use strict';
   const K = window.__x; if (!K) return; const { api, toast } = K;

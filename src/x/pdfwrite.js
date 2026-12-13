@@ -28,7 +28,7 @@ function imagesToPdf(pages, { size = 'a4', margin = 24, title = '' } = {}) {
   });
   objs[pagesId - 1] = Buffer.from(`<< /Type /Pages /Kids [${kids.map((k) => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`, 'latin1');
   objs[catalog - 1] = Buffer.from(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`, 'latin1');
-  const hex = Buffer.from('﻿' + String(title || 'Zeus'), 'utf16le').swap16().toString('hex'); const infoId = add(`<< /Producer (Zeus - Xerife Tech) /Title <${hex}> >>`);
+  const hex = Buffer.from('﻿' + String(title || 'Assistant Lago'), 'utf16le').swap16().toString('hex'); const infoId = add(`<< /Producer (Assistant Lago - Xerife Tech) /Title <${hex}> >>`);
   const out = [Buffer.from('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n', 'latin1')]; const offs = []; let pos = out[0].length;
   objs.forEach((o, i) => { offs.push(pos); const b = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`, 'latin1'), o, Buffer.from('\nendobj\n', 'latin1')]); out.push(b); pos += b.length; });
   let xref = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`; for (const o of offs) xref += String(o).padStart(10, '0') + ' 00000 n \n';

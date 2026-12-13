@@ -79,15 +79,15 @@ async function explorerSelection() {
 
 // ---------- "Enviar para" do Windows
 const SENDTO = [
-  { job: 'topdf', name: 'Zeus - Converter para PDF' }, { job: 'pdf2docx', name: 'Zeus - PDF para Word' }, { job: 'pdf2img', name: 'Zeus - PDF para imagens' }, { job: 'imgconv', name: 'Zeus - Imagem para PNG-JPG-WebP' }, { job: 'zip', name: 'Zeus - Compactar em ZIP' }, { job: 'hash', name: 'Zeus - Ver hash do arquivo' },
+  { job: 'topdf', name: 'Assistant Lago - Converter para PDF' }, { job: 'pdf2docx', name: 'Assistant Lago - PDF para Word' }, { job: 'pdf2img', name: 'Assistant Lago - PDF para imagens' }, { job: 'imgconv', name: 'Assistant Lago - Imagem para PNG-JPG-WebP' }, { job: 'zip', name: 'Assistant Lago - Compactar em ZIP' }, { job: 'hash', name: 'Assistant Lago - Ver hash do arquivo' },
 ];
 function jobArgv(argv) { // ['--zeus-job=pdf2docx', 'C:\\a.pdf', ...]
   const a = (argv || []).slice(); const i = a.findIndex((x) => /^--zeus-job=/.test(x)); if (i < 0) return null; const job = a[i].split('=')[1]; const files = a.slice(i + 1).filter((x) => x && !x.startsWith('--')); return SENDTO.some((s) => s.job === job) && files.length ? { job, files } : null;
 }
 async function installSendTo({ exe, appPath, packaged }) {
-  const lines = SENDTO.map((s) => `$l=$ws.CreateShortcut((Join-Path $d ${psq(s.name + '.lnk')}));$l.TargetPath=${psq(exe)};$l.Arguments=${psq((packaged ? '' : '"' + appPath + '" ') + '--zeus-job=' + s.job)};$l.IconLocation=${psq(exe + ',0')};$l.Description='Zeus - Xerife Tech';$l.Save()`);
-  const r = await P.ps(`$ws=New-Object -ComObject WScript.Shell;$d=[Environment]::GetFolderPath('SendTo');${lines.join(';')};'OK'`, { timeout: 20000 }); return { ok: /OK/.test(r.stdout), message: /OK/.test(r.stdout) ? 'Atalhos criados no menu “Enviar para” (clique direito no arquivo → Enviar para → Zeus…).' : 'Não consegui criar os atalhos.' };
+  const lines = SENDTO.map((s) => `$l=$ws.CreateShortcut((Join-Path $d ${psq(s.name + '.lnk')}));$l.TargetPath=${psq(exe)};$l.Arguments=${psq((packaged ? '' : '"' + appPath + '" ') + '--zeus-job=' + s.job)};$l.IconLocation=${psq(exe + ',0')};$l.Description='Assistant Lago - Xerife Tech';$l.Save()`);
+  const r = await P.ps(`$ws=New-Object -ComObject WScript.Shell;$d=[Environment]::GetFolderPath('SendTo');${lines.join(';')};'OK'`, { timeout: 20000 }); return { ok: /OK/.test(r.stdout), message: /OK/.test(r.stdout) ? 'Atalhos criados no menu “Enviar para” (clique direito no arquivo → Enviar para → Assistant Lago…).' : 'Não consegui criar os atalhos.' };
 }
-async function removeSendTo() { const r = await P.ps(`$d=[Environment]::GetFolderPath('SendTo');Get-ChildItem $d -Filter 'Zeus - *.lnk'|Remove-Item -Force;'OK'`, { timeout: 15000 }); return { ok: /OK/.test(r.stdout), message: 'Atalhos “Enviar para” removidos.' }; }
+async function removeSendTo() { const r = await P.ps(`$d=[Environment]::GetFolderPath('SendTo');Get-ChildItem $d -Filter 'Assistant Lago - *.lnk'|Remove-Item -Force;'OK'`, { timeout: 15000 }); return { ok: /OK/.test(r.stdout), message: 'Atalhos “Enviar para” removidos.' }; }
 
 module.exports = { icoFromPngs, pngsFromIco, uniquePath, outDirFor, FF_PRESETS, ffmpegArgs, findFfmpeg, runFfmpeg, wordAvailable, findSoffice, wordConvert, sofficeConvert, explorerSelection, SENDTO, jobArgv, installSendTo, removeSendTo };

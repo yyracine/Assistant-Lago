@@ -1,5 +1,5 @@
-// Zeus 1.16 — anúncio discreto dos patrocinadores no rodapé da tela + "✕ Fechar anúncio" → licença sem anúncios (Pix R$ 7,99, até 10 PCs).
-// O anúncio roda isolado em http://localhost:<porta>/ad/<formato> (outra origem que o painel). O Zeus continua 100% grátis.
+// Assistant Lago 1.16 — anúncio discreto dos patrocinadores no rodapé da tela + "✕ Fechar anúncio" → licença sem anúncios (Pix R$ 7,99, até 10 PCs).
+// O anúncio roda isolado em http://localhost:<porta>/ad/<formato> (outra origem que o painel). O Assistant Lago continua 100% grátis.
 (function () {
   'use strict';
   const K = window.__x; if (!K) return; const { h, $, toast } = K;
@@ -25,7 +25,7 @@
     frame.src = 'http://localhost:' + location.port + '/ad/' + fmt;
     frame.addEventListener('mouseenter', () => K.call('ads:hover', { on: true })); frame.addEventListener('mouseleave', () => K.call('ads:hover', { on: false }));
     const fechar = h('button', { class: 'adx', type: 'button', text: '✕ Fechar anúncio', title: 'Tirar os anúncios', onclick: abrirModal });
-    bar = h('div', { id: 'adbar', class: 'ad-' + fmt }, h('div', { class: 'adtop' }, h('span', { class: 'adlbl', text: w >= 468 ? 'Patrocinado · ajuda a manter o Zeus grátis' : 'Patrocinado' }), fechar), h('div', { class: 'adbox', style: `width:${w}px;height:${hh}px` }, frame));
+    bar = h('div', { id: 'adbar', class: 'ad-' + fmt }, h('div', { class: 'adtop' }, h('span', { class: 'adlbl', text: w >= 468 ? 'Patrocinado · ajuda a manter o Assistant Lago grátis' : 'Patrocinado' }), fechar), h('div', { class: 'adbox', style: `width:${w}px;height:${hh}px` }, frame));
     main.append(bar); main.classList.add('has-ad'); main.style.setProperty('--adh', (hh + 30) + 'px');
   }
   function desmontar() { if (bar) bar.remove(); bar = null; frame = null; fmtAtual = ''; const m = $('main'); if (m) m.classList.remove('has-ad'); }
@@ -61,7 +61,7 @@
       if (st.semAnuncios || !st.quadros) { if (slot) { if (io) io.unobserve(slot); slot.remove(); } continue; }
       if (!slot) {
         slot = h('div', { class: 'adinl vazio' }, h('div', { class: 'adtop' }, h('span', { class: 'adlbl', text: 'Patrocinado' }), h('button', { class: 'adx', type: 'button', text: '✕ Tirar anúncios', title: 'Tirar os anúncios', onclick: abrirModal })));
-        slot._box = h('div', { class: 'adbox' }); slot.append(slot._box, h('div', { class: 'adnote', text: 'Os patrocinadores mantêm o Zeus grátis.' }));
+        slot._box = h('div', { class: 'adbox' }); slot.append(slot._box, h('div', { class: 'adnote', text: 'Os patrocinadores mantêm o Assistant Lago grátis.' }));
         sec.append(slot); if (io) io.observe(slot);
       } else if (slot !== sec.lastElementChild && !slot._fr) sec.append(slot); // a aba montou conteúdo depois: o quadro continua no fim
       if (slot._fr && !sec.getClientRects().length) esvaziar(slot);
@@ -76,7 +76,7 @@
     const corpo = h('div', { class: 'admbody' });
     const box = h('div', { class: 'admbox' },
       h('button', { class: 'admclose', type: 'button', text: '✕', title: 'Fechar', onclick: fecharModal }),
-      h('h3', { text: '🚫 Tirar os anúncios do Zeus' }), corpo);
+      h('h3', { text: '🚫 Tirar os anúncios do Assistant Lago' }), corpo);
     modal = h('div', { id: 'admodal', onclick: (e) => { if (e.target === modal) fecharModal(); } }, box);
     document.body.append(modal); telaInicio(corpo);
   }
@@ -88,11 +88,11 @@
     const msgC = K.msg();
     const tenho = h('details', { class: 'adkey' }, h('summary', { text: 'Tenho uma chave' }), K.row(chaveIn, ativar), msgC);
     corpo.replaceChildren(
-      lead(`O <b>Zeus é totalmente gratuito</b>. Hoje quem ajuda a mantê-lo são os <b>patrocinadores</b>, por isso aparecem anúncios.`),
-      lead(`Se quiser, <b>você pode ser o patrocinador</b>: com <b>${PRECO}</b>, pagos uma vez só, <b>todos os anúncios saem</b> e você ganha uma <b>chave vitalícia</b>. O Zeus fica totalmente limpo, para sempre.`),
+      lead(`O <b>Assistant Lago é totalmente gratuito</b>. Hoje quem ajuda a mantê-lo são os <b>patrocinadores</b>, por isso aparecem anúncios.`),
+      lead(`Se quiser, <b>você pode ser o patrocinador</b>: com <b>${PRECO}</b>, pagos uma vez só, <b>todos os anúncios saem</b> e você ganha uma <b>chave vitalícia</b>. O Assistant Lago fica totalmente limpo, para sempre.`),
       h('div', { class: 'adoffer' },
         h('div', { class: 'adprice', text: PRECO }),
-        h('ul', {}, h('li', { text: 'Pagamento único, no Pix' }), h('li', { text: 'Chave vitalícia: sempre sem anúncios' }), h('li', { text: 'Saem todos os anúncios, o Zeus fica limpo' }), h('li', { text: `Vale em até ${LIMITE} computadores` }), h('li', { text: 'Não é versão Pro: o Zeus continua o mesmo, só sem anúncios' }))),
+        h('ul', {}, h('li', { text: 'Pagamento único, no Pix' }), h('li', { text: 'Chave vitalícia: sempre sem anúncios' }), h('li', { text: 'Saem todos os anúncios, o Assistant Lago fica limpo' }), h('li', { text: `Vale em até ${LIMITE} computadores` }), h('li', { text: 'Não é versão Pro: o Assistant Lago continua o mesmo, só sem anúncios' }))),
       K.row(pagar, msg), tenho);
   }
   function telaPix(corpo, r) {
@@ -113,9 +113,9 @@
   }
   function telaPronto(corpo, chave, comprou) {
     corpo.replaceChildren(
-      lead(comprou ? '✅ <b>Pagamento recebido. Agora você é o patrocinador do Zeus!</b> Todos os anúncios saíram e o Zeus está limpo neste computador.' : '✅ <b>Chave ativada.</b> Os anúncios saíram deste computador.'),
+      lead(comprou ? '✅ <b>Pagamento recebido. Agora você é o patrocinador do Assistant Lago!</b> Todos os anúncios saíram e o Assistant Lago está limpo neste computador.' : '✅ <b>Chave ativada.</b> Os anúncios saíram deste computador.'),
       h('div', { class: 'adkeybig', text: chave }),
-      h('p', { class: 'sub', text: `Esta é a sua chave vitalícia: guarde-a. Ela deixa o Zeus sempre sem anúncios em até ${LIMITE} computadores. Em outro PC, clique em “✕ Fechar anúncio” › “Tenho uma chave”. Ela também fica em Ajustes.` }),
+      h('p', { class: 'sub', text: `Esta é a sua chave vitalícia: guarde-a. Ela deixa o Assistant Lago sempre sem anúncios em até ${LIMITE} computadores. Em outro PC, clique em “✕ Fechar anúncio” › “Tenho uma chave”. Ela também fica em Ajustes.` }),
       K.row(h('button', { type: 'button', text: '📋 Copiar a chave', onclick: () => { K.api.invoke('x:clip:write', { text: chave }); toast('Chave copiada.'); } }), h('button', { class: 'ghost', type: 'button', text: 'Fechar', onclick: fecharModal })));
   }
 
@@ -123,16 +123,16 @@
   function cartaoAjustes() {
     const aj = $('#pane-aj-geral') || $('#tab-ajustes'); if (!aj) return; let c = $('#adcard');
     if (!c) { c = h('div', { id: 'adcard', class: 'card2' }); aj.prepend(c); }
-    if (st.semAnuncios) c.replaceChildren(h('h4', { text: 'Sem anúncios' }), K.sub('Obrigado por patrocinar o Zeus! Este computador está sem anúncios. Sua chave vitalícia (vale em até ' + LIMITE + ' computadores):'), h('div', { class: 'adkeybig', text: st.chave || '—' }),
+    if (st.semAnuncios) c.replaceChildren(h('h4', { text: 'Sem anúncios' }), K.sub('Obrigado por patrocinar o Assistant Lago! Este computador está sem anúncios. Sua chave vitalícia (vale em até ' + LIMITE + ' computadores):'), h('div', { class: 'adkeybig', text: st.chave || '—' }),
       K.row(h('button', { class: 'ghost', type: 'button', text: '📋 Copiar a chave', onclick: () => { K.api.invoke('x:clip:write', { text: st.chave }); toast('Chave copiada.'); } })));
-    else c.replaceChildren(h('h4', { text: 'Anúncios' }), K.sub('O Zeus é grátis e os anúncios são dos patrocinadores. Quer o Zeus totalmente limpo? Seja o patrocinador: ' + PRECO + ' uma vez só e você ganha uma chave vitalícia, sempre sem anúncios, em até ' + LIMITE + ' computadores.'),
+    else c.replaceChildren(h('h4', { text: 'Anúncios' }), K.sub('O Assistant Lago é grátis e os anúncios são dos patrocinadores. Quer o Assistant Lago totalmente limpo? Seja o patrocinador: ' + PRECO + ' uma vez só e você ganha uma chave vitalícia, sempre sem anúncios, em até ' + LIMITE + ' computadores.'),
       K.row(h('button', { type: 'button', text: '✕ Tirar os anúncios', onclick: abrirModal })));
   }
 
   function aplicar(s) { if (s && s.ok) st = s; montar(); inline(); cartaoAjustes(); }
   K.on('ads:changed', aplicar);
   K.whenReady(async () => { aplicar(await K.call('ads:state')); setTimeout(inline, 1500); });
-  setInterval(async () => { if (!st.semAnuncios && !st.quadros) { const s = await K.call('ads:state'); if (s && s.ok && s.quadros) aplicar(s); } }, 30 * 60 * 1000); // virou o dia com o Zeus aberto
+  setInterval(async () => { if (!st.semAnuncios && !st.quadros) { const s = await K.call('ads:state'); if (s && s.ok && s.quadros) aplicar(s); } }, 30 * 60 * 1000); // virou o dia com o Assistant Lago aberto
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('nav button, .subnav button')) setTimeout(inline, 400); }, true);
   window.__zads = { abrir: abrirModal, estado: () => st, montar, inline };
 })();

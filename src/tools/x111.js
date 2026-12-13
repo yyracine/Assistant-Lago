@@ -16,7 +16,7 @@ const CONFIG = { // alvo -> [rótulo, comando]
   'limpeza de disco': ['Limpeza de Disco', 'cleanmgr.exe'], 'firewall': ['Firewall do Windows', 'firewall.cpl'], 'opcoes de energia': ['Opções de Energia', 'powercfg.cpl'], 'configuracoes de som': ['Painel de Som', 'mmsys.cpl'], 'lixeira': ['Lixeira', 'shell:RecycleBinFolder'], 'dispositivos e impressoras': ['Dispositivos e Impressoras', 'control.exe printers'],
 };
 module.exports = function x111(def, d, { S, N, obj }) {
-  const name = () => { try { return d.settings.get().name || 'Zeus'; } catch { return 'Zeus'; } };
+  const name = () => { try { return d.settings.get().name || 'Assistant Lago'; } catch { return 'Assistant Lago'; } };
   def('resposta_local', 'Respostas prontas sem internet: conversa, piadas, curiosidades, contas, datas, feriados, sorteios, dados do PC.', obj({ tipo: S('Tipo da resposta'), valor: N('Número'), valor2: N('Segundo número') }, ['tipo']),
     (a) => { const r = reply(a, { name: name() }); return r ? { ok: true, message: r } : { ok: false, message: 'Isso eu ainda não sei responder sem uma IA.' }; });
   def('abrir_config', 'Abre uma configuração ou ferramenta do Windows (Wi-Fi, Bluetooth, som, vídeo, gerenciador de dispositivos, Windows Update...).', obj({ alvo: S('Nome da configuração') }, ['alvo']), async (a) => {

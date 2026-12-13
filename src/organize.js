@@ -48,7 +48,7 @@ async function undo(logFile) {
 async function renamePreview(dir, { pattern = '{nome}', prefix = '', start = 1, pad = 2, only = '', find = '', replace = '' } = {}) {
   if (!safeDir(dir)) throw new Error('Escolha uma pasta (não vale o disco inteiro nem pastas do Windows).');
   const ents = (await fsp.readdir(dir, { withFileTypes: true })).filter((e) => e.isFile() && !e.name.startsWith('.') && !/^desktop\.ini$/i.test(e.name)); const exts = String(only || '').toLowerCase().split(/[ ,;]+/).map((x) => x.replace(/^\./, '')).filter(Boolean);
-  const list = ents.filter((e) => !exts.length || exts.includes(path.extname(e.name).slice(1).toLowerCase())).map((e) => e.name).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
+  const list = ents.filter((e) => !exts.length || exts.includes(path.extname(e.name).slice(1).toLowerCase())).map((e) => e.name).sort((a, b) => a.localeCompare(b, 'fr-FR', { numeric: true }));
   const out = []; const taken = new Set(list.map((x) => x.toLowerCase())); let n = Number(start) || 1;
   for (const name of list) {
     const ext = path.extname(name), base = path.basename(name, ext); let st = null; try { st = await fsp.stat(path.join(dir, name)); } catch {}

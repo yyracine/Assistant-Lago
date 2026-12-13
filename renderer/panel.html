@@ -1,33 +1,33 @@
 <!doctype html>
-<html lang="pt-BR"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>Zeus</title><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="z19.css"><link rel="stylesheet" href="x/x.css">
+<html lang="fr"><head><link rel="icon" href="data:,"><meta charset="utf-8"><title>Assistant Lago</title><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="z19.css"><link rel="stylesheet" href="x/x.css">
 </head>
 <body>
 <div id="shell" class="compact below">
   <div id="rz"><i data-e="n"></i><i data-e="s"></i><i data-e="w"></i><i data-e="e"></i><i data-e="nw"></i><i data-e="ne"></i><i data-e="sw"></i><i data-e="se"></i></div>
-  <div id="pal" class="hide"><div class="palbox"><input id="palIn" placeholder="Ir para uma aba… ou pergunte ao Zeus (Enter)" autocomplete="off"><div id="palList"></div><div class="palhint">↑↓ escolhe · Enter abre · Esc fecha · Ctrl+K abre de qualquer lugar · Alt+←/→ volta e avança · Ctrl+1…9 abas</div></div></div>
+  <div id="pal" class="hide"><div class="palbox"><input id="palIn" placeholder="Ir para uma aba… ou pergunte ao Assistant Lago (Enter)" autocomplete="off"><div id="palList"></div><div class="palhint">↑↓ escolhe · Enter abre · Esc fecha · Ctrl+K abre de qualquer lugar · Alt+←/→ volta e avança · Ctrl+1…9 abas</div></div></div>
   <div id="vtut" class="hide"><div class="vtbox">
-    <h3>🎙️ Conversar por voz com o <span class="nmv">Zeus</span></h3>
+    <h3>🎙️ Conversar por voz com o <span class="nmv">Assistant Lago</span></h3>
     <div class="sub">A voz é opcional e grátis. Para eu entender o que você fala, uso o reconhecimento do <b>Groq</b>, que dá uma chave gratuita. Leva 1 minuto:</div>
     <ol class="vtsteps">
       <li>Clique em <b>🔑 Abrir o site do Groq</b> e entre com sua conta Google (ou e-mail).</li>
-      <li>No site, clique em <b>Create API Key</b>, dê um nome (ex.: Zeus) e clique em <b>Submit</b>.</li>
+      <li>No site, clique em <b>Create API Key</b>, dê um nome (ex.: Assistant Lago) e clique em <b>Submit</b>.</li>
       <li>Clique em <b>Copy</b> para copiar a chave (começa com <code>gsk_</code>).</li>
       <li>Cole aqui embaixo e clique em <b>Salvar e ligar a voz</b>.</li>
     </ol>
     <div class="row"><button id="vtOpen" type="button">🔑 Abrir o site do Groq</button></div>
     <div class="row"><input id="vtKey" type="password" placeholder="Cole aqui a chave (gsk_…)" autocomplete="off" style="flex:1"><button id="vtSave" type="button">Salvar e ligar a voz</button></div>
     <div id="vtMsg" class="sub"></div>
-    <div class="sub">A mesma chave também deixa o chat mais esperto. Depois é só dizer “Oi <span class="nmv">Zeus</span>, …”. Dá para trocar ou apagar a chave em Ajustes → IAs e chaves.</div>
+    <div class="sub">A mesma chave também deixa o chat mais esperto. Depois é só dizer “Oi <span class="nmv">Assistant Lago</span>, …”. Dá para trocar ou apagar a chave em Ajustes → IAs e chaves.</div>
     <div class="row" style="justify-content:flex-end"><button id="vtClose" class="ghost" type="button">Agora não</button></div>
   </div></div>
   <div id="card">
     <header id="hdr">
       <div class="logo"><svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="40" fill="none" stroke="currentColor" stroke-width="5"/><ellipse cx="36" cy="44" rx="11" ry="13" fill="#fff"/><ellipse cx="64" cy="44" rx="11" ry="13" fill="#fff"/><circle cx="38" cy="45" r="6" fill="#06101f"/><circle cx="66" cy="45" r="6" fill="#06101f"/><path d="M28 80q-8 9-2 15M42 84q-4 7 0 13M58 84q4 7 0 13M72 80q8 9 2 15" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
-      <div class="ttl"><b id="nm">Zeus</b><small id="stt">aguardando</small></div>
+      <div class="ttl"><b id="nm">Assistant Lago</b><small id="stt">aguardando</small></div>
       <div class="hbtn">
-        <button id="bMic" class="micon" title="Microfone: ligado = você fala com o Zeus por voz. Desligado = uso manual (digitando).">🎙️ Mic</button>
+        <button id="bMic" class="micon" title="Microfone: ligado = você fala com o Assistant Lago por voz. Desligado = uso manual (digitando).">🎙️ Mic</button>
         <button id="bStop" title="Parar de falar" class="hide">🔇</button>
-        <button id="bPin" title="Fixar o painel aberto (ou dois cliques no ícone do Zeus)">📌</button>
+        <button id="bPin" title="Fixar o painel aberto (ou dois cliques no ícone do Assistant Lago)">📌</button>
         <button id="bDock" title="Ferramentas laterais (Ctrl+J)">🧰</button>
         <button id="bFull" title="Janela completa (clique duplo no topo)">⤢</button>
         <button id="bMin" title="Recolher">—</button>
@@ -47,10 +47,10 @@
       <main>
         <!-- INÍCIO -->
         <section id="tab-inicio" class="tab active">
-          <div class="hero"><div class="say">Diga <b>“Oi <span class="nmv">Zeus</span>”</b> e peça o que quiser</div><div id="micmsg" class="sub"></div>
-            <div class="hear"><div class="lvl"><i id="lvlBar"></i></div><div id="useTxt" class="sub" style="float:right"></div><div id="hearTxt" class="sub">🎤 Ouvindo… fale “Oi <span class="nmv">Zeus</span>”</div></div></div>
+          <div class="hero"><div class="say">Diga <b>“Oi <span class="nmv">Assistant Lago</span>”</b> e peça o que quiser</div><div id="micmsg" class="sub"></div>
+            <div class="hear"><div class="lvl"><i id="lvlBar"></i></div><div id="useTxt" class="sub" style="float:right"></div><div id="hearTxt" class="sub">🎤 Ouvindo… fale “Oi <span class="nmv">Assistant Lago</span>”</div></div></div>
           <div id="tasks"></div>
-          <div id="chat" class="chat"><div class="msg z">Olá! Eu sou o <span class="nmv">Zeus</span>. Posso limpar o Windows, liberar RAM, abrir sites e programas, criar lembretes, controlar o PC e muito mais. Fale ou digite um comando.</div></div>
+          <div id="chat" class="chat"><div class="msg z">Olá! Eu sou o <span class="nmv">Assistant Lago</span>. Posso limpar o Windows, liberar RAM, abrir sites e programas, criar lembretes, controlar o PC e muito mais. Fale ou digite um comando.</div></div>
           <div id="confirm" class="confirm hide"><span id="cfq"></span><button id="cfY" class="ok">Sim</button><button id="cfN" class="no">Não</button></div>
           <form id="tf" class="tf"><input id="ti" type="text" placeholder="Digite um comando… (ex.: abre o youtube)" autocomplete="off"><button type="button" id="bMic" title="Falar agora (sem dizer o nome)">🎤</button><button type="submit" title="Enviar">➤</button></form>
           <div class="chips">
@@ -145,8 +145,8 @@
         </div>
 </section>
 <section id="tab-ajustes" class="tab" data-subs="geral:Geral,ia:IAs e chaves,voz:Voz e áudio,integracoes:Integrações,historico:Histórico">
-<div class="pane" data-sub="geral" id="pane-aj-geral">          <div id="onb" class="card2 hide"><h4>👋 Primeiros passos</h4><div class="sub">1) Digite um pedido na caixa do Início (ex.: “limpar o Windows”) — funciona sem nada configurado. 2) Para o chat responder qualquer pergunta e para conversar por voz, pegue a chave grátis do Groq em <b>IAs e chaves</b>. 3) Ligue o 🎙️ Mic no topo e diga “Oi <span class="nmv">Zeus</span>”.</div></div>
-          <div class="card2"><h4>Nome do assistente</h4><div class="row"><input id="nameIn" maxlength="24" placeholder="Zeus"><button id="nameSave">Salvar nome</button></div><div class="sub">Gatilhos: “Oi / Opa / Fala / E aí / Ei + nome”, ou só “nome, faça isso”. Troque quando quiser.</div>
+<div class="pane" data-sub="geral" id="pane-aj-geral">          <div id="onb" class="card2 hide"><h4>👋 Primeiros passos</h4><div class="sub">1) Digite um pedido na caixa do Início (ex.: “limpar o Windows”) — funciona sem nada configurado. 2) Para o chat responder qualquer pergunta e para conversar por voz, pegue a chave grátis do Groq em <b>IAs e chaves</b>. 3) Ligue o 🎙️ Mic no topo e diga “Oi <span class="nmv">Assistant Lago</span>”.</div></div>
+          <div class="card2"><h4>Nome do assistente</h4><div class="row"><input id="nameIn" maxlength="24" placeholder="Assistant Lago"><button id="nameSave">Salvar nome</button></div><div class="sub">Gatilhos: “Oi / Opa / Fala / E aí / Ei + nome”, ou só “nome, faça isso”. Troque quando quiser.</div>
             <label class="f">Apelidos extras (separe por vírgula)<input data-s="aliases" data-csv placeholder="zé, zeuzinho"></label></div>
           <div class="card2"><h4>Tema e cor</h4><div class="row" id="themeRow"></div></div>
           <div class="card2"><h4>Backup das configurações</h4><div class="row"><button id="bkExp" class="ghost">💾 Exportar</button><button id="bkImp" class="ghost">📂 Restaurar</button><span id="bkMsg" class="sub"></span></div></div>
@@ -158,18 +158,18 @@
             <label class="sw"><input type="checkbox" data-s="system.autostart"><span></span> Iniciar com o Windows</label><label class="sw"><input type="checkbox" data-s="system.confirmDanger"><span></span> Confirmar desligar/reiniciar</label>
             <label class="f">Atalho: ouvir agora<input data-s="system.hotkeyTalk"></label><label class="f">Atalho: ligar/desligar a captação<input data-s="system.hotkeyMute"></label>
             <label class="f">Sua cidade (clima)<input data-s="system.city" placeholder="Porto Alegre"></label></div></div>
-          <div class="card2"><h4>Sobre</h4><div class="sub">Zeus <span id="aboutVer"></span> · Assistente de voz para Windows · <b>Criado por Xerife Tech</b></div></div>
+          <div class="card2"><h4>Sobre</h4><div class="sub">Assistant Lago <span id="aboutVer"></span> · Assistente de voz para Windows · <b>Criado por Xerife Tech</b></div></div>
         </div>
 <div class="pane" data-sub="ia" id="pane-aj-ia">          <div class="card2"><h4>Pesquisa e IA local (menos dependência do Gemini)</h4><div class="grid2"><label class="f">Quando eu pedir "me fala sobre…" / "pesquisa…"<select data-s="search.mode"><option value="auto">Automático (IA grátis; se faltar, IA local ou Wikipédia)</option><option value="semia">Sem IA: só Wikipédia (e Google se não houver artigo)</option><option value="navegador">Sempre abrir a pesquisa no navegador</option></select></label></div><div class="sub">"Pesquisa X no navegador/Google" sempre abre o navegador com as suas palavras exatas, sem IA no meio. As IAs locais ficam logo abaixo.</div></div>
           <div class="card2 hide" id="geminiCard"><h4>Gemini (desativado nesta versão)</h4><div id="gkst" class="sub"></div>
             <div class="row"><input id="gkey" type="password" placeholder="Cole a chave da API do Gemini" autocomplete="off"><button id="gkSave">Salvar</button><button id="gkTest" class="ghost">Testar</button></div>
             <div class="grid2"><label class="f">Modelo de conversa<input data-s="gemini.modelChat" list="mdl"></label><label class="f">Modelo de transcrição<input data-s="gemini.modelTranscribe" list="mdl"></label><label class="f">Modelo de voz (TTS)<input data-s="gemini.modelTts" list="mdl"></label><label class="sw"><input type="checkbox" data-s="gemini.news"><span></span> Notícias no resumo do dia</label></div>
             <datalist id="mdl"></datalist><div class="row"><button id="gkAuto">Escolher modelos automaticamente</button><button id="gkAll" class="ghost">Testar tudo (real)</button><button id="gkModels" class="ghost">Listar modelos</button></div><div id="gkRes" class="list"></div></div><div id="tab-ia" class="pane2">
-          <div class="card2"><h4>Como o Zeus escolhe a IA</h4>
+          <div class="card2"><h4>Como o Assistant Lago escolhe a IA</h4>
             <label class="f">Quem responde primeiro<select data-s="ai.provider"><option value="auto">Automático: OmniRoute → Groq → OpenRouter → IA local</option><option value="groq">Groq primeiro</option><option value="openrouter">OpenRouter primeiro</option><option value="omniroute">OmniRoute primeiro</option><option value="local-first">IA local primeiro (mais privado)</option><option value="local">Só IA local (funciona sem internet)</option></select></label>
             <label class="chk"><input type="checkbox" data-s="ai.fallback"> <span>Se a escolhida falhar ou chegar no limite, tentar as outras</span></label>
             <label class="chk hide"><input type="checkbox" data-s="ai.searchGemini"> <span>Perguntas que precisam da internet ("me fala sobre…") usam o Gemini, o único com busca na web</span></label>
-            <div class="sub">Os comandos comuns (abrir programas, limpar, volume, lembretes…) funcionam sem IA nenhuma. As IAs abaixo entram no chat para entender pedidos livres e responder perguntas — e aí o Zeus executa de verdade (abre, liga, cria, procura). A escuta por voz usa a chave grátis do Groq.</div>
+            <div class="sub">Os comandos comuns (abrir programas, limpar, volume, lembretes…) funcionam sem IA nenhuma. As IAs abaixo entram no chat para entender pedidos livres e responder perguntas — e aí o Assistant Lago executa de verdade (abre, liga, cria, procura). A escuta por voz usa a chave grátis do Groq.</div>
             <div id="aiNow" class="sub">Ainda ninguém respondeu nesta sessão.</div></div>
           <div class="card2"><h4>IAs na nuvem (planos grátis)</h4>
           <div class="cl" data-cl="groq"><div class="row"><b>Groq</b><span class="sub" id="cs-groq" style="flex:1"></span></div>
@@ -193,9 +193,9 @@
             <div class="row"><div id="aiBarBox" class="bar hide" style="flex:1"><i id="aiBar"></i></div><button id="aiCancel" class="ghost hide" type="button">Cancelar</button></div><div id="aiMsg" class="sub"></div>
             <div id="aiList" class="list"></div>
             <div class="row"><input id="aiCustom" placeholder="Outro modelo do Ollama (ex.: mistral:7b)" style="flex:1"><button id="aiCustomGo" class="ghost" type="button">Instalar e ligar</button></div>
-            <div class="sub">Tudo é feito pelo Zeus: ele instala o Ollama (código aberto), baixa o modelo na pasta escolhida e liga. Roda no seu PC, sem cota e sem internet. A voz local do Piper continua em Ajustes → Voz.</div></div>
+            <div class="sub">Tudo é feito pelo Assistant Lago: ele instala o Ollama (código aberto), baixa o modelo na pasta escolhida e liga. Roda no seu PC, sem cota e sem internet. A voz local do Piper continua em Ajustes → Voz.</div></div>
         </div></div>
-<div class="pane" data-sub="voz" id="pane-aj-voz">          <div class="card2"><h4>Como eu te ouço e entendo</h4><div class="sub">O Zeus entende o que você fala pelo Whisper do Groq (grátis: cole a chave em Ajustes → IAs e chaves). O microfone começa desligado: ligue no botão 🎙️ Mic do topo.</div>
+<div class="pane" data-sub="voz" id="pane-aj-voz">          <div class="card2"><h4>Como eu te ouço e entendo</h4><div class="sub">O Assistant Lago entende o que você fala pelo Whisper do Groq (grátis: cole a chave em Ajustes → IAs e chaves). O microfone começa desligado: ligue no botão 🎙️ Mic do topo.</div>
             <div class="grid2 hide"><label class="sw"><input type="checkbox" data-s="gemini.refine"><span></span> Gemini acerta as buscas (músicas, canais, sites)</label>
               <label class="sw"><input type="checkbox" data-s="gemini.balance"><span></span> Revezar os modelos para a cota durar mais</label></div>
             <div id="mdlStats" class="list hide"></div></div>
@@ -203,15 +203,15 @@
             <label class="sw"><input type="checkbox" data-s="voice.shortSpeech"><span></span> Falar só o essencial (texto completo fica na tela)</label>
             <label class="sw"><input type="checkbox" data-s="voice.quiet"><span></span> Modo silencioso (só texto, sem falar)</label>
             <label class="sw"><input type="checkbox" data-s="voice.quietOnGame"><span></span> Ficar em silêncio no modo gamer</label></div></div>
-          <div class="card2"><h4>Captação: atalho e frases</h4><div class="grid2"><label class="f">Frase para parar (diga "Zeus, …")<input data-s="voice.stopPhrase" placeholder="descansar"></label><label class="f">Frase para voltar (diga "Zeus, …")<input data-s="voice.startPhrase" placeholder="começar"></label>
-            <label class="f">Ao dizer a frase de parar<select data-s="voice.stopMode"><option value="standby">Ficar em repouso (só ouve "Zeus, começar" e gasta quase nada)</option><option value="off">Desligar o microfone (só volta pelo atalho ou bandeja)</option></select></label><label class="sw"><input type="checkbox" data-s="voice.standby"><span></span> Em repouso agora</label></div>
-            <div class="sub">O atalho de ligar/desligar a captação fica em "Atalho: ligar/desligar a captação", logo abaixo (ex.: Ctrl+Alt+M). Para o Zeus ouvir a frase de voltar, o microfone precisa estar aberto — por isso o repouso; para parar totalmente, use "Desligar o microfone".</div></div>
+          <div class="card2"><h4>Captação: atalho e frases</h4><div class="grid2"><label class="f">Frase para parar (diga "Assistant Lago, …")<input data-s="voice.stopPhrase" placeholder="descansar"></label><label class="f">Frase para voltar (diga "Assistant Lago, …")<input data-s="voice.startPhrase" placeholder="começar"></label>
+            <label class="f">Ao dizer a frase de parar<select data-s="voice.stopMode"><option value="standby">Ficar em repouso (só ouve "Assistant Lago, começar" e gasta quase nada)</option><option value="off">Desligar o microfone (só volta pelo atalho ou bandeja)</option></select></label><label class="sw"><input type="checkbox" data-s="voice.standby"><span></span> Em repouso agora</label></div>
+            <div class="sub">O atalho de ligar/desligar a captação fica em "Atalho: ligar/desligar a captação", logo abaixo (ex.: Ctrl+Alt+M). Para o Assistant Lago ouvir a frase de voltar, o microfone precisa estar aberto — por isso o repouso; para parar totalmente, use "Desligar o microfone".</div></div>
           <div class="card2"><h4>Voz e áudio</h4><div class="grid2">
             <label class="sw"><input type="checkbox" data-s="voice.listening"><span></span> Ouvir sempre (microfone ativo)</label><label class="sw"><input type="checkbox" data-s="voice.speak"><span></span> Responder falando</label>
-            <label class="f">Microfone do Zeus<select id="micSel" data-s="voice.micId"></select><span class="row"><button id="micTest" class="ghost" type="button">🎤 Testar microfone (4 s)</button><button id="micScan" class="ghost" type="button">🔎 Procurar microfone</button></span><span id="micList" class="sub"></span><span id="micRes" class="sub"></span></label><label class="f">Saída de som do Zeus<select id="outSel" data-s="voice.outId"></select></label>
-            <label class="f">Voz do Zeus<select data-s="voice.engine"><option value="edge">Neural online (estilo Alexa) — grátis, a mais natural ✔</option><option value="piper">Neural local (Piper) — offline, sem limite</option><option value="windows">Windows — robótica, instantânea</option></select></label>
-            <label class="f">Voz neural online<select data-s="voice.edgeVoice"><option value="pt-BR-FranciscaNeural">Francisca — feminina, clara (a mais parecida com a Alexa)</option><option value="pt-BR-ThalitaMultilingualNeural">Thalita — feminina, jovem e expressiva</option><option value="pt-BR-AntonioNeural">Antônio — masculina, firme</option><option value="en-US-AvaMultilingualNeural">Ava — feminina, suave (multilíngue)</option><option value="en-US-EmmaMultilingualNeural">Emma — feminina, calorosa (multilíngue)</option><option value="fr-FR-VivienneMultilingualNeural">Vivienne — feminina, elegante (multilíngue)</option><option value="en-US-AndrewMultilingualNeural">Andrew — masculina, natural (multilíngue)</option><option value="en-US-BrianMultilingualNeural">Brian — masculina, casual (multilíngue)</option></select></label>
-            <label class="f">Voz local (Piper)<select data-s="voice.piperVoice"><option value="faber">Faber — natural (recomendada)</option><option value="cadu">Cadu — grave</option><option value="jeff">Jeff — calma</option><option value="edresson">Edresson — leve e rápida</option></select></label>
+            <label class="f">Microfone do Assistant Lago<select id="micSel" data-s="voice.micId"></select><span class="row"><button id="micTest" class="ghost" type="button">🎤 Testar microfone (4 s)</button><button id="micScan" class="ghost" type="button">🔎 Procurar microfone</button></span><span id="micList" class="sub"></span><span id="micRes" class="sub"></span></label><label class="f">Saída de som do Assistant Lago<select id="outSel" data-s="voice.outId"></select></label>
+            <label class="f">Voz do Assistant Lago<select data-s="voice.engine"><option value="edge">Neural online (estilo Alexa) — grátis, a mais natural ✔</option><option value="piper">Neural local (Piper) — offline, sem limite</option><option value="windows">Windows — robótica, instantânea</option></select></label>
+            <label class="f">Voz neural online<select data-s="voice.edgeVoice"><option value="fr-FR-DeniseNeural">Denise — féminine, claire (la plus naturelle)</option><option value="fr-FR-EloiseNeural">Éloïse — féminine, jeune et expressive</option><option value="fr-FR-HenriNeural">Henri — masculine, affirmée</option><option value="fr-FR-VivienneMultilingualNeural">Vivienne — féminine, élégante (multilingue)</option><option value="fr-FR-RemyMultilingualNeural">Rémy — masculine, naturelle (multilingue)</option><option value="en-US-AvaMultilingualNeural">Ava — féminine, douce (multilingue)</option><option value="en-US-EmmaMultilingualNeural">Emma — féminine, chaleureuse (multilingue)</option><option value="en-US-AndrewMultilingualNeural">Andrew — masculine, naturelle (multilingue)</option></select></label>
+            <label class="f">Voix locale (Piper)<select data-s="voice.piperVoice"><option value="siwis">Siwis — naturelle (recommandée)</option><option value="tom">Tom — posée</option><option value="upmc">UPMC — claire</option><option value="gilles">Gilles — légère et rapide</option><option value="mls">MLS — neutre</option></select></label>
             <label class="f hide">Voz do Gemini<select data-s="voice.voiceName"><option value="Kore">Kore — firme</option><option value="Zephyr">Zephyr — brilhante</option><option value="Leda">Leda — jovem</option><option value="Aoede">Aoede — leve</option><option value="Sulafat">Sulafat — calorosa</option><option value="Achird">Achird — amigável</option><option value="Callirrhoe">Callirrhoe — tranquila</option><option value="Vindemiatrix">Vindemiatrix — gentil</option><option value="Autonoe">Autonoe — clara</option><option value="Despina">Despina — suave</option><option value="Gacrux">Gacrux — madura</option><option value="Puck">Puck — animada</option><option value="Charon">Charon — informativa</option><option value="Fenrir">Fenrir — empolgada</option><option value="Orus">Orus — firme</option><option value="Algieba">Algieba — suave</option><option value="Schedar">Schedar — uniforme</option><option value="Umbriel">Umbriel — descontraída</option><option value="Algenib">Algenib — rouca</option></select></label>
             <label class="f">Voz do Windows (se usada)<select id="winSel" data-s="voice.winVoice"><option value="">Automática (a mais natural)</option></select></label>
             <label class="f">Velocidade da fala<input type="range" min="0.8" max="1.3" step="0.05" data-s="voice.rate"></label>
@@ -220,13 +220,13 @@
             <label class="f">Volume das respostas<input type="range" min="0" max="1" step="0.05" data-s="voice.volume"></label><label class="sw"><input type="checkbox" data-s="voice.chime"><span></span> Sons de ativação</label></div>
             <div class="card2" style="margin-top:10px"><h4>Voz local offline (Piper) — reserva sem internet</h4><div id="pvSt" class="sub"></div><div class="row"><button id="pvInst">Instalar voz</button><button id="pvRe" class="ghost" title="Baixa a voz escolhida acima (e o programa, se faltar)">Baixar a voz selecionada</button><button id="pvCancel" class="ghost hide">Cancelar</button></div><div class="lvl hide" id="pvBarBox"><i id="pvBar"></i></div><div id="pvMsg" class="sub"></div></div>
             <div class="row"><button id="vTest" class="ghost">🔊 Ouvir amostra da voz</button><button id="vTalk" class="ghost">🎤 Ouvir agora</button></div>
-            <div class="sub">Dica: com música alta no PC, use fone de ouvido ou aumente o volume da sua voz; o Zeus diminui o player sozinho quando você fala.</div></div></div>
+            <div class="sub">Dica: com música alta no PC, use fone de ouvido ou aumente o volume da sua voz; o Assistant Lago diminui o player sozinho quando você fala.</div></div></div>
 <div class="pane" data-sub="integracoes" id="pane-aj-integracoes">          <div class="card2"><h4>Agenda (Google Agenda ou .ics)</h4><label class="f">Link secreto do calendário (formato .ics) ou caminho do arquivo<input data-s="system.icsUrl" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"></label><div class="sub">No Google Agenda: Configurações do calendário → "Endereço secreto no formato iCal".</div></div>
           <div class="card2"><h4>Casa inteligente (Home Assistant)</h4><div class="grid2"><label class="f">Endereço<input data-s="home.url" placeholder="http://homeassistant.local:8123"></label><label class="f">Token de acesso de longa duração<span class="row"><input id="haTok" type="password" placeholder="Cole o token" autocomplete="off"><button id="haSave" class="ghost" type="button">Salvar</button></span></label></div><div class="row"><button id="haTest" class="ghost">Testar conexão</button><span id="haMsg" class="sub"></span></div></div>
           <div class="card2"><h4>Integrações</h4>
             <label class="f">Spotify — Client ID (crie um app em developer.spotify.com e use o redirect abaixo)<input data-s="spotify.clientId"></label><div class="sub">Redirect URI: <code>http://127.0.0.1:48613/callback</code> · O controle total do Spotify exige conta Premium.</div>
             <div class="row"><button id="ytLogin" class="ghost">Entrar no YouTube (navegador)</button><button id="spConn2" class="ghost">Conectar Spotify</button></div>
-            <div class="grid2"><label class="f">Receptor AirPlay (.exe)<input data-s="phone.airplayPath"></label><label class="f">ideviceinfo.exe (bateria iPhone)<input data-s="phone.ideviceinfoPath"></label><label class="f">Pasta de arquivos recebidos<input data-s="phone.receiveDir" placeholder="Documentos\Zeus\Recebidos"></label><label class="f">Pasta compartilhada com o celular<input data-s="phone.shareDir" placeholder="Documentos\Zeus\Compartilhado"></label></div></div></div>
+            <div class="grid2"><label class="f">Receptor AirPlay (.exe)<input data-s="phone.airplayPath"></label><label class="f">ideviceinfo.exe (bateria iPhone)<input data-s="phone.ideviceinfoPath"></label><label class="f">Pasta de arquivos recebidos<input data-s="phone.receiveDir" placeholder="Documentos\Assistant Lago\Recebidos"></label><label class="f">Pasta compartilhada com o celular<input data-s="phone.shareDir" placeholder="Documentos\Assistant Lago\Compartilhado"></label></div></div></div>
 <div id="tab-historico" class="pane" data-sub="historico"><div class="row"><button id="hRef" class="ghost">↻ Atualizar</button><button id="hClr" class="ghost">Limpar histórico</button><button id="hOpen" class="ghost">Abrir pasta de dados</button></div><div id="hist" class="list mono"></div></div>
 </section>
       </main>
@@ -236,7 +236,7 @@
   <aside id="dock" class="hide"><div id="dockTabs"></div><div id="dockBody"></div></aside>
   <div id="toasts"></div>
 </div>
-<script src="panel.js"></script>
+<script src="fr-core.js"></script><script src="fr-dict-ui.js"></script><script src="fr-dict-ui2.js"></script><script src="fr-dict-x.js"></script><script src="fr-dict-msg.js"></script><script src="fr-dict-srcx.js"></script><script src="fr-dict-fr2.js"></script><script src="fr-dict-words.js"></script><script src="fr-dict-words2.js"></script><script src="fr-dict-words3.js"></script><script src="fr.js"></script><script src="panel.js"></script>
 <script src="z19.js"></script>
 <script src="z19-dock.js"></script>
 <script src="z19-opt.js"></script>

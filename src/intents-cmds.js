@@ -20,15 +20,15 @@ module.exports = function intentsCmds(rule, T, { grp, parseDuration, firstNumber
   rule(/\b(?:o dia|a tarde|a noite|a semana|o fim de semana|o final de semana)\b.*\b(?:chuva|chover|sol|frio|calor|tempo)\b|\bhoje\b.*\b(?:chuva|chover|sol)\b|\bchuva\b.*\b(?:hoje|amanha|a tarde|a noite)\b/, (m, o) => T('clima', { quando: /semana|fim de semana|final de semana/.test(fold(o)) ? 'semana' : /amanha/.test(fold(o)) ? 'amanha' : 'agora' }));
 
   // ---------------- conversa e social
-  rule(/^(?:oi|oie|ola|opa|e ai|eae|fala|salve|hey|hello|alo)(?: (?:tudo bem|beleza|tudo certo))?(?: zeus)?$/, () => L('oi'));
-  rule(/^(?:boa tarde|boatarde)(?: (?:zeus|pra voce|para voce))?$/, () => L('boa_tarde'));
-  rule(/^(?:boa noite|boanoite)(?: (?:zeus|pra voce|para voce))?$/, () => L('boa_noite'));
+  rule(/^(?:oi|oie|ola|opa|e ai|eae|fala|salve|hey|hello|alo)(?: (?:tudo bem|beleza|tudo certo))?(?: zeus|lago|assistant lago)?$/, () => L('oi'));
+  rule(/^(?:boa tarde|boatarde)(?: (?:zeus|lago|assistant lago|pra voce|para voce))?$/, () => L('boa_tarde'));
+  rule(/^(?:boa noite|boanoite)(?: (?:zeus|lago|assistant lago|pra voce|para voce))?$/, () => L('boa_noite'));
   rule(/^(?:tudo bem|tudo certo|tudo joia|como (?:voce )?(?:esta|ta|vai|anda)|como vai voce|esta tudo bem|tudo tranquilo|beleza|ta tudo bem|como voce ta)(?: (?:com voce|ai|zeus|ai zeus|hoje))?$|^e voce(?: (?:como ta|como esta))?$|^(?:o que voce (?:ta|esta) fazendo|ta ai|esta ai|esta ouvindo|voce ta ai|voce esta ai|me ouve|me escuta)$/, (m, o) => /ta ai|esta ai|ouvindo|ouve|escuta/.test(o) ? L('oi') : L('tudo_bem'));
   rule(/^(?:muito )?(?:obrigado|obrigada|brigado|brigada|valeu|vlw|agradecido|agradecida|grato|grata|obg|thanks)(?: (?:zeus|pela ajuda|por tudo|viu|de novo|mesmo|demais|amigo))*$|^(?:te agradeco|agradeco)(?: (?:muito|zeus))?$/, () => L('obrigado'));
   rule(/^(?:tchau|ate logo|ate mais|ate amanha|flw|falou|fui|xau|adeus|ate a proxima|nos vemos|ate depois|boa viagem)(?: (?:zeus|ate mais|valeu))?$/, () => L('tchau'));
   rule(/^(?:voce e|tu e|ce e) (?:muito |super |bem )?(?:legal|otimo|demais|incrivel|inteligente|esperto|bom|top|massa|fera|foda|show|util|rapido|maravilhoso|o melhor|perfeito)$|^(?:gostei de voce|voce me ajuda muito|parabens zeus|bom trabalho|mandou bem|show de bola|excelente|que legal|muito bom|ficou bom|perfeito|top demais)$/, () => L('elogio'));
   rule(/^(?:eu )?(?:te amo|te adoro|amo voce|gosto de voce|voce e meu amigo|voce e meu melhor amigo|sou seu fa)(?: zeus| demais| muito)?$/, () => L('amor'));
-  rule(/^(?:desculpa|desculpe|me desculpa|foi mal|perdao|sinto muito)(?: zeus)?$/, () => L('desculpa'));
+  rule(/^(?:desculpa|desculpe|me desculpa|foi mal|perdao|sinto muito)(?: zeus|lago|assistant lago)?$/, () => L('desculpa'));
   rule(/^(?:parabens|feliz aniversario|feliz natal|feliz ano novo|boa pascoa|feliz pascoa)(?: pra voce| zeus)?$|^(?:hoje e meu aniversario|e meu aniversario|fiz aniversario|passei no|consegui)\b/, () => L('parabens'));
   rule(/^(?:quem (?:e|eh) voce|quem (?:e|eh) (?:voce|vc) mesmo|o que (?:e|eh|voce e)|se apresenta|se apresente|fala (?:sobre|de) voce|me fala de voce|me conta sobre voce|quem voce (?:e|eh)|voce e quem|qual (?:e )?(?:a )?sua identidade)(?: (?:voce|zeus))?$|^(?:se apresenta|apresente-se|apresente se)$/, () => L('quem_sou'));
   rule(/^(?:qual (?:e )?(?:o )?(?:seu|teu) nome|como (?:voce )?(?:se )?chama|como (?:e|eh) (?:seu|teu) nome|(?:seu|teu) nome (?:e|eh) o que|seu nome|como te chamam|tu tem nome|voce tem nome)(?: mesmo)?$/, () => L('nome_dado'));

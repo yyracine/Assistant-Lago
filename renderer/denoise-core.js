@@ -1,4 +1,4 @@
-/* Supressor de ruído do Zeus: subtração espectral com ganho Wiener "decision-directed" (STFT 512, 50% de sobreposição).
+/* Supressor de ruído do Assistant Lago: subtração espectral com ganho Wiener "decision-directed" (STFT 512, 50% de sobreposição).
    Roda no AudioWorklet (globalThis.ZeusDenoise) e no Node (testes). Latência: 16 ms. */
 (function (root, factory) { const api = factory(); if (typeof module === 'object' && module.exports) module.exports = api; else root.ZeusDenoise = api; })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   const N = 512, H = N / 2, B = N / 2 + 1;

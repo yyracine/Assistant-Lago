@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — backup rápido (discos/nuvem), atualização automática de programas, transferência pelo Wi-Fi com o celular e avisos de notificações.
+// Assistant Lago 1.15 — backup rápido (discos/nuvem), atualização automática de programas, transferência pelo Wi-Fi com o celular e avisos de notificações.
 // Canais: x:ex:drives, x:ex:autoupd:get/set/run, x:ex:phone:start/stop/status/share, x:ex:notif:set
 const fs = require('fs'); const path = require('path'); const os = require('os'); const crypto = require('crypto'); const http = require('http');
 const P = require('../powershell');
@@ -37,11 +37,11 @@ const isLan = (addr) => { const a = String(addr || '').replace(/^::ffff:/, ''); 
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
 function pageHtml(base, share) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zeus — arquivos</title>
+  return `<!doctype html><html lang="fr-FR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assistant Lago — arquivos</title>
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#0a1020;color:#e8f0ff;padding:18px}h1{font-size:20px;margin:0 0 4px}p{color:#9fb3c8;margin:4px 0 14px}.c{background:#12203a;border:1px solid #1f3a66;border-radius:16px;padding:16px;margin-bottom:14px}
 label.b,a.b{display:block;text-align:center;background:linear-gradient(135deg,#00e5ff,#7b4dff);color:#02111f;font-weight:700;padding:16px;border-radius:14px;text-decoration:none;font-size:17px}input[type=file]{display:none}
 .f{margin-top:10px;font-size:14px;word-break:break-all}.bar{height:6px;background:#1f3a66;border-radius:3px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#00e5ff}.ok{color:#5af0c8}.er{color:#ff6b6b}</style></head><body>
-<h1>📲 Zeus</h1><p>Mande fotos e arquivos para o computador, sem cabo.</p>
+<h1>📲 Assistant Lago</h1><p>Mande fotos e arquivos para o computador, sem cabo.</p>
 <div class="c"><label class="b" for="f">📤 Escolher arquivos para enviar</label><input id="f" type="file" multiple><div id="l"></div></div>
 ${share ? `<div class="c"><b>Do computador para o celular</b><p>${esc(share.name)} (${(share.size / 1048576).toFixed(1)} MB)</p><a class="b" href="${base}/get">📥 Baixar no celular</a></div>` : ''}
 <script>

@@ -3,14 +3,16 @@
 const fs = require('fs'); const os = require('os'); const path = require('path'); const crypto = require('crypto');
 const { spawn } = require('child_process'); const { EventEmitter } = require('events');
 const isWin = process.platform === 'win32';
+// voix Piper françaises (fr_FR)
 const VOICES = {
-  faber: { q: 'medium', label: 'Faber (masculina, natural) — recomendada' },
-  cadu: { q: 'medium', label: 'Cadu (masculina, grave)' },
-  jeff: { q: 'medium', label: 'Jeff (masculina, calma)' },
-  edresson: { q: 'low', label: 'Edresson (masculina, leve e rápida)' },
+  siwis: { q: 'medium', label: 'Siwis (féminine, naturelle) — recommandée' },
+  tom: { q: 'medium', label: 'Tom (masculine, posée)' },
+  upmc: { q: 'medium', label: 'UPMC (mixte, claire)' },
+  gilles: { q: 'low', label: 'Gilles (masculine, légère et rapide)' },
+  mls: { q: 'medium', label: 'MLS (féminine, neutre)' },
 };
 const BIN_URL = 'https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_windows_amd64.zip';
-const VOICE_URL = (n) => { const q = VOICES[n].q; return `https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/${n}/${q}/pt_BR-${n}-${q}`; };
+const VOICE_URL = (n) => { const q = VOICES[n].q; return `https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/${n}/${q}/fr_FR-${n}-${q}`; };
 const UA = { 'user-agent': 'ZeusAssistente' };
 function findFile(dir, names, depth = 4) { let found = null; const walk = (d, n) => { if (found || n < 0) return; let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of es) if (e.isFile() && names.includes(e.name.toLowerCase())) { found = path.join(d, e.name); return; } for (const e of es) if (e.isDirectory()) walk(path.join(d, e.name), n - 1); }; walk(dir, depth); return found; }
 
@@ -19,9 +21,9 @@ class LocalPiper extends EventEmitter {
     super(); Object.assign(this, { dir, settings, fetch: fetchImpl, spawn: spawnImpl, strict: strictSize }); this.extract = extract || defaultExtract;
     this.binDir = path.join(dir, 'bin'); this.voiceDir = path.join(dir, 'voices'); this.cacheDir = path.join(dir, 'cache'); this.installing = false; this.cancelled = false; this.busy = Promise.resolve(); fs.mkdirSync(dir, { recursive: true });
   }
-  voiceId() { const v = this.settings.get().voice.piperVoice; return VOICES[v] ? v : 'faber'; }
+  voiceId() { const v = this.settings.get().voice.piperVoice; return VOICES[v] ? v : 'siwis'; }
   exe() { return findFile(this.binDir, ['piper.exe', 'piper']); }
-  modelPath(v = this.voiceId()) { return path.join(this.voiceDir, `pt_BR-${v}-${VOICES[v].q}.onnx`); }
+  modelPath(v = this.voiceId()) { return path.join(this.voiceDir, `fr_FR-${v}-${VOICES[v].q}.onnx`); }
   hasVoice(v = this.voiceId()) { try { return fs.statSync(this.modelPath(v)).size > (this.strict ? 10e6 : 0) && fs.existsSync(this.modelPath(v) + '.json'); } catch { return false; } }
   status() { const hasBinary = !!this.exe(); const hasVoice = this.hasVoice(); return { ready: hasBinary && hasVoice, hasBinary, hasVoice, voice: this.voiceId(), installing: this.installing }; }
   ready() { return this.status().ready; }

@@ -1,0 +1,3 @@
+abrir_site {"url":"https://studio.youtube.com"}
+abrir_app {"nome":"obs"}
+dizer Tudo pronto para a live! [placeholder]

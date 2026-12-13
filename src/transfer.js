@@ -6,8 +6,8 @@ function lanIp() {
   const c = []; for (const l of Object.values(os.networkInterfaces())) for (const a of l || []) if (a.family === 'IPv4' && !a.internal) c.push(a.address);
   return c.find((x) => x.startsWith('192.168.')) || c.find((x) => x.startsWith('10.')) || c[0] || '127.0.0.1';
 }
-const PAGE = String.raw`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zeus - Transferência</title><style>
+const PAGE = String.raw`<!doctype html><html lang="fr-FR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant Lago - Transferência</title><style>
 :root{color-scheme:dark}body{margin:0;font-family:system-ui,sans-serif;background:#070b16;color:#e8f6ff}
 header{padding:20px;text-align:center;background:linear-gradient(135deg,#06324a,#0a1a2e);border-bottom:1px solid #00e5ff55}
 h1{margin:0;font-size:22px;color:#00e5ff;letter-spacing:1px}p.s{margin:4px 0 0;color:#8fb8c9;font-size:13px}
@@ -32,7 +32,7 @@ function up(files,i){if(i>=files.length){lg.textContent+='\nConcluído ✔';load
 x.open('PUT','/up/'+encodeURIComponent(f.name)+'?t='+T);x.upload.onprogress=e=>{if(e.lengthComputable)pb.style.width=(100*e.loaded/e.total)+'%'};
 x.onload=()=>{lg.textContent+='\n'+(x.status==200?'✔ ':'✖ ')+f.name;pb.style.width='0';up(files,i+1)};x.onerror=()=>{lg.textContent+='\n✖ '+f.name;up(files,i+1)};x.send(f)}
 document.getElementById('f').onchange=e=>{lg.textContent='Enviando '+e.target.files.length+' arquivo(s)…';up([...e.target.files],0)};
-function load(){fetch('/api/list?t='+T).then(r=>r.json()).then(l=>{const el=document.getElementById('ls');el.innerHTML=l.length?'':'Nenhum arquivo compartilhado. Coloque arquivos na pasta de compartilhamento do Zeus.';
+function load(){fetch('/api/list?t='+T).then(r=>r.json()).then(l=>{const el=document.getElementById('ls');el.innerHTML=l.length?'':'Nenhum arquivo compartilhado. Coloque arquivos na pasta de compartilhamento do Assistant Lago.';
 l.forEach(f=>{const a=document.createElement('a');a.className='f';a.href='/dl/'+encodeURIComponent(f.name)+'?t='+T;a.innerHTML='<b></b><span></span>';a.firstChild.textContent=f.name;a.lastChild.textContent=(f.size/1048576).toFixed(1)+' MB';el.appendChild(a)})})}
 document.getElementById('st').onclick=()=>{const v=document.getElementById('tx').value.trim();if(!v)return;fetch('/api/text?t='+T,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:v})}).then(()=>{document.getElementById('tx').value='';lg.textContent='Texto enviado ✔'})};load();
 
@@ -73,7 +73,7 @@ function startTransfer({ shareDir, receiveDir, onEvent = () => {}, control = () 
     }
     if (u.pathname === '/api/ctl/info') { const c = control(); return c ? send(200, c.info()) : send(404, { error: 'off' }); }
     if (req.method === 'POST' && u.pathname === '/api/ctl') {
-      const c = control(); if (!c) return send(403, { error: 'O controle remoto está desligado no Zeus (Manutenção → Celular+).' });
+      const c = control(); if (!c) return send(403, { error: 'O controle remoto está desligado no Assistant Lago (Manutenção → Celular+).' });
       let b = ''; req.on('data', (d) => { b += d; if (b.length > 2000) req.destroy(); }); req.on('end', async () => { try { const j = JSON.parse(b); const msg = await c.run(String(j.act || ''), j.arg == null ? '' : String(j.arg).slice(0, 80)); onEvent({ type: 'control', act: j.act }); send(200, { ok: true, message: msg }); } catch (e) { send(400, { error: String(e.message || e) }); } }); return;
     }
     send(404, { error: 'not found' });

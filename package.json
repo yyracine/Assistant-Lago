@@ -1,8 +1,8 @@
 {
-  "name": "zeus-assistente",
-  "productName": "Zeus",
+  "name": "assistant-lago",
+  "productName": "Assistant Lago",
   "version": "1.16.1",
-  "description": "Zeus - assistente de voz para Windows. Criado por Xerife Tech",
+  "description": "Assistant Lago — assistant vocal gratuit pour Windows (version française). Créé par Xerife Tech",
   "main": "main.js",
   "author": "Xerife Tech",
   "license": "UNLICENSED",
@@ -12,6 +12,7 @@
     "dist": "electron-builder --win nsis portable"
   },
   "dependencies": {
+    "playwright-core": "^1.66.0",
     "qrcode": "^1.5.4",
     "ws": "^8.18.0"
   },
@@ -20,14 +21,26 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "tech.xerife.zeus",
-    "productName": "Zeus",
-    "copyright": "Criado por Xerife Tech",
+    "appId": "tech.assistantlago.app",
+    "productName": "Assistant Lago",
+    "copyright": "Créé par Xerife Tech",
     "afterAllArtifactBuild": "scripts/after-build.js",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "renderer/**/*", "src/**/*", "assets/**/*", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "icon": "assets/icon.ico",
       "requestedExecutionLevel": "asInvoker"
     },
@@ -35,9 +48,14 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Zeus"
+      "shortcutName": "Assistant Lago"
     },
-    "portable": { "artifactName": "Zeus-${version}-portatil.exe" },
-    "artifactName": "Zeus-${version}-instalador.${ext}"
+    "portable": {
+      "artifactName": "AssistantLago-${version}-portable.exe"
+    },
+    "artifactName": "AssistantLago-${version}-installateur.${ext}"
+  },
+  "allowScripts": {
+    "electron@36.9.5": true
   }
 }

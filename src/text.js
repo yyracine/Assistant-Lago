@@ -25,11 +25,20 @@ function lev(a, b) {
   return prev[n];
 }
 
-const U = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19 };
-const T = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90 };
+const U = { zero: 0, um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
+  // français (une / deux / trois …)
+  un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16 };
+const T = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90,
+  // français
+  vingt: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60 };
 
 // "vinte e cinco" -> "25"; "cento e dez" -> "110" (trabalha em texto já "dobrado").
 function replaceNumberWords(f) {
+  // français : traits d'union/apostrophes puis formes composées (dix-sept, quatre-vingt-dix, soixante et onze…)
+  f = String(f).replace(/[\u2019']/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/\bquatre vingt dix\b/g, '90').replace(/\bquatre vingt\b/g, '80')
+    .replace(/\bsoixante et onze\b/g, '71').replace(/\bsoixante dix\b/g, '70')
+    .replace(/\bdix sept\b/g, '17').replace(/\bdix huit\b/g, '18').replace(/\bdix neuf\b/g, '19');
   const tk = f.split(/\s+/); const out = [];
   for (let i = 0; i < tk.length; i++) {
     const w = tk[i]; let val = null;
@@ -50,11 +59,11 @@ function firstNumber(s) {
 function parseDuration(s) {
   let t = replaceNumberWords(fold(s)); let total = 0, found = false;
   t = t.replace(/(\d+)\s*h\s*(\d{1,2})\b(?!\s*(?:min|seg))/g, (m, h, mi) => { total += h * 3600 + mi * 60; found = true; return ' '; });
-  t = t.replace(/(\d+(?:[.,]\d+)?)\s*(horas?|hrs?|h)\b/g, (m, n) => { total += parseFloat(n.replace(',', '.')) * 3600; found = true; return ' '; });
-  t = t.replace(/(\d+(?:[.,]\d+)?)\s*(minutos?|mins?|min)\b/g, (m, n) => { total += parseFloat(n.replace(',', '.')) * 60; found = true; return ' '; });
-  t = t.replace(/(\d+)\s*(segundos?|segs?|s)\b/g, (m, n) => { total += +n; found = true; return ' '; });
-  if (/\bmeia hora\b/.test(t)) { total += 1800; found = true; }
-  else if (found && /\be meia\b/.test(t)) total += 1800;
+  t = t.replace(/(\d+(?:[.,]\d+)?)\s*(horas?|hrs?|h|heures?)\b/g, (m, n) => { total += parseFloat(n.replace(',', '.')) * 3600; found = true; return ' '; });
+  t = t.replace(/(\d+(?:[.,]\d+)?)\s*(minutos?|mins?|min|minutes?)\b/g, (m, n) => { total += parseFloat(n.replace(',', '.')) * 60; found = true; return ' '; });
+  t = t.replace(/(\d+)\s*(segundos?|segs?|s|secondes?|sec)\b/g, (m, n) => { total += +n; found = true; return ' '; });
+  if (/\b(?:meia hora|demi heure|une demi heure)\b/.test(t)) { total += 1800; found = true; }
+  else if (found && /\b(?:e meia|et demie?)\b/.test(t)) total += 1800; else if (found && /\bet quart\b/.test(t)) total += 900;
   return found ? Math.round(total) : null;
 }
 
@@ -63,13 +72,13 @@ function parseClock(s) {
   const t = replaceNumberWords(fold(s)); let h = null, m = 0;
   let x = t.match(/\b(\d{1,2})\s*[:h]\s*(\d{2})\b/);
   if (x) { h = +x[1]; m = +x[2]; }
-  else if ((x = t.match(/\b(?:as|para as|pras|as)\s+(\d{1,2})\s*(?:horas?|h)?\s*(?:e\s+(meia|quinze|\d{1,2}))?/))) {
-    h = +x[1]; if (x[2]) m = x[2] === 'meia' ? 30 : x[2] === 'quinze' ? 15 : +x[2];
-  } else if ((x = t.match(/\b(\d{1,2})\s*horas?\b(?:\s+e\s+(meia|\d{1,2}))?/))) {
-    h = +x[1]; if (x[2]) m = x[2] === 'meia' ? 30 : +x[2];
+  else if ((x = t.match(/\b(?:as|para as|pras|as|a|vers|a la|a partir de)\s+(\d{1,2})\s*(?:heures?|horas?|h)?\s*(?:e\s+(meia|quinze|\d{1,2})|et\s+(demie|quart|\d{1,2}))?/))) {
+    { const mm = x[2] || x[3]; h = +x[1]; if (mm) m = /^(meia|demie?)$/.test(mm) ? 30 : /^(quart|quinze)$/.test(mm) ? 15 : +mm; }
+  } else if ((x = t.match(/\b(\d{1,2})\s*(?:horas?|heures?)\b(?:\s+(?:e|et)\s+(meia|demie?|quart|quinze|\d{1,2}))?/))) {
+    h = +x[1]; if (x[2]) m = /^(meia|demie?)$/.test(x[2]) ? 30 : /^(quart|quinze)$/.test(x[2]) ? 15 : +x[2];
   }
   if (h === null || h > 24 || m > 59) return null;
-  if (/\b(tarde|noite)\b/.test(t) && h < 12) h += 12;
+  if (/\b(tarde|noite|du soir|de l apres midi|de la nuit)\b/.test(t) && h < 12) h += 12;
   if (/\bmeia noite\b/.test(t)) h = 0;
   if (h === 24) h = 0;
   return { h, m };
@@ -84,9 +93,9 @@ function formatBytes(n) {
 function formatDuration(sec) {
   sec = Math.round(sec);
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; const p = [];
-  if (h) p.push(h + (h === 1 ? ' hora' : ' horas'));
-  if (m) p.push(m + (m === 1 ? ' minuto' : ' minutos'));
-  if (s && !h) p.push(s + (s === 1 ? ' segundo' : ' segundos'));
-  return p.join(' e ') || '0 segundos';
+  if (h) p.push(h + (h === 1 ? ' heure' : ' heures'));
+  if (m) p.push(m + (m === 1 ? ' minute' : ' minutes'));
+  if (s && !h) p.push(s + (s === 1 ? ' seconde' : ' secondes'));
+  return p.join(' et ') || '0 seconde';
 }
 module.exports = { fold, norm, lev, replaceNumberWords, firstNumber, parseDuration, parseClock, formatBytes, formatDuration };

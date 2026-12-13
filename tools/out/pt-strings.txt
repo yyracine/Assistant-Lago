@@ -1,0 +1,3478 @@
+Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.InstanceId -match '^(BTHENUM|BTHLE|HID)' } | ForEach-Object { $p = Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName '{104EA319-6EE2-4701-BD47-8DDBF425BBC5} 2' -ErrorAction SilentlyContinue; if ($p -and $p.Data -ne $null) { [pscustomobject]@{name=$_.FriendlyName; level=[int]$p.Data} } } | ConvertTo-Json -Compress
+default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com http://localhost:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'
+^(?:inicia|iniciar|executa|executar|roda|rodar|lanca|lancar|liga|ligar|carrega|carregar|chama|chamar|abre pra mim|abre ai|abre|abrir|abra|inicie|execute|rode|lance|ligue|carregue|chame|bota pra rodar|coloca pra rodar|quero usar|quero abrir|vou usar|preciso do|preciso da|preciso abrir|me abre)\\s+(?:o\\s+|a\\s+|os\\s+|as\\s+|o programa\\s+|o aplicativo\\s+|o app\\s+|a pasta\\s+)?(?<n>
+'; $d=@("$env:ProgramData\\Microsoft\\Windows\\Start Menu\\Programs","$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs"); $f=Get-ChildItem -Path $d -Recurse -Filter *.lnk -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -like "*$n*" } | Sort-Object { $_.BaseName.Length } | Select-Object -First 1; if ($f) { Start-Process $f.FullName; $f.BaseName } else { 'NAO' }
+param($lista) $ErrorActionPreference = 'Stop' $f = Join-Path $env:SystemRoot 'System32\\drivers\\etc\\hosts' $raw = [IO.File]::ReadAllText($f) $linhas = $raw -split "\\r?\\n" $out = New-Object System.Collections.Generic.List[string]; $buf = New-Object System.Collections.Generic.List[string]; $skip = $false foreach ($l in $linhas) { if (-not $skip) { if ($l.Trim() -eq '
+}); try { const t0 = Date.now(); const useG = !cloud.key('groq'); const t = useG ? await gemini.transcribe(c.wavB64, settings.get().name) : await cloud.transcribe(c.wavB64, settings.get().name); const via = useG ? (gemini.lastModel || 'Gemini') : 'Groq Whisper'; const sec = ((Date.now() - t0) / 1000).toFixed(1); broadcast('diag', { kind: 'mic', ok: !!t, message: t ?
+}; } case 'calar': stopSpeaking(); return { ok: true, message: '' }; case 'mudo_mic': { const mute = v !== false; setListening(!mute); if (!mute && !settings.get().voice.listening) return { ok: true, message: 'Para conversar por voz, siga o passo a passo que abri no painel (chave grátis do Groq).' }; return { ok: true, message: mute ?
+O Assistant Lago acha sozinho os caches de DaVinci, Premiere, Filmora, CapCut, Photoshop, Blender, Cura, PrusaSlicer, Bambu Studio e outros — só pastas de cache/temporários/logs. Nunca toca em projetos, mídia, bibliotecas nem backups, e pula o programa se ele estiver aberto. Marque os itens acima e clique em “Limpar selecionados”.
+') { $skip = $false; $buf.Clear() } } } if ($skip) { foreach ($b in $buf) { $out.Add($b) } } while ($out.Count -gt 0 -and $out[$out.Count - 1].Trim() -eq '') { $out.RemoveAt($out.Count - 1) } if ($lista -ne 'REMOVER') { $novas = @(Get-Content -LiteralPath $lista -Encoding UTF8) if ($novas.Count -gt 0) { $out.Add(''); $out.Add('
+Os comandos comuns (abrir programas, limpar, volume, lembretes…) funcionam sem IA nenhuma. As IAs abaixo entram no chat para entender pedidos livres e responder perguntas — e aí o Assistant Lago executa de verdade (abre, liga, cria, procura). A escuta por voz usa a chave grátis do Groq.
+^(?!.*\\b(?:cpu|gpu|processador|placa|disco|ssd|hd|pc|computador|notebook|maquina|ram|memoria|sistema|nucleo)\\b).*?\\b(?:quantos graus|que temperatura|qual (?:e )?a temperatura|temperatura|quanto de temperatura)\\b.*?(?:fazendo|faz|esta|ta|marca|marcando|hoje|agora|amanha|lá|la)?
+km|quilometros?|metros?|mm|cm|milhas?|polegadas?|pes|jardas?|kg|quilos?|gramas?|g|libras?|oncas?|toneladas?|litros?|ml|galao|galoes|xicaras?|copos?|graus celsius|graus fahrenheit|celsius|fahrenheit|kelvin|gb|mb|tb|kb|km/h|mph|m/s|nos|horas?|minutos?|segundos?|dias?|semanas?
+Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'OK' -or $_.Status -eq 'Unknown' } | ForEach-Object { [pscustomobject]@{ id=[string]$_.InstanceId; name=[string]$_.FriendlyName; cls=[string]$_.Class } } | ConvertTo-Json -Compress
+O atalho de ligar/desligar a captação fica em "Atalho: ligar/desligar a captação", logo abaixo (ex.: Ctrl+Alt+M). Para o Assistant Lago ouvir a frase de voltar, o microfone precisa estar aberto — por isso o repouso; para parar totalmente, use "Desligar o microfone".
+"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="
+}; let q = pl.tracks.map((t) => ({ ...t })); if (shuffle) q = q.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); emit('player:load', { queue: q, index: 0, query: pl.name, show: true, playlist: pl.name }); return { ok: true, message:
+}; }); H('zip:list', ({ file }) => ({ ok: true, items: Z.readDirectory(file).map((i) => ({ name: i.name, size: i.usize, dir: i.dir })).slice(0, 2000) })); H('zip:extract', ({ file, dest }) => { const r = Z.unzipTo(file, dest); return { ok: true, ...r, message:
+: 'Voltei a ouvir.' }; } default: return { ok: false, message: 'Ação de interface desconhecida.' }; } }, }; function setStandby(on) { settings.set({ voice: { standby: !!on } }); setMode('idle'); buildTray(); broadcast('settings', settings.forUi()); toast(on ?
+Dormindo, o ícone fecha os olhos e a tela pesada é descarregada da memória. Clique no ícone, use o atalho ou diga o nome dele para acordar: tudo recarrega e sincroniza sozinho. Não dorme com música tocando, janela aberta ou modo foco ativo.
+Crée 8 propositions de titre pour une vidéo tech sur YouTube (en français) sur le thème ci-dessous. Titres courts (60 caractères max), avec une accroche et un mot-clé au début, sans putaclic trompeur. Un par ligne, numérotés.\n\nThème :
+: 'Nenhuma senha do cofre aparece em vazamentos conhecidos.' }; }); H('leak:email', async ({ email }) => { const l = await Sec.pwnedAccount(email, settings.secret('x_hibp'), c.fetch); return { ok: true, breaches: l, message: l.length ?
+\nInclus : 2 lignes de résumé avec mots-clés, des CHAPITRES d'exemple (00:00 …), un espace pour les LIENS D'AFFILIATION ("🛒 Produits cités : [mettez les liens]"), une mention indiquant que certains liens sont affiliés, et 10 hashtags.
+Eu abro programas e sites, abro músicas e vídeos no YouTube, controlo o volume e o brilho, faço contas, converto arquivos, anoto lembretes e tarefas, mostro o clima e as notícias, limpo e otimizo o computador, e muito mais. É só pedir.
+Liga um endereço temporário só na sua rede, protegido por um código aleatório. Escaneie o QR no celular, escolha fotos ou arquivos e eles caem na pasta Downloads\\Do celular. Limite de 2 GB por arquivo; desliga sozinho em 15 minutos.
+• Para jogar, prefira cabo de rede ao Wi-Fi. • No Wi-Fi, use a rede de 5 GHz e fique perto do roteador. • Reinicie o roteador se o ping subir do nada. • Feche downloads e atualizações enquanto joga. • Teste o DNS na aba ao lado.
+\\b(?:quantos dias faltam|quanto falta|quanto tempo falta|falta quanto|faltam quantos dias|quantos dias (?:faltam )?(?:pra|para)|falta muito|ja ta chegando|contagem regressiva)\\b.*?\\b(?:pra|para|o|a|do|da|de)?\\s*
+Espelhamento sem fio via AirPlay (precisa de um receptor, ex.: UxPlay, configurado em Ajustes). Fotos e vídeos: use a transferência por Wi‑Fi abaixo. A bateria do iPhone só aparece por USB com libimobiledevice.
+O Assistant Lago roda o winget sozinho no dia e hora escolhidos, sem pedir administrador, e avisa quando terminar. Se o PC estava desligado no horário, atualiza na próxima vez que ligar (até 7 dias depois).
+programas. O desinstalador absoluto roda o desinstalador do próprio programa e depois procura pastas, entradas do registro, serviços e tarefas que sobraram — com prévia, e guarda cópia do registro apagado.
+\nStructure : ACCROCHE (10 premières s), INTRO courte, 4 à 6 BLOCS avec ce qu'il faut montrer à l'écran et ce qu'il faut dire, CTA final (like, abonnement, lien en description). Sois direct, sans blabla.
+Tudo é feito pelo Assistant Lago: ele instala o Ollama (código aberto), baixa o modelo na pasta escolhida e liga. Roda no seu PC, sem cota e sem internet. A voz local do Piper continua em Ajustes → Voz.
+default-src 'none'; script-src 'unsafe-inline' https:; frame-src https:; img-src https: data:; style-src 'unsafe-inline' https:; connect-src https:; media-src https:; base-uri 'none'; form-action 'none'
+Catálogo com os programas mais usados, gratuitos ou com versão grátis. O Assistant Lago instala pelo winget (o instalador oficial da Microsoft), sempre da fonte original, sem propaganda nem “baixaki”.
+; if (!manual) c.toast(msg); return { ok: true, ...r, message: msg }; } catch (e) { j.last = { at: Date.now(), ok: false, error: e.message }; j.lastRun = Date.now(); prod.save(); if (!manual) c.toast(
+Desligue o que não precisa abrir sozinho: o Windows liga mais rápido e sobra memória. Nada é apagado — dá para religar a qualquer momento. Para silenciar pop-ups enquanto trabalha, use o Modo Foco.
+<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer-when-downgrade"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{width:
+) return; if (Array.isArray(o)) return o.forEach(walk); if (o.offers) { const of = Array.isArray(o.offers) ? o.offers : [o.offers]; for (const x of of) { if (x.price != null) push(x.price,
+Um DNS mais rápido faz os sites e jogos começarem a carregar antes, e alguns ainda bloqueiam golpes, anúncios ou conteúdo adulto. O teste mede cada um daqui da sua casa e mostra o melhor.
+')]+|\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|info|xyz|top|click|site|online|shop|link|club|vip|app|co|me|cc|ru|cn|tk|ml|ga|cf|gq|br|ly|gl|is|ee|id|ad|at)(?:\.br)?(?:\/[^\s<>
+<body style="font-family:sans-serif;background:#0b1020;color:#e8f6ff;text-align:center;padding-top:80px"><h2>Assistant Lago conectado ao Spotify ✔</h2><p>Pode fechar esta aba.</p></body>
+Marque os dias que terão limite e a janela permitida. Fora dela o Assistant Lago avisa 5 minutos antes e bloqueia o Windows (repete a cada 2 minutos). Dias desmarcados não têm limite.
+Troca a bolinha flutuante, o ícone da bandeja e o da janela. Escolha um bonequinho, robô, IA ou símbolo, ou use a sua imagem. O polvo é o original — dá para voltar a qualquer momento.
+Cole o link de um produto (Amazon, Shopee, Mercado Livre, KaBuM…). Eu confiro a cada poucas horas e aviso quando baixar. Se a loja bloquear a leitura, o preço pode não ser encontrado.
+(?<k>natal|ano novo|fim do ano|reveillon|pascoa|dia dos namorados|halloween|independencia|tiradentes|dia das criancas|finados|carnaval|dia do trabalhador|dia das maes|dia dos pais)
+Uma regra por linha: site | parâmetro | valor. Ex.: amazon.com.br | tag | xerifetech-20. O Assistant Lago remove rastreadores e coloca o seu código quando você usa “Limpar link”.
+Para espelhar o iPhone sem fio, instale um receptor AirPlay (ex.: UxPlay) e informe o caminho dele em Ajustes. Depois é só abrir a Central de Controle do iPhone > Espelhar tela.
+3) Clique em "Testar aviso ao familiar": a mensagem deve aparecer no celular dele. Quem souber o tópico lê as mensagens, então use o tópico aleatório e não conte a estranhos.
+O Assistant Lago entende o que você fala pelo Whisper do Groq (grátis: cole a chave em Ajustes → IAs e chaves). O microfone começa desligado: ligue no botão 🎙️ Mic do topo.
+\\b(?:que dia da semana|em que dia da semana|qual dia da semana|que dia)\\s+(?:foi|vai ser|sera|cai|caiu|e|eh|cai em|caira)\\s+(?:o\\s+)?(?:dia\\s+)?(?<d>\\d{1,2})\\s+de\\s+
+🔒 Modo privacidade: escondi o Assistant Lago, limpei a área de transferência e os arquivos recentes, tranquei o cofre e parei de ouvir. Aperte o atalho de novo para voltar.
+Corrige l'orthographe, la grammaire et la ponctuation du texte ci-dessous, en gardant le sens, le ton et la mise en forme. Réponds UNIQUEMENT avec le texte corrigé.\n\n
+Atalhos: Ctrl+Alt+B = PC Boost · Ctrl+Alt+J = barra lateral de notas e ferramentas · Ctrl+J (com o painel aberto) alterna a barra · duplo clique no topo = tela cheia.
+Observação: o ícone do arquivo .exe e do atalho do Windows é gravado na hora de compilar. Use “Salvar .ico”, troque assets/icon.ico do projeto e rode o build.bat.
+A checagem de e-mail do Have I Been Pwned exige uma chave de API (paga, no site haveibeenpwned.com/API/Key). A checagem de senhas é grátis e não precisa de chave.
+Pronto! Abra a câmera do celular e aponte para o QR (o celular precisa estar no mesmo Wi-Fi). Se o Windows perguntar sobre o firewall, permita “redes privadas”.
+Botão direito em qualquer arquivo → Enviar para → Assistant Lago. Ou selecione no Explorer e aperte Ctrl+Alt+Shift+P. Também dá para arrastar arquivos para cá.
+Um clique: copia para o seu pendrive, HD externo ou pasta da nuvem, repete toda semana e já faz a primeira cópia agora. Só copia o que mudou, nunca apaga nada.
+Não achei pendrive, HD externo, OneDrive nem Google Drive. Conecte um disco e clique em “Procurar de novo”, ou use o formulário abaixo para escolher a pasta.
+Silencia as notificações do Windows (pop-ups, avisos de apps) enquanto você grava, edita ou joga, e devolve tudo no fim — mesmo se o Assistant Lago fechar.
+Salva configurações, tarefas, hábitos, notas, listas e o cofre de senhas (cifrado) num arquivo .zeusbackup. As chaves de API não entram: cole-as de novo.
+Marcados = têm o nome do programa com certeza. Os com ⚠️ (pastas do fabricante) vêm desmarcados: pode ter outros programas dele. Confira antes de apagar.
+abrir_site {&quot;url&quot;:&quot;https://studio.youtube.com&quot;}&#10;abrir_app {&quot;nome&quot;:&quot;obs&quot;}&#10;dizer Tudo pronto para a live!
+Sem PIN, qualquer pessoa pode mudar ou desligar as regras. Crie um PIN que só os pais saibam (fica guardado de forma segura, não dá para ler depois).
+✅ <b>Pagamento recebido. Agora você é o patrocinador do Assistant Lago!</b> Todos os anúncios saíram e o Assistant Lago está limpo neste computador.
+Nuvem grátis: escolha a pasta do OneDrive ou do Google Drive como destino (aparece na lista se estiver instalado). Ela sobe para a internet sozinha.
+Clique em Adicionar e depois é só falar a frase para o Assistant Lago fazer tudo de uma vez. Elas ficam também em Ajustes > Comandos personalizados.
+sites bloqueados. Dica: no Chrome/Edge, desligue o "DNS seguro" para o bloqueio valer em tudo, e use também o DNS Cloudflare Família (aba Internet).
+Abri a página do OmniRoute: instale, abra o painel dele (127.0.0.1:20128), monte um combo com as IAs grátis e depois clique em Listar modelos aqui.
+</b>, pagos uma vez só, <b>todos os anúncios saem</b> e você ganha uma <b>chave vitalícia</b>. O Assistant Lago fica totalmente limpo, para sempre.
+Nenhum microfone mandou som. Fale mais alto durante a busca, veja o botão de mudo do microfone e a permissão em Windows > Privacidade > Microfone.
+\nFormato: {"acao": "youtube_musica|youtube_video|youtube_canal|google|loja|site|app|manter", "consulta": "", "onde": "", "url": "", "nome": ""}
+"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>
+Libera memória RAM, fecha os programas inúteis da lista e deixa o Windows no plano de desempenho. Atalho global: Ctrl+Alt+B (ou diga “boost”).
+Backup do Assistant Lago. Chaves de API não entram (são cifradas pelo Windows e presas a este usuário): cole-as de novo depois de restaurar.
+: 'Voltei a ouvir.'); } async function voiceSleep() { const s = settings.get(); const v = s.voice; if (v.stopMode === 'off') { await speak(
+Dica: com música alta no PC, use fone de ouvido ou aumente o volume da sua voz; o Assistant Lago diminui o player sozinho quando você fala.
+A opção “Mostrar notificações do celular no PC” acima também está ligada: ela já mostra os avisos, então esta fica quieta para não repetir.
+São milhares de programas. Digite o nome e instale com um clique. Para atualizar o que você já tem, use Manutenção → Atualizar programas.
+Clique no campo e aperte a combinação. Apague para desligar. Use Ctrl+Alt+Shift para não atrapalhar o teclado ABNT2 (o AltGr é Ctrl+Alt).
+. Format : INGRÉDIENTS (liste avec quantités) et PRÉPARATION (étapes courtes numérotées), temps total et nombre de portions. En français.
+. Posso limpar o Windows, liberar RAM, abrir sites e programas, criar lembretes, controlar o PC e muito mais. Fale ou digite um comando.
+Ping é o tempo de ida e volta até um servidor. Para jogos, abaixo de 40 ms é ótimo; “variação” alta e perda de pacotes causam travadas.
+(?:(?:me\\s+)?(?:diz|diga|fala|fale|conta|conte|mostra|informa|responde|manda|passa)\\s+(?:ai\\s+)?(?:pra mim\\s+)?|(?:por favor\\s+)?)
+"Pesquisa X no navegador/Google" sempre abre o navegador com as suas palavras exatas, sem IA no meio. As IAs locais ficam logo abaixo.
+Traduz os menus e botões principais. As respostas do Assistant Lago seguem em português; as de IA podem ser pedidas em outro idioma.
+Janelinha sempre por cima com CPU, GPU, temperatura, RAM e rede (neon). Dá para arrastar, deixar compacta e ajustar a transparência.
+O <b>Assistant Lago é totalmente gratuito</b>. Hoje quem ajuda a mantê-lo são os <b>patrocinadores</b>, por isso aparecem anúncios.
+Se você não confirmar o remédio, o Assistant Lago repete o aviso uma vez e depois manda uma mensagem para o celular de um familiar.
+O winget não está instalado (ele vem com o Windows 11 e o 10 atualizado — instale o “Instalador de Aplicativo” na Microsoft Store).
+Encadeie passos: abrir programas, sites, digitar, esperar, rodar perfis… Por voz: “Assistant Lago, executa a macro modo trabalho”.
+Roda exatamente o que você digitar, com os seus direitos. “Administrador” pede confirmação aqui e depois o Windows pede a dele.
+O winget não está instalado (vem com o Windows 11 e o 10 atualizado — instale o “Instalador de Aplicativo” na Microsoft Store).
+Conta só o tempo com o PC desbloqueado e em uso (parado mais de 5 minutos não conta). Avisa 5 minutos antes e depois bloqueia.
+Essa pasta é importante demais (disco inteiro, Documentos, Downloads, Vídeos, Windows…). Escolha a pasta de cache do programa.
+O Assistant Lago é grátis e os anúncios são dos patrocinadores. Quer o Assistant Lago totalmente limpo? Seja o patrocinador:
+Procura em Área de Trabalho, Documentos, Downloads, Imagens, Vídeos e Música. Pressione Ctrl+Alt+Shift+S de qualquer lugar.
+Preciso de uma IA para isso. Cole uma chave (Groq, OpenRouter ou Gemini) ou instale uma IA local em Ajustes → IAs e chaves.
+(?:qual\\s+(?:e\\s+)?|quais\\s+(?:sao\\s+)?|que\\s+|me\\s+(?:diz|diga|fala|fale|conta|conte)\\s+(?:qual\\s+(?:e\\s+)?)?)
+Cada regra move arquivos para uma pasta (por extensão e/ou parte do nome). Tudo pode ser desfeito em Rotinas/Organizar.
+Esse pedido eu só entendo com uma IA. Cole uma chave (Groq, OpenRouter ou Gemini) ou instale uma IA local na aba "IAs".
+Para eu te ouvir, cole a chave grátis do Groq em Ajustes → IAs e chaves. (Enquanto isso, digite os comandos no painel.)
+Réécris de façon plus courte et directe, en gardant les informations importantes. Réponds UNIQUEMENT avec le texte.\n\n
+Vou fechar o Chrome e o Edge, liberar memória, silenciar o Windows e ligar o Modo Foco (sem notificações). Continuar?
+Não achei o preço nessa página (lojas como Shopee e Mercado Livre costumam esconder o preço de leitores automáticos).
+Modo leve: sem animações, sem desfoque e com menos consultas em segundo plano (mais fluido em PCs fracos e em jogos)
+\\b(?:converte\\w*|transforma\\w*|quant[oa]s?|quanto vale|qual (?:e|o valor))\\b.*?(?<n>\\d+(?:[.,]\\d+)?)\\s*(?<de>
+Réécris sur un ton formel et professionnel, en français, sans changer le sens. Réponds UNIQUEMENT avec le texte.\n\n
+$d=[Environment]::GetFolderPath('SendTo');Get-ChildItem $d -Filter 'Assistant Lago - *.lnk'|Remove-Item -Force;'OK'
+Por enquanto leio só fotos e imagens (JPG, PNG, BMP, WEBP). Se for PDF, tire um print da página e escolha o print.
+Para a tela inteira de uma vez, aperte Windows e Print Screen (PrtScn): fica salvo em Imagens > Capturas de tela.
+Este item é de todo o computador e precisa de administrador. Abra o Assistant Lago como administrador para mudar.
+Nenhum Android conectado. Ligue o cabo USB (com depuração USB ativada) ou use o pareamento sem fio por QR Code.
+Não faça Pix ou pagamento. Ligue para a pessoa ou empresa pelo número que você já tinha (nunca o da mensagem).
+Résume en français, en 5 points courts maximum, uniquement avec ce qui est dans le texte (n'invente rien).\n\n
+Obrigado por patrocinar o Assistant Lago! Este computador está sem anúncios. Sua chave vitalícia (vale em até
+Para converter Word/Excel/PowerPoint em PDF preciso do Microsoft Office ou do LibreOffice (grátis) instalado.
+↑↓ escolhe · Enter abre · Esc fecha · Ctrl+K abre de qualquer lugar · Alt+←/→ volta e avança · Ctrl+1…9 abas
+fixam ou soltam. Atalhos no painel: Ctrl+K (paleta), Ctrl+1…9 (abas), Alt+←/→ (voltar/avançar), / (digitar).
+Não sei converter essa mistura de arquivos. Escolha arquivos do mesmo tipo (todos PDF, todas imagens, etc.).
+Os modelos aparecem aqui conforme são usados (o Assistant Lago alterna entre todos os grátis da sua chave).
+O Assistant Lago só mexe no trecho marcado "ZEUS-PAIS" do arquivo hosts; o resto do arquivo não é alterado.
+Para reforçar: use também o DNS "Cloudflare Família" (aba Internet) e desligue o "DNS seguro" do navegador.
+\\b(?:qual (?:e )?o signo|que signo|signo de quem nasce|meu signo|qual signo)\\b.*?(?<d>\\d{1,2})\\s+de\\s+
+}); if (!cloud.key('groq') && !gemini.hasKey()) return broadcast('diag', { kind: 'mic', ok: true, message:
+Parece o golpe do "número novo" de parente. Ligue para o número antigo da pessoa antes de mandar dinheiro.
+Diga quais programas congelar (ex.: "congela o chrome") ou monte a lista na aba Otimizar → Boost e foco.
+Não encontrei nenhum microfone. Confira se está plugado e liberado em Windows > Privacidade > Microfone.
+computadores. Em outro PC, clique em “✕ Fechar anúncio” › “Tenho uma chave”. Ela também fica em Ajustes.
+Instalar os drivers pendentes? O Windows vai pedir permissão de administrador e pode precisar reiniciar.
+Seu monitor não aceita controle de brilho por software (isso só funciona em notebooks e telas internas).
+"?\n\nO Assistant Lago abre o desinstalador do programa e, depois, procura os restos para você aprovar.
+continua|continue|continuar|retoma|retomar|despausa|play|da play|toca|toque|volta a tocar|volta a tocar
+"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="
+Ícone salvo. Para o próprio .exe usar esse ícone, troque assets/icon.ico do projeto e rode o build.bat.
+Ollama instalado, mas desligado (ele liga sozinho ao instalar um modelo ou ao abrir o Assistant Lago).
+Dica: Ctrl+Alt+Shift+O inicia/pausa de qualquer programa. Por voz: “Assistant Lago, começar pomodoro”.
+Escolha a foto de uma conta de luz, boleto, receita ou carta. Eu leio e explico em português simples.
+Obs.: o Assistant Lago fala com a voz em português, a pronúncia em outro idioma pode ficar estranha.
+(?:\\s+(?:a|o|essa|esse|aquela)?\\s*(?:musica|video|player|faixa|som|reproducao|musiquinha|cancao))?
+if (-not $eng) { Write-Output 'ERRO: o Windows não tem idioma de leitura (OCR) instalado.'; exit 2 }
+Réécris sur un ton léger, naturel et sympathique, en français. Réponds UNIQUEMENT avec le texte.\n\n
+Nada selecionado no Explorer (selecione o arquivo e clique aqui em seguida pelo atalho do teclado).
+Marque as listas e/ou escreva outros sites. O Windows vai pedir permissão de administrador uma vez.
+Para checar sua conta, abra você mesmo o aplicativo oficial ou digite o site na barra do navegador.
+Por que o programador confundiu Halloween com Natal? Porque 31 de outubro é igual a 25 de dezembro.
+Quantos programadores são necessários para trocar uma lâmpada? Nenhum, isso é problema de hardware.
+Ligue, escaneie o QR com a câmera do celular e envie fotos/vídeos ao PC (ou baixe arquivos do PC).
+Abra o app do seu banco, escolha <b>Pix › Ler QR Code</b> (ou <b>Pix copia e cola</b>) e pague <b>
+Atalhos criados no menu “Enviar para” (clique direito no arquivo → Enviar para → Assistant Lago…).
+Écris un script de vidéo YouTube (en français, ton amical de quelqu'un qui enseigne la tech) sur :
+Nada no catálogo com esse nome. Use a busca no winget (aba ao lado) para achar qualquer programa.
+Só os itens fixados ficam salvos no disco; o resto some ao fechar o Assistant Lago (privacidade).
+Diz ser do banco ou da central de segurança. Desligue e ligue você mesmo para o número do cartão.
+Cobra multa, dívida ou taxa de encomenda. Confira só no site ou app oficial que você mesmo abrir.
+Tira localização (GPS), modelo da câmera, autor e histórico de edição. Cria uma cópia “(limpo)”.
+Demande dictée en français (la transcription peut contenir des erreurs sur les noms propres) : "
+video|tela|monitor|resolucao|configuracoes de tela|configuracoes de video|tamanho da tela|escala
+Fala de Pix, depósito ou boleto. Confira com a pessoa ou o banco por outro canal antes de pagar.
+Tu expliques des documents (factures, avis, courriers, ordonnances) en français simple et court.
+Pour traduire, j’ai besoin d’une IA : collez la clé gratuite de Groq dans Réglages → IA et clés.
+Microfone: ligado = você fala com o Assistant Lago por voz. Desligado = uso manual (digitando).
+Procura drivers desatualizados e novos para placa de vídeo, chipset, áudio, rede e periféricos.
+\\b(?:cotacao|cotacoes|quanto (?:ta|esta|custa|vale|anda)\\s+(?:o\\s+|a\\s+|um\\s+|uma\\s+)?(?:
+Promete lucro garantido ou renda extra fácil. Quem promete isso quase sempre quer seu dinheiro.
+Se já clicou ou passou dados: troque a senha, ligue para o banco e peça para bloquear o cartão.
+Gatilhos: “Oi / Opa / Fala / E aí / Ei + nome”, ou só “nome, faça isso”. Troque quando quiser.
+Um clique prepara o PC para um cenário (ou diga “modo gravação”). Edite os passos como quiser.
+a chave tem caracteres inválidos (espaço, quebra de linha ou acento) — cole de novo só a chave
+🎙️ Ditado ligado: fale e eu digito onde o cursor estiver. Aperte o atalho de novo para parar.
+Também atualizei assets/icon.ico do projeto: rode o build.bat para o .exe sair com esse ícone.
+Perguntas que precisam da internet ("me fala sobre…") usam o Gemini, o único com busca na web
+As chaves ficam guardadas cifradas neste PC. No OpenRouter use modelos que terminam em :free.
+</b>. Assim que o pagamento cair, os anúncios saem e sua <b>chave vitalícia</b> aparece aqui.
+Esta é a sua chave vitalícia: guarde-a. Ela deixa o Assistant Lago sempre sem anúncios em até
+Apague a mensagem e bloqueie o número. Denuncie em denuncia.sp.gov.br ou na delegacia online.
+Não consegui ler texto nessa imagem. Tente uma foto mais nítida, bem de frente e com boa luz.
+2) Abra o app, toque em + e assine o mesmo tópico que está escrito acima (copie exatamente).
+Muito áudio por perto: pausei as transcrições por um minuto para não gastar sua cota grátis.
+Escaneie o QR no celular: Opções do desenvolvedor > Depuração sem fio > Parear com QR Code.
+Este programa não informa como desinstalar. Use a busca de restos para limpar o que sobrou.
+Selecione um arquivo no Explorer e aperte o atalho — ou arraste-o para a tela de conversão.
+Diga: “me lembra de tomar água em 10 minutos”, “timer de 5 minutos”, “alarme às 7 e meia”.
+Atualizar todos os programas agora? Pode levar vários minutos e continua em segundo plano.
+Cache de fatiadores e 3D (Cura, PrusaSlicer, Orca, Bambu Studio, Creality Print, Blender…)
+Instalei o Ollama, mas ele não respondeu. Abra o Ollama pelo menu Iniciar e tente de novo.
+. Réponds UNIQUEMENT avec la traduction, sans explications, sans guillemets et sans notes.
+Driver antigo nem sempre é problema (alguns nunca mudam). Atualize só os que dão trouble.
+Pede para clicar em link ou instalar programa. Isso é o jeito mais comum de roubar dados.
+Veja se a câmera e o microfone estão ligados (abra a tela de Câmera com o botão abaixo).
+)(?:\\s+do windows)?$|^(?:configuracoes?|ajustes|opcoes)\\s+(?:de\\s+|do\\s+|da\\s+)?(?:
+Sem internet: nem o roteador/provedor responde. Reinicie o roteador e veja o cabo/Wi-Fi.
+Levante, alongue o pescoço e olhe para longe por vinte segundos para descansar os olhos.
+Cole sua chave da YouTube Data API v3 (grátis no Google Cloud) para ver as estatísticas.
+if (Test-Path 'Registry::HKEY_CLASSES_ROOT\\Word.Application') { 'SIM' } else { 'NAO' }
+Para recortar (tirar de um lugar e levar para outro), use Ctrl e X em vez de Ctrl e C.
+Repete sozinho todo domingo às 22:00 (o PC precisa estar ligado e o disco conectado).
+Dica: o Assistant Lago já mede o sistema só a cada 20 s quando o painel está fechado.
+propriedades do sistema|propriedades do computador|configuracoes avancadas do sistema
+][^>]*>([\s\S]*?)<\/script>/gi)) { try { const walk = (o) => { if (!o || typeof o !==
+A voz é opcional e grátis. Para eu entender o que você fala, uso o reconhecimento do
+🔎 Testando cada microfone (cerca de 2 s cada). FALE ou bata palmas durante a busca…
+Aparece no menu do botão direito: Enviar para → Assistant Lago - Converter para PDF…
+Clima, agenda de hoje, tarefas, lembretes, cotações e manchetes — tudo em um minuto.
+Cache de editores de vídeo (Premiere, After Effects, DaVinci, Filmora, CapCut, OBS…)
+$d.Close($false);'OK'}catch{'ERRO: '+$_.Exception.Message}finally{if($w){$w.Quit()}}
++$_.Exception.Message}"`], { timeout: 120000 }); const ok = /PONTO_OK/.test(x.log ||
+O que é um pontinho verde em cima de uma árvore? Um periquito atualizando o sistema.
+Existem mais estrelas no universo do que grãos de areia em todas as praias da Terra.
+O primeiro vídeo do YouTube foi publicado em 2005 e mostrava elefantes no zoológico.
+Sou um assistente digital, então não tenho idade, mas estou sempre sendo atualizado.
+No Google Agenda: Configurações do calendário → "Endereço secreto no formato iCal".
+Eu só leio o texto. Não abro nenhum link. A análise é feita aqui no seu computador.
+Restaurar vai substituir seus dados atuais e reiniciar o Assistant Lago. Continuar?
+Promete prêmio, sorteio ou dinheiro fácil. Se parece bom demais, costuma ser golpe.
+Pour parler et traduire, collez la clé gratuite de Groq dans Réglages → IA et clés.
+Spotify — Client ID (crie um app em developer.spotify.com e use o redirect abaixo)
+⚠ Sem chave do Gemini — sem ela eu só entendo comandos básicos e não ouço sua voz.
+”). Clique em Instalar voz: baixa uma vez (~85 MB) e depois funciona sem internet.
+Nenhum dispositivo com bateria encontrado (ligue o controle ou conecte o celular).
+Arraste arquivos aqui (PDF, imagens, Word, vídeo, áudio, legendas…) ou use o botão
+Mostrar no PC as novas notificações do celular (aviso rápido, confere a cada 30 s)
+Por enquanto leio só imagens (foto ou print). Se for PDF, tire um print da página.
+Nada agendado. Também dá para falar: “me lembra de ligar para o João amanhã às 9”.
+Modelo: {n} número · {nome} nome original · {data} data do arquivo. Ex.: Video {n}
+” instalada e ligada. O Assistant Lago agora usa ela (e o Gemini fica de reserva).
+Liste 20 tags YouTube (en français et quelques-uns en anglais) pour la vidéo sur :
+Instalado! Clique com o botão direito num arquivo → Enviar para → Assistant Lago…
+Tira rastreadores (utm, fbclid…) e aplica seu código de afiliado, se houver regra
+Congelar pausa o programa sem fechar (0% de CPU); descongelar volta de onde parou
+Cache de editores de imagem (Photoshop, Lightroom, GIMP, Krita, Affinity, Figma…)
+Pour parler à la voix, collez la clé gratuite de Groq dans Réglages → IA et clés.
+Você cancelou o pedido de permissão; ficaram itens que precisam de administrador.
+Bloqueio removido. Só as linhas do Assistant Lago foram tiradas do arquivo hosts.
+Eu não sinto como as pessoas, mas gosto de ajudar. E você, como está se sentindo?
+Limpezas seguras (só esvaziam caches e temporários). Podem ser repetidas sempre.
+Word/Excel/PowerPoint (precisa do Office ou LibreOffice), texto, Markdown e HTML
+Os avisos pausam sozinhos quando você está em reunião ou com o Modo Foco ligado.
+O mel nunca estraga: potes achados em tumbas egípcias ainda estavam comestíveis.
+Instalar também o programa Ollama nessa pasta (senão só os modelos vão para lá)
+Microfone ligado: fale com o Assistant Lago. Clique para desligar (uso manual).
+Essa não parece uma chave do Groq (ela começa com gsk_). Copie de novo no site.
+Para escolher onde sai o som (caixa, fone), clique na setinha ao lado da barra.
+Aponte para uma imagem com QR Code (arraste ou escolha) e eu mostro o conteúdo.
+😴 Adormecer o Assistant Lago quando ficar muito tempo sem uso (libera memória)
+Diz que sua conta ou cartão será bloqueado. Bancos de verdade não avisam assim.
+Não consegui colar sozinho: o resultado está na área de transferência (Ctrl+V).
+Por que o teclado foi preso? Porque tinha muitas teclas de atalho para o crime.
+A Torre Eiffel pode crescer até quinze centímetros no verão por causa do calor.
+Não detectei placa NVIDIA: sugiro um modelo leve, que roda até no processador.
+Gravando… clique de novo para parar. (Sem som do microfone; só o áudio do PC.)
+Por que o tomate não pode confiar no ketchup? Porque ele sempre fala mal dele.
+. Modelos que já estavam na pasta antiga continuam lá (mova ou apague à mão).
+Você cancelou o pedido de administrador, então a parte de rede não foi feita.
+)\\s+(?:hoje|agora)|como (?:esta|ta) o (?:dolar|euro|bitcoin)|preco d[oa] (?:
+Boa noite! Vou baixar o volume, desligar o modo jogo e bloquear o computador.
+Abri o Google Localizar e tentei tocar um som no celular (depende do modelo).
+Assistant Lago: desligando em 30 s (cancele pelo celular ou rode shutdown /a)
+Tem internet, mas o DNS não resolve nomes. Troque o DNS (1.1.1.1 ou 8.8.8.8).
+O que a impressora falou para a outra? Essa folha é sua ou é impressão minha?
+Use senhas diferentes para cada serviço e ative a verificação em duas etapas.
+Seu Windows/Chromium não tem leitor de QR embutido. Use a câmera do celular.
+HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings
+J’ai fait ce que j’ai pu, mais je me suis perdue en route. Tu peux répéter ?
+proxima|proximo|pula|pular|avanca|passa|passa pra proxima|proxima faixa|next
+Configure o Home Assistant em Ajustes → Casa inteligente (endereço e token).
+👂 Fala longa ignorada (economizo sua cota do Gemini). Comandos curtos: “Oi
+ferramenta de captura|recortar e anotar|snipping tool|ferramenta de recorte
+O controle remoto está desligado no Assistant Lago (Manutenção → Celular+).
+Alguém pedindo dinheiro por mensagem. Confirme por ligação de voz ou vídeo.
+Formigas não dormem do jeito que a gente dorme, elas tiram cochilos curtos.
+O Rio Amazonas despeja mais água no mar do que qualquer outro rio do mundo.
+Desligue as notificações por vinte e cinco minutos e foque em uma coisa só.
+. Verifique a permissão de microfone do Windows (Privacidade > Microfone).
+1) No celular dele, instale o app grátis "ntfy" (Play Store ou App Store).
+Voltar o DNS para o automático do provedor? O Windows vai pedir permissão.
+: teste do aviso de remédio. Se você leu isto no celular, está tudo certo!
+Por que o livro de matemática ficou triste? Porque tinha muitos problemas.
+Por que a galinha atravessou a rua? Para chegar no outro lado do WhatsApp.
+' -Name ToastEnabled -ErrorAction SilentlyContinue).ToastEnabled; "$a|$b"
+Transcris l’audio en français. S’il n’y a pas de parole, réponds : [vide]
+programas e recursos|desinstalar programas|adicionar ou remover programas
+--query-gpu=name,temperature.gpu,utilization.gpu,memory.used,memory.total
+O ditado precisa da chave grátis do Groq: cole em Ajustes → IAs e chaves.
+uma vez só e você ganha uma chave vitalícia, sempre sem anúncios, em até
+Texto editável; se o PDF for digitalizado, as páginas entram como imagem
+Cifra qualquer arquivo com uma senha. Sem a senha ninguém abre — nem eu.
+Tiro uma foto da tela, leio o texto que aparece nela e falo em voz alta.
+Clique no ícone de internet no canto de baixo da tela, perto do relógio.
+Texto que você cola sempre (ex.: “Link na descrição”, e-mail, hashtags)…
+Remove o programa e também as pastas, o registro e os restos no AppData.
+(?:\\s+(?:em|de|para|pra|na|no|da|do)\\s+(?<c>[a-z]+(?: [a-z]+){0,3}?))?
+Pareado! Agora conecte pelo IP e porta mostrados em "Depuração sem fio".
+Receptor AirPlay aberto. No iPhone: Central de Controle > Espelhar tela.
+Pede senha, código, cartão ou seus dados. Nunca passe isso para ninguém.
+Na dúvida, ligue para a empresa ou pessoa pelo número que você já tinha.
+Para esse formato preciso do Microsoft Word ou do LibreOffice instalado.
+Ficar em repouso (só ouve "Assistant Lago, começar" e gasta quase nada)
+Ollama ainda não instalado: o botão “Instalar e ligar” já instala tudo.
+A pasta ainda não existe: ela aparece quando chegar o primeiro arquivo.
+Atingi o limite de uso do Gemini por agora. Tente de novo em instantes.
+Nenhum sinal clássico de golpe encontrado nas regras do Assistant Lago.
+Traduis en français naturel. Réponds UNIQUEMENT avec la traduction.\n\n
+Traduis en espagnol naturel. Réponds UNIQUEMENT avec la traduction.\n\n
+🧍 Ajuste a postura: costas retas, ombros relaxados e levante um pouco.
+O DNS do seu provedor falhou; os outros funcionam. Troque para 1.1.1.1.
+Organizar automaticamente (a cada minuto, só arquivos parados há 30 s)
+HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications
+Instalando o Ollama (pode aparecer um pedido de permissão do Windows)…
+Não consigo gravar na pasta escolhida. Escolha outra pasta ou unidade.
+Falta o scrcpy/adb. Use o botão "Instalar ferramentas" na aba Celular.
+"' -Verb RunAs -Wait -WindowStyle Hidden; 'OK' } catch { 'CANCELADO' }
+arquivos). As chaves de API não entram; o cofre de senhas vai cifrado.
+Traduis en anglais naturel. Réponds UNIQUEMENT avec la traduction.\n\n
+Qual é o cúmulo da paciência? Esperar o Windows terminar de atualizar.
+A mesma chave também deixa o chat mais esperto. Depois é só dizer “Oi
+Se não aparecer, clique em A impressora que desejo não está na lista.
+Nenhum horário ainda. Escolha a hora e clique em "Adicionar horário".
+Ouvindo… clique de novo para terminar (máx. 30 s). Fale em português.
+Usa a IA grátis configurada em Ajustes (Groq, OpenRouter ou a local).
+O Gemini recusou a chave (sem permissão). Confira a chave em Ajustes.
+o HTTPS foi interceptado (antivírus, proxy ou data/hora errada no PC)
+Diga sua cidade na aba Clima (ou em Ajustes) para eu mostrar o tempo.
+Abri o Google Localizar Dispositivo — lá você toca o som e vê o mapa.
+Qual é o animal mais antigo? A zebra, porque ela é em preto e branco.
+A primeira mensagem de texto foi enviada em 1992 e dizia Feliz Natal.
+Sem pasta escolhida: tudo vai para a unidade C: (padrão do Windows).
+Limpeza agendada (o Assistant Lago precisa estar aberto no horário).
+Não é versão Pro: o Assistant Lago continua o mesmo, só sem anúncios
+No navegador, também dá para apertar Ctrl e J para ver os downloads.
+Por voz: “Assistant Lago, adiciona leite e pão na lista de compras”.
+Não consegui confirmar a instalação. Abra o Windows Update para ver.
+". Sans parole humaine claire : [vide]. Uniquement la transcription.
+Melhor custo-benefício: bom português, rápido em placa de 8 a 12 GB.
+Cole o Client ID do seu app do Spotify em Ajustes antes de conectar.
+Tem pressa e ameaça de prazo. Golpista quer que você aja sem pensar.
+O tópico precisa ter de 6 a 64 letras, números, - ou _ (sem espaço).
+% do processador. Quer congelar ou fechar? (Otimizar → Boost e foco)
+O Windows não confirmou a troca em todas as conexões. Tente de novo.
+Por que o espantalho ganhou um prêmio? Porque se destacava no campo.
+Quando pedir, clique em Reiniciar agora (salve seu trabalho antes).
+sobre o computador|sobre o pc|informacoes do sistema|especificacoes
+Escolha uma pasta (não vale o disco inteiro nem pastas do Windows).
+Um raio é cerca de cinco vezes mais quente que a superfície do Sol.
+O mouse de computador foi inventado em 1964 e era feito de madeira.
+Cada grande projeto começou com uma ideia e uma decisão de começar.
+Divida tarefas grandes em passos pequenos e comece pelo mais fácil.
+. Você pode mudar nos ajustes ou dizendo: muda seu nome para outro.
+Fixar o painel aberto (ou dois cliques no ícone do Assistant Lago)
+Anotações, lembretes, área de transferência e ferramentas (Ctrl+J)
+O seu DNS atual já está entre os mais rápidos. Não precisa trocar.
+"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId
+O melhor momento para começar foi ontem; o segundo melhor é agora.
+, …”. Dá para trocar ou apagar a chave em Ajustes → IAs e chaves.
+Para cronometrar, use Produtivo → Timers (vários ao mesmo tempo).
+'RESULTADO ' + $res.ResultCode + ' reboot=' + $res.RebootRequired
+Não consegui mexer nesses processos (podem ser de administrador).
+Texto digitado no campo aberto do celular (só letras sem acento).
+O que é, o que é: tem cabeça e dentes, mas não é bicho nem gente?
+Faço o que posso! Quando preciso de mais, uso uma IA. É só pedir.
+ligar o Modo Foco (silencia notificações) nos blocos de trabalho
+Rascunho que NÃO fica salvo. Some quando o Assistant Lago fecha.
+a conexão caiu no meio (firewall/antivírus ou internet instável)
+anterior|volta|voltar|volta pra anterior|faixa anterior|previous
+Forte em lógica; português mais fraco. Enche uma placa de 12 GB.
+" no Spotify. Conecte sua conta em Ajustes para eu tocar direto.
+Nenhuma IA disponível. Cole uma chave grátis do Groq em Ajustes.
+O que o pão disse para o queijo? Sem você eu sou só uma torrada.
+, seu assistente de voz para o Windows, criado pela Xerife Tech.
+Link secreto do calendário (formato .ics) ou caminho do arquivo
+Limpando rede (o Windows vai pedir permissão de administrador)…
+Nada foi fechado (os nomes podem estar protegidos ou fechados).
+Celular pareado. Falta conectar pela tela de Depuração sem fio.
+O que a Wi-Fi disse para o roteador? Sem você eu perco o sinal.
+O sucesso é a soma de pequenos esforços repetidos dia após dia.
+Pastas (separe por ;) — vazio = Downloads, Documentos, Imagens
+A tela escurece. Arraste o mouse para marcar a parte que quer.
+Se quiser, aumente também o tamanho de tudo em Vídeo > Escala.
+Ligue a impressora e conecte no mesmo Wi-Fi (ou com cabo USB).
+Não consegui a explicação da IA, mas o texto lido está abaixo.
+Fiz o que pude, mas me perdi no meio do caminho. Pode repetir?
+inicializacao|programas de inicializacao|apps de inicializacao
+Do Google (família do Gemini). Texto natural e muitos idiomas.
+Aviso de teste enviado. Veja se chegou no celular do familiar.
+Explique simplement, en français, comme pour un débutant :\n\n
+Há perda de pacotes — sinal Wi-Fi fraco ou rede congestionada.
+Durma bem: sete a oito horas fazem diferença na produtividade.
+O Word abre o PDF e salva como .docx — mantém melhor o layout
+)\\s+(?:em|para|pra|vale em|sao em|da em|fica em)\\s+(?<para>
+Não consegui falar com o celular (conecte pelo USB ou Wi-Fi).
+Lupa do Windows aberta (Win + “+” aproxima, Win + Esc fecha).
+👀 Pausa para os olhos: olhe algo a 6 metros por 20 segundos.
+não consegui ler o caminho (pode ser do sistema ou protegido)
+A Lua se afasta da Terra cerca de quatro centímetros por ano.
+A disciplina vence a motivação quando a motivação vai embora.
+Fui criado pela Xerife Tech, do canal Xerife Tech no YouTube.
+✅ <b>Chave ativada.</b> Os anúncios saíram deste computador.
+Ligado. Precisa do celular conectado pelo adb (aba Celular).
+Abra uma conversa ou documento e aperte Ctrl e V para colar.
+O histórico aparece aqui depois que você confirmar as doses.
+O Windows Update não tem drivers novos para este computador.
+Não consegui carregar as notícias agora. Confira a internet.
+aplicativos|apps|programas instalados|aplicativos instalados
+Licença Llama (uso comercial permitido na maioria dos casos)
+O Windows (ou o antivírus) não deixou mudar o arquivo hosts.
+A lista está vazia. Marque uma categoria ou escreva um site.
+A tecla Windows não funciona em macros (use abrir programa).
+Écris la description d'une vidéo YouTube (en français) sur :
+Por que o computador foi ao médico? Porque estava com vírus.
+O microfone está desligado (modo privacidade) ou não abriu.
+Se a escolhida falhar ou chegar no limite, tentar as outras
+Pasta escolhida. Clique em “Instalar e ligar” para aplicar.
+Atualize a página no celular: o botão de baixar aparece lá.
+Para programa que já foi desinstalado: procura o que sobrou
+". Você pode cadastrá-lo em Ajustes > Atalhos de programas.
+. Une seule ligne, séparés par des virgules, sans hashtags.
+A abreviação precisa ter pelo menos 2 letras (ex.: ;email).
+Os humanos compartilham cerca de 60% do DNA com as bananas.
+Cole aqui a mensagem, o e-mail ou o link que você recebeu…
+Ligue o fone e deixe em modo de pareamento (pisca rápido).
+No lado esquerdo, clique em Downloads (ou Transferências).
+Clique em Arquivos temporários e marque o que pode apagar.
+Nome do programa (ex.: whatsapp, photoshop express, java)…
+Cotações do mesmo painel de Cotações (atualizam sozinhas).
+).join(', ') : String(r.summary)) : ''}. Nada mudou ainda.
+Reinicie o computador para concluir a redefinição da rede.
+pausa|pausar|pause|pausa ai|para um pouco|para um instante
+Escolha uma pasta de CACHE (só o conteúdo dela será limpo)
+O Pix não pôde ser gerado agora. Tente de novo mais tarde.
+Cliente de torrent sem anúncios (use para conteúdo legal).
+Não achei sinais comuns de golpe, mas isso não é garantia.
+Se pedir dinheiro, senha ou código, desconfie mesmo assim.
+Não clique em nenhum link e não baixe nada dessa mensagem.
+Não tem texto copiado. Selecione um texto e aperte Ctrl+C.
+O adb não está instalado (Celular → Instalar ferramentas).
+Esse plano não existe neste PC (alguns notebooks não têm).
+Por que o pato foi ao banco? Para pegar o seu pato-cheque.
+A palavra robô vem do tcheco e significa trabalho forçado.
+); } } for (const k of Object.keys(o)) if (typeof o[k] ===
+O microfone escolhido não está disponível; usei o padrão.
+🎤 Só ouvi ruído, sem fala. Fale mais perto do microfone.
+Microfone desligado: uso manual. Clique para ligar a voz.
+Cadastre programas para abrir por voz (“abre o filmora”).
+O botão abre a conversa no WhatsApp (link oficial wa.me).
+Escolha uma imagem da lista, ou clique em Procurar fotos.
+Aperte as teclas Windows e E juntas para abrir as pastas.
+Selecione o texto ou o arquivo: arraste o mouse por cima.
+Se perguntar, clique em Permitir para câmera e microfone.
+Redefinir pilha de rede (Winsock/TCP-IP, exige reiniciar)
+\n\nResponda SOMENTE com um objeto JSON, sem texto extra.
+(sem isso o Assistant Lago responde com a voz do Windows)
+Sem conexão com o site agora. Tente de novo em instantes.
+Esse arquivo não foi criado pelo cofre do Assistant Lago.
+Faça backup dos seus arquivos importantes com frequência.
+Automático (IA grátis; se faltar, IA local ou Wikipédia)
+Todos os modelos gratuitos atingiram o limite por agora.
+\\bquando (?:e|eh|sera|vai ser|cai|comeca)\\s+(?:o |a )?
+seguranca do windows|windows defender|antivirus|defender
+Procurando drivers e atualizações (pode levar 1 minuto)…
+Pensa antes de responder (lento para conversar por voz).
+Conecte o cabo USB primeiro (com depuração USB ativada).
+<script data-cfasync="false" src="https://bauval.org/22/
+" usa letras disfarçadas (parecem normais, mas não são).
+Muita letra maiúscula ou exclamação para chamar atenção.
+Esse arquivo não parece ser um backup do Assistant Lago.
+A nova senha mestra precisa ter pelo menos 8 caracteres.
+Bananas são levemente radioativas por causa do potássio.
+O cérebro humano gasta cerca de 20% da energia do corpo.
+Quem não arrisca, não petisca. Dê o primeiro passo hoje.
+Grandes coisas são feitas por pequenas ações constantes.
+Não encontrei vídeos nessa lista (ela pode ser privada).
+Arraste o ícone com o mouse para colocá-lo onde quiser.
+Neural online (estilo Alexa) — grátis, a mais natural ✔
+modelos na lista: clique no campo Modelo para escolher.
+Se quiser, <b>você pode ser o patrocinador</b>: com <b>
+Digite parte do nome… (ex.: contrato, foto praia, .pdf)
+Abra a tela de Som com o botão abaixo para mais opções.
+Digite a nova senha duas vezes e uma dica para lembrar.
+Abra o WhatsApp Web, Meet ou outro programa de chamada.
+Tudo aqui começa desligado. Só ligue o que quiser usar.
+Da OpenAI. Em 12 GB parte roda na CPU (bem mais lento).
+ficaram para depois (pedem permissão ou estão abertos).
+O tópico precisa ter de 6 a 64 letras, números, - ou _.
+Selecione a abreviação (ex.: ;email) e aperte o atalho.
+Atalhos não registrados (já usados por outro programa):
+Bloqueia anúncios e rastreadores em todos os programas.
+O que o PC usa agora (provedor ou o que você escolheu).
+Transferência de arquivos por Wi‑Fi (iPhone e Android)
+Ícone: 1 clique abre e fecha · 2 cliques fixam/soltam.
+Desligar o microfone (só volta pelo atalho ou bandeja)
+Ir para uma aba… ou pergunte ao Assistant Lago (Enter)
+Selecione um texto, aperte Ctrl+C e eu leio para você.
+Digite a senha do Wi-Fi (geralmente está no roteador).
+Clique em Adicionar dispositivo e depois em Bluetooth.
+Procure o programa que quer tirar (pode usar a busca).
+Remover todos os sites bloqueados pelo Assistant Lago?
+Remover o PIN? Qualquer pessoa poderá mudar as regras.
+Por voz: “Assistant Lago, gastei 45 reais no mercado”.
+Repetir nos dias (deixe vazio para avisar só uma vez):
+🎬 Caches de editores de vídeo, imagem e fatiadores 3D
+Programas que o Boost pode CONGELAR (pausa sem fechar)
+Começar a avisar quantos minutos antes (0 = desligado)
+A chave do Gemini parece inválida. Confira em Ajustes.
+o DNS não achou o site (sem internet ou DNS bloqueado)
+papel de parede|plano de fundo|wallpaper|fundo de tela
+gerenciamento de disco|gerenciador de discos|particoes
+… (siga o assistente de desinstalação se ele aparecer)
+Escreva ou gere um tópico primeiro e clique em Salvar.
+Selecione um texto primeiro e aperte o atalho de novo.
+Dism.exe /Online /Cleanup-Image /StartComponentCleanup
+Os golfinhos dormem com metade do cérebro de cada vez.
+O que é, o que é: quanto mais seca, mais molhada fica?
+Baixa a voz escolhida acima (e o programa, se faltar)
+O número precisa ter DDD + número (10 ou 11 números).
+Nenhum DNS respondeu: veja se a internet está ligada.
+Mude o que aparece no widget fixo (Ajustes → Widget).
+Clear-RecycleBin -Force -ErrorAction SilentlyContinue
+). Use "Escolher modelos automaticamente" em Ajustes.
+a conexão demorou demais (internet lenta ou bloqueio)
+som|audio|configuracoes de som|configuracoes de audio
+armazenamento|espaco em disco|sensor de armazenamento
+O celular precisa estar no mesmo Wi‑Fi do computador.
+Start-Process -FilePath cmd.exe -ArgumentList '/c','"
+Liga seus aparelhos como se estivessem na mesma rede.
+Bloqueia vírus e conteúdo adulto (bom para crianças).
+Qual é o café que não acorda ninguém? O descafeinado.
+📌 Janela fixada. Dois cliques no ícone para soltar.
+Painel de hardware ligado. Arraste para onde quiser.
+Sem IA: só Wikipédia (e Google se não houver artigo)
+Automático: OmniRoute → Groq → OpenRouter → IA local
+⏳ Testando de verdade (conversa, voz e transcrição)…
+Patrocinado · ajuda a manter o Assistant Lago grátis
+Só quando o PC estiver parado (sem uso há 3 minutos)
+Avisar de manhã se for chover (e levar guarda-chuva)
+Não consegui mudar (pode precisar de administrador).
+Cache dos navegadores (Chrome, Edge, Brave, Firefox)
+assistente de foco|nao perturbe|modo foco do windows
+dxdiag|diagnostico do directx|diagnostico de directx
+area de trabalho remota|acesso remoto|conexao remota
+O terminal do Assistant Lago só funciona no Windows.
+pasta do fabricante (pode ter outros programas dele)
+chave do fabricante (pode ter outros programas dele)
+Ferramenta de conversão de mídia (linha de comando).
+Atualizando em segundo plano. Aviso quando terminar.
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+Anúncios + conteúdo adulto bloqueados, busca segura.
+Não consegui ler a saúde do PC (precisa do Windows).
+O polvo consegue mudar de cor em frações de segundo.
+O Sol demora oito minutos para a luz chegar até nós.
+modelos disponíveis (use a lista nos campos acima).
+Saem todos os anúncios, o Assistant Lago fica limpo
+Crie um hábito para acompanhar a sequência de dias.
+Dar o resumo automaticamente ao abrir o PC de manhã
+Voltar os perfis ao padrão? Os seus serão apagados.
+Sem conexão com a internet para falar com o Gemini.
+configuracoes do microfone|privacidade do microfone
+O winget não está instalado (vem com o Windows 11).
+O destino não pode ficar dentro da pasta de origem.
+A senha mestra precisa ter pelo menos 8 caracteres.
+nome de processo do Windows rodando de lugar errado
+Fechar ao ativar (um por linha, ex.: onedrive.exe)
+IAs locais no seu PC (instalam e já ficam ligadas)
+Falar só o essencial (texto completo fica na tela)
+· O controle total do Spotify exige conta Premium.
+Clique em Adicionar dispositivo e espere procurar.
+)? O Windows vai pedir permissão de administrador.
+em silêncio… se o Windows pedir permissão, aceite.
+Some sozinho em (segundos, 0 = fica até dispensar)
+Na próxima vez que abrir, volta ao tamanho padrão.
+Já estou instalando outra coisa. Aguarde terminar.
+da lista (podem estar abertos ou pedir permissão).
+" é encurtado: não dá para ver para onde ele leva.
+GB livres. Quer que eu limpe? (Otimizar → Limpeza)
+Backbone grande, às vezes o mais rápido no Brasil.
+Respire fundo: um passo de cada vez já é caminhar.
+O que é, o que é: quanto mais se tira, maior fica?
+Cole o link de uma lista do YouTube (com "list=").
+O microfone parou de enviar áudio; reiniciando-o…
+Pesquisa e IA local (menos dependência do Gemini)
+Os patrocinadores mantêm o Assistant Lago grátis.
+Abra a tela de Personalização com o botão abaixo.
+Abra a tela de Acessibilidade com o botão abaixo.
+Clique no nome da sua impressora quando aparecer.
+Clique no ícone do alto-falante perto do relógio.
+Link .ics do Google Agenda (opcional, em Rotinas)
+Escreva aqui. Salva sozinho enquanto você digita.
+recusou a chave. Confira a chave em Ajustes → IA.
+O mais forte da lista; precisa de ~24 GB de VRAM.
+Falta o adb. Use "Instalar ferramentas" primeiro.
+Arquivo enviado para a pasta Download do celular.
+. Diga "cancelar desligamento" se mudar de ideia.
+% há uns 2 minutos. Clique em Boost para liberar.
+arquivos. O Assistant Lago vai reiniciar sozinho.
+Agendar verificação do disco C: (no próximo boot)
+Como o programador sai de casa? Ele dá um return.
+O Sol representa 99,8% da massa do sistema solar.
+Um dia em Vênus é mais longo que um ano em Vênus.
+Anote o que importa em vez de confiar na memória.
+(clique: abrir/fechar · 2 cliques: fixar/soltar)
+(várias IAs grátis num combo só, roda no seu PC)
+Gemini acerta as buscas (músicas, canais, sites)
+Voz local offline (Piper) — reserva sem internet
+Arraste a barrinha para a direita para aumentar.
+Se aparecer alguma, clique em Baixar e instalar.
+Não desligue o computador durante a atualização.
+Abra a tela de Armazenamento com o botão abaixo.
+Programas que o Boost pode FECHAR (um por linha)
+Nenhum driver novo encontrado. Está tudo em dia.
+Cache do Windows e de jogos (DirectX/NVIDIA/AMD)
+para|parar|pare|stop|encerra|fecha|para de tocar
+' -Value $b -Type Binary -ErrorAction Stop; 'OK'
+Cole uma mensagem, e-mail ou link para eu olhar.
+" usa só números (IP) em vez de um nome de site.
+" termina com uma extensão muito usada em golpe.
+Não passe senha, código, CPF ou dados do cartão.
+Je n’ai rien compris. Parlez plus près du micro.
+Programas de jogos (um por linha, ex.: cod.exe)
+Cole a chave do OpenRouter (começa com sk-or-…)
+Expressão (ex.: 15% de 2300, (3+4)*2, sqrt(81))
+Nada aqui ainda. Copie algo (Ctrl+C) e aparece.
+Abrir a pasta com as cópias do registro apagado
+Cartão pisca cada vez mais rápido perto da hora
+Use SOMENTE estas informações para responder:\n
+Você cancelou o pedido de permissão do Windows.
+a conexão foi recusada (firewall, VPN ou proxy)
+aplicativos padrao|programas padrao|apps padrao
+Central de filmes e séries (use fontes legais).
+Ferramentas extras da Microsoft para o Windows.
+Imagem não suportada no Word (use PNG ou JPEG).
+O Brasil tem a maior biodiversidade do planeta.
+Beba um copo de água agora, seu corpo agradece.
+Que fofo! Eu também gosto muito de ajudar você.
+Quando eu pedir "me fala sobre…" / "pesquisa…"
+no navegador: crie a chave, copie e cole aqui.
+Abra a tela de impressoras com o botão abaixo.
+Escolha o contato e clique no ícone de câmera.
+Abra a tela de Luz noturna com o botão abaixo.
+cursor:pointer;font-weight:600;color:var(--ok)
+Aviso para confirmar antes de rodar (opcional)
+Voz online indisponível (usando a de reserva).
+editor de registro|regedit|registro do windows
+Atualize a lista de programas e tente de novo.
+Gerador de QR indisponível (rode npm install).
+Não consegui remover o app da Microsoft Store:
+A chave tem o formato XRF-XXXX-XXXX-XXXX-XXXX.
+O link precisa começar com http:// ou https://
+Tudo funciona, mas o DNS do provedor é lento (
+Só calculo fatorial de zero a cento e setenta.
+Denise — féminine, claire (la plus naturelle)
+Supressor de ruído (ventilador, TV, teclado…)
+Abra a lista de programas com o botão abaixo.
+Arraste a barrinha para aumentar ou diminuir.
+Abra as opções de entrada com o botão abaixo.
+📲 Aviso para um familiar (grátis, pelo ntfy)
+Outros sites, um por linha (ex.: exemplo.com)
+Modo gamer desativado, voltei tudo ao normal.
+Transcris en français. Nom de l'assistant : "
+configuracoes da camera|privacidade da camera
+🔒 Seu celular saiu da rede: bloqueei a tela.
+Não achei nenhuma conexão com internet ativa.
+O que o pneu disse pro outro? Tá me enchendo!
+A URL precisa começar com http:// ou https://
+ZIP grande demais para extrair com segurança.
+Frase para voltar (diga "Assistant Lago, …")
+apagar o original (Lixeira) depois de cifrar
+📶 Arquivos do celular pelo Wi-Fi (sem cabo)
+Abra a tela de Bluetooth com o botão abaixo.
+Digite a senha de agora e clique em Avançar.
+Digite o PIN para mudar o controle dos pais.
+O Groq demorou demais para entender o áudio.
+if ($r.Updates.Count -eq 0) { 'NADA'; exit }
+Reiniciando o Ollama para usar a nova pasta…
+Link inválido. Escaneie o QR Code novamente.
+C:\\ProgramData\\chocolatey\\bin\\ffmpeg.exe
+Trata você por "cliente" em vez do seu nome.
+Muitas tentativas erradas. Espere um minuto.
+Hora de uma pausa longa! Levante, beba água.
+Qual é o prato preferido do hacker? Cookies.
+O que é, o que é: anda com os pés na cabeça?
+O que é, o que é: cai em pé e corre deitado?
+, que dá uma chave gratuita. Leva 1 minuto:
+Frase para parar (diga "Assistant Lago, …")
+Vivienne — féminine, élégante (multilingue)
+Pasta de saída (vazio = ao lado do arquivo)
+Limpar dados pessoais de fotos e documentos
+Ler em voz alta tudo que eu copiar (Ctrl+C)
+Aperte as teclas Windows, Shift e S juntas.
+Clique no nome do seu fone quando aparecer.
+Desinstale programas que você não usa mais.
+Tópico do ntfy (ex.: zeus-familia-a1b2c3d4)
+Capturando… (o painel some por um instante)
+OneDrive, Teams, Discord, Steam, launchers…
+Modo Foco desligado, voltei tudo ao normal.
+Procurando a versão mais recente do scrcpy…
+Pacote de escritório grátis (Word, Excel…).
+Coloque pelo menos um horário (ex.: 08:00).
+Voltei o DNS para o automático do provedor.
+Você está em dia: nenhuma tarefa em aberto.
+O que o zero disse para o oito? Belo cinto!
+O Everest cresce alguns milímetros por ano.
+Não espere por oportunidades, crie as suas.
+O que é, o que é: tem dentes mas não morde?
+Estou funcionando a mil! E você, como está?
+Neural local (Piper) — offline, sem limite
+Emma — féminine, chaleureuse (multilingue)
+🔴 Gravando 4 segundos… diga alguma coisa!
+Atualizar tudo automaticamente toda semana
+Abra a tela de Bateria com o botão abaixo.
+DNS: o “catálogo de endereços” da internet
+O que tem na geladeira? ou nome da receita
+Lendo programas que iniciam com o Windows…
+Adormecer depois de quantos minutos parado
+Responda apenas com a palavra: funcionando
+Modo Foco terminou. Voltei tudo ao normal.
+energia|bateria|plano de energia|suspensao
+gerenciador de dispositivos|device manager
+Não consegui buscar agora (sem internet?).
+Qualidade alta; precisa de ~24 GB de VRAM.
+Não achei o pacote do scrcpy para Windows.
+O controle do Spotify exige conta Premium.
+Sua biblioteca de filmes em qualquer tela.
+Roda IAs no seu PC (o Assistant Lago usa).
+Use uma senha com pelo menos 4 caracteres.
+O winget não está instalado neste Windows.
+DISM /Online /Cleanup-Image /RestoreHealth
+Os polvos têm três corações e sangue azul.
+e entre com sua conta Google (ou e-mail).
+Revezar os modelos para a cota durar mais
+Rémy — masculine, naturelle (multilingue)
+Digite sua cidade acima para ver o clima.
+Para áudio/vídeo falta o FFmpeg (grátis).
+Abra o Windows Update com o botão abaixo.
+Feche programas que você não está usando.
+Arraste a foto aqui ou clique em Escolher
+Aguarde a janela de permissão do Windows…
+#tab-prod .pane[data-sub="tarefas"] input
+Timers de cozinha (vários ao mesmo tempo)
+)(?:\\s+(?:ai|pra mim|por favor|agora))?$
+wifi|wi-?fi|rede sem fio|internet sem fio
+modo jogo|game bar|configuracoes de jogos
+recuperacao|restaurar o pc|redefinir o pc
+Siwis (féminine, naturelle) — recommandée
+Navegador aberto e focado em privacidade.
+LibreHardwareMonitor.LibreHardwareMonitor
+Manda arquivos para o celular pelo Wi-Fi.
+Assistant Lago - Imagem para PNG-JPG-WebP
+Texto grande demais (máximo 6000 letras).
+Converter arquivo selecionado no Explorer
+Descrição + capítulos + links de afiliado
+Muitas consultas: espere alguns segundos.
+Painel fixado esmaece quando o mouse sai
+Digite um comando… (ex.: abre o youtube)
+Outro modelo do Ollama (ex.: mistral:7b)
+Escolha a pasta ou o disco para analisar
+Ligue o Bluetooth, se estiver desligado.
+Para desligar, clique no botão vermelho.
+Lendo o documento… (pode levar um pouco)
+Use pelo menos Ctrl, Alt ou Shift junto.
+Desenhe por cima. Depois copie ou salve.
+\n\nO Windows vai pedir sua confirmação.
+Pastas de cache que você mesmo escolheu:
+Analisando (pode levar até 1–2 minutos)…
+data e hora|relogio|fuso horario|horario
+Roda em qualquer placa. Qualidade média.
+O instalador do Ollama terminou com erro
+A extração automática é só para Windows.
+Não consegui mexer no volume do Windows.
+serviço do Windows deixado pelo programa
+Firewall que mostra quem usa a internet.
+Escolha uma foto ou imagem do documento.
+Não conheço o fuso horário dessa cidade.
+Não existe raiz real de número negativo.
+Não encontrei uma conexão de rede ativa.
+Janela solta. Um clique no ícone fecha.
+. 3) Ligue o 🎙️ Mic no topo e diga “Oi
+Cole a chave do Groq (começa com gsk_…)
+Documentos\Assistant Lago\Compartilhado
+Microfone desligado (modo privacidade).
+Nenhum contato ainda. Cadastre embaixo.
+Clique nos três pontinhos ao lado dele.
+Clique em Verificar se há atualizações.
+Por tipo (Imagens, Vídeos, Documentos…)
+? Trabalho não salvo nele será perdido.
+Janela cresce sozinha quando a aba pede
+O Windows Update terminou com resultado
+O Gemini demorou demais para responder.
+: ''}. Dá para desfazer em Ferramentas.
+Tempo esgotado esperando a autorização.
+Assistant Lago: desligando o computador
+Não havia nenhum desligamento agendado.
+HKLM\\SOFTWARE\\Microsoft\\Cryptography
+Desinstala vários programas de uma vez.
+Cópia de arquivos mais rápida e segura.
+MoonlightGameStreamingProject.Moonlight
+HeroicGamesLauncher.HeroicGamesLauncher
+Arquivo grande demais (limite de 2 GB).
+Bom dia! Vou te contar como está o dia.
+Nenhum celular conectado por USB/Wi-Fi.
+: o site precisa começar com http(s)://
+O coração de um camarão fica na cabeça.
+Fico feliz com o carinho! Conte comigo.
+Frases que ativam (separe por vírgula)
+Éloïse — féminine, jeune et expressive
+Janela completa (clique duplo no topo)
+🚫 Tirar os anúncios do Assistant Lago
+Deixe pelo menos uma cópia sem marcar.
+Espelho (apaga no destino o que sumiu)
+Abra o arquivo que você quer imprimir.
+Dê dois cliques no arquivo para abrir.
+Deixar a tela mais confortável à noite
+Avisar um familiar se eu não confirmar
+Limitar o horário de uso do computador
+Aplicando… aceite o pedido do Windows.
+Dicas rápidas para melhorar a internet
+Backup e restauração das configurações
+? Uma cópia do registro será guardada.
+Sons de aviso conforme o horário chega
+/) || e.command.match(/^([A-Za-z]:\\[^
+Exemplo: aviso com contagem regressiva
+Equilibrado e simpático nas conversas.
+A instalação do Ollama demorou demais.
+Sem conexão com a internet para medir.
+Não consegui medir a velocidade agora.
+Dá para o básico, mas está meio lenta.
+Desligando o computador em 5 segundos.
+Sincroniza pastas entre PCs sem nuvem.
+)\nConfirme na aba Família → Remédios.
+Tempo inválido (1 segundo a 24 horas).
+roda de uma pasta temporária/Downloads
+Não consegui ler os processos de rede.
+); return { ok, message: x.cancelled ?
++ ((/PONTO_ERRO:\s*(.*)/.exec(x.log ||
+O primeiro e-mail foi enviado em 1971.
+Errar faz parte de aprender. Continue.
+Bom dia! Que o seu dia seja produtivo.
+Que bom ouvir isso! Faço o meu melhor.
+ZIP64 não suportado (arquivo gigante).
+Ainda ninguém respondeu nesta sessão.
+Modo silencioso (só texto, sem falar)
+Ligue o Wi-Fi primeiro (botão acima).
+Links encontrados (não foram abertos)
+Letra grande (aumenta tudo no painel)
+Veja o que está ocupando mais espaço.
+Ajuste a força da cor com a barrinha.
+Endereço (ex.: 1.1.1.1 ou google.com)
+Buscar no catálogo completo do winget
+❄️ Programas abertos (RAM e congelar)
+Desinstala e depois procura os restos
+"\nInterprétation simple déjà faite :
+O mais usado do mundo; português bom.
+C:\\Program Files\\Ollama\\ollama.exe
+O download automático é para Windows.
+O pacote baixado não tem o piper.exe.
+Não entendi o que fazer com o volume.
+Não consegui enviar a tecla de mídia.
+configurações do programa no registro
+Codecs para abrir todo tipo de vídeo.
+Espia arquivos com a barra de espaço.
+Jogos sem DRM e biblioteca unificada.
+Hora de estudar! Foco por 25 minutos.
+O ntfy demorou demais para responder.
+: o fim precisa ser depois do início.
+Reiniciar a Microsoft Store (wsreset)
+Limpei os arquivos do Windows Update.
+Foque no progresso, não na perfeição.
+ZIP suspeito (caminho fora da pasta):
+Apelidos extras (separe por vírgula)
+Sempre abrir a pesquisa no navegador
+Informe o nome e ao menos uma frase.
+Chave vitalícia: sempre sem anúncios
+Fiel ao layout (páginas como imagem)
+Procurando… isso pode levar um tempo
+Escolha o arquivo .zvault e a senha.
+Solte o mouse. A imagem foi copiada.
+Clique em Avançar e espere conectar.
+Clique em Aplicar e espere um pouco.
+Anote a senha nova num lugar seguro.
+Como o familiar recebe, em 3 passos:
+Nenhum remédio programado para hoje.
+Marque uma lista ou escreva um site.
+Testando… leva uns 20 a 40 segundos.
+Resultado dos comandos aparece aqui.
+Reinicie o computador para concluir.
+o proxy do Windows não deixou passar
+conexoes de rede|adaptadores de rede
+É assim que o aviso aparece na tela.
+Bom em conversa longa e multilíngue.
+Gilles (masculine, légère et rapide)
+A memória já estava bem organizada (
+Visualizador e conversor de imagens.
+Visualizador de imagens rapidíssimo.
+Assistant Lago - Ver hash do arquivo
+Servidores no Brasil (AWS São Paulo)
+Nada marcado para hoje, mas você tem
+Chave do Have I Been Pwned recusada.
+Você cancelou o pedido de permissão.
+Diga "descongela tudo" para voltar.
+⬇ Instalar ferramentas (scrcpy/adb)
+Só IA local (funciona sem internet)
+Ava — féminine, douce (multilingue)
+Documentos\Assistant Lago\Recebidos
+Nenhum comando personalizado ainda.
+O Pix venceu. Gere outro se quiser.
+Número com DDD (ex.: 11 91234-5678)
+Aperte Ctrl e C juntos para copiar.
+A área de transferência está vazia.
+Conferindo o que já está instalado…
+Novo hábito (ex.: Beber 2L de água)
+Nenhuma nota ainda. Escreva abaixo.
+Notificações do Windows silenciadas
+notificações do Windows silenciadas
+plano de energia em alto desempenho
+modelos disponíveis para sua chave.
+Modo gravação pronto. Boa gravação!
+Nenhum aparelho com Spotify aberto.
+Chave não encontrada ou desativada.
+CodecGuide.K-LiteCodecPack.Standard
+Editor de vídeo para redes sociais.
+Histórico da área de transferência.
+Criptografia de e-mails e arquivos.
+Inicializador oficial do Minecraft.
+Pronto (feito pelo Microsoft Word).
+Assistant Lago - Converter para PDF
+Escolha um arquivo (não uma pasta).
+Não consegui ler o texto da imagem.
+Não consegui limpar o cache de DNS.
+Não achei o tamanho da imagem JPEG.
+Escreva o texto que vai substituir.
+Verificar arquivos do Windows (SFC)
+Boa noite! Precisando, é só chamar.
+Tudo bem, não precisa se desculpar.
+Método de compressão não suportado:
+painel não respondia: recarregando
+Não achei esses programas abertos.
+· Assistente de voz para Windows ·
+Como o Assistant Lago escolhe a IA
+Onde guardar o Ollama e os modelos
+Combo ou modelo (clique em Listar)
+Feche o programa e analise de novo
+🗑️ Mandar marcados para a Lixeira
+Destino (HD externo, outra pasta…)
+Disponível para baixar no celular:
+Aperte Ctrl+V na caixa para colar.
+Aperte Ctrl e P juntos no teclado.
+Escolha a sua impressora na lista.
+Aperte Ctrl e V juntos para colar.
+Toque num guia para ver os passos.
+Observação (ex.: depois do almoço)
+Você ainda não cadastrou remédios.
+Próxima tarefa no painel flutuante
+Nome da macro (ex.: modo trabalho)
+Passos (rodam de cima para baixo):
+Pastas de cache que você adicionou
+(pastas, registro, inicialização)…
+já existe um arquivo com esse nome
+Ferramentas de manutenção abertas.
+', 'format' : 'iframe', 'height' :
+"' -Wait -WindowStyle Hidden; 'OK'
+Assistant Lago, <frase de começar>
+Não consegui conferir o pagamento.
+📡 Internet, nuvem e acesso remoto
+Organiza referências de trabalhos.
+Detalhes do processador e memória.
+Mouse, teclado e headset Logitech.
+Loja com jogos grátis toda semana.
+Junta todas as lojas num lugar só.
+Muitos jogos e programas precisam.
+Trocar para MKV (sem recompressão)
+Número inválido. Use DDD + número.
+Pausa curta: alongue e olhe longe.
+Restaurar backup do Assistant Lago
+Reparar a imagem do Windows (DISM)
+Tchau! Qualquer coisa é só chamar.
+Obrigado! Eu fico feliz em ajudar.
+Não havia nada congelado por mim.
+Bateria do controle abaixo de (%)
+Comandos e rotinas personalizados
+Atalho: ligar/desligar a captação
+Forte (ambiente muito barulhento)
+Pasta compartilhada com o celular
+Organizador automático por regras
+⚠️ Esta foto tem localização GPS.
+📥 Mandar arquivo para o celular…
+Clique no nome da sua rede Wi-Fi.
+Clique na imagem que você gostou.
+Clique em Desinstalar e confirme.
+data:image/svg+xml;charset=utf-8,
+🍅 Foco — trabalhe sem distrações
+O modo gamer já estava desligado.
+contas|conta|usuarios|minha conta
+tema|temas|modo escuro|modo claro
+Levíssimo, para PCs muito fracos.
+Configurando a pasta dos modelos…
+FortniteClient-Win64-Shipping.exe
+Não consegui resolver essa conta.
+O Home Assistant recusou o token.
+TheDocumentFoundation.LibreOffice
+Escritório compatível com Office.
+Grava imagens em pendrive/cartão.
+Tudo sobre o hardware e sensores.
+Monitor de FPS e ajuste da placa.
+Microsoft.DotNet.DesktopRuntime.8
+Microsoft.DotNet.DesktopRuntime.6
+Assistant Lago - PDF para imagens
+Assistant Lago - Compactar em ZIP
+Assistant Lago - aviso de remedio
+Lembrete: você já tomou o remédio
+O PIN deve ter de 4 a 12 números.
+Escolha o que copiar e para onde.
+Escolha e aplique um ícone antes.
+Plano de energia: alto desempenho
+Não consegui falar com o celular.
+com.google.android.apps.messaging
+O serviço de vazamentos respondeu
+Assistant Lago - antes de limpeza
+Você é mais capaz do que imagina.
+Tudo bem sim! Pronto para ajudar.
+Arquivo corrompido dentro do ZIP:
+— dormindo (clique para acordar)
+Plano de energia alto desempenho
+Passos (um por linha). Exemplos:
+Gemini (desativado nesta versão)
+Escolher modelos automaticamente
+IA local primeiro (mais privado)
+Token de acesso de longa duração
+C:\Program Files\...\Filmora.exe
+✔ Ollama rodando. Modelo ligado:
+Já estou instalando outra coisa.
+⚡ Instalar atalhos “Enviar para”
+Não consegui procurar os discos.
+Não achei essas pastas neste PC.
+Conectar fone ou caixa Bluetooth
+Os mais novos aparecem primeiro.
+Se quiser, programe os horários.
+Nome do remédio (ex.: Losartana)
+👀 Descansar os olhos (20-20-20)
+Copiada para enviar no WhatsApp.
+Executar COMO ADMINISTRADOR?\n\n
+driver(s) novo(s) disponível(is)
+valor (programa, site, minutos…)
+A voz online não devolveu áudio.
+A voz online recusou a conexão (
+Conexão da voz online encerrada.
+O Modo Foco já estava desligado.
+Não tenho a cotação dessa moeda.
+teclado|configuracoes do teclado
+msconfig|configuracao do sistema
+atualização(ões) disponível(is).
+Muito leve; bom para PCs fracos.
+Fechando programas da sua lista…
+TeamSpeakSystems.TeamSpeakClient
+Player de vídeo leve e completo.
+Atalhos e automações de teclado.
+Menu do botão direito turbinado.
+Controla o RGB de várias marcas.
+Jogue na nuvem, até em PC fraco.
+Baixa e conversa com IAs locais.
+Componente que vários apps usam.
+Pronto (feito pelo LibreOffice).
+Atalhos “Enviar para” removidos.
+minutos do tempo de uso de hoje.
+IP inválido (ex.: 192.168.0.25).
+Bloqueia sites de golpe e vírus.
+dynamodb.sa-east-1.amazonaws.com
+Não consegui abrir o microfone:
+para copiar a chave (começa com
+Ativar sozinho ao abrir um jogo
+Ficar em silêncio no modo gamer
+Windows — robótica, instantânea
+Siwis — naturelle (recommandée)
+privacidade (não estou ouvindo)
+Não consegui gerar o Pix agora.
+Pastas de origem (separe por ;)
+minutos antes de repetir/avisar
+. Clique em "Usar" para trocar.
+Instalar programas com 1 clique
+Não consegui abrir essa imagem.
+começar o próximo bloco sozinho
+📟 Painel flutuante de hardware
+devolveu uma resposta inválida.
+Cole a chave do Gemini e salve.
+Não consegui as cotações agora.
+(?:\\s+(?:hoje|agora|amanha))?$
+teclado virtual|teclado na tela
+Não achei o arquivo desse item.
+pasta de instalação do programa
+🎨 Criação (foto, vídeo, áudio)
+Voz e chat para grupos e jogos.
+Arruma nome e capa das músicas.
+Explorador de arquivos moderno.
+Volume por programa na bandeja.
+CrystalDewWorld.CrystalDiskInfo
+CrystalDewWorld.CrystalDiskMark
+Testa a velocidade da internet.
+Epic e GOG num launcher aberto.
+Para programas e jogos em Java.
+O Word não conseguiu converter.
+Não tem remédio pendente agora.
+O limite de uso de hoje acabou.
+Arquivo alterado ou corrompido.
+Expandir abreviação selecionada
+Salvar o .ico do Assistant Lago
+Salvar backup do Assistant Lago
+Rápido e focado em privacidade.
+O winget não conseguiu instalar
+Donne une recette pratique de :
+Reiniciar a rede (Winsock + IP)
+Feito é melhor do que perfeito.
+Bom dia! Já tomou um cafezinho?
+Boa tarde! Como está o seu dia?
+Boa tarde! Em que posso ajudar?
+Me diga pelo menos duas opções.
+Ouvir sempre (microfone ativo)
+Saída de som do Assistant Lago
+Falar agora (sem dizer o nome)
+Padrão do Windows (unidade C:)
+⏳ Entendendo o que você disse…
+GB de VRAM. Sugestão para ela:
+Chave salva. Clique em Testar.
+bytes de metadados removidos).
+🤖 Pedir segunda opinião da IA
+🔍 Tamanho do texto do Windows
+Siga as telinhas até terminar.
+Clique onde você quer colocar.
+Economizar bateria do notebook
+🕘 Histórico (últimos 60 dias)
+Limitar o tempo de uso por dia
+Não consegui usar o microfone:
+Nada encontrado com esse nome.
+Rodar perfil do Assistant Lago
+Limpeza de rede só no Windows.
+demorou demais para responder.
+O Gemini está instável agora (
+America/Argentina/Buenos_Aires
+rede|internet|conexao|conexoes
+Escolha a pasta para organizar
+Qwen Research (veja a licença)
+Não consegui iniciar o Ollama.
+Não consegui extrair o scrcpy.
+O espelhamento já está aberto.
+Não consegui conectar sem fio:
+atalho de execução (App Paths)
+Toca qualquer vídeo ou música.
+Print, gravação de tela e GIF.
+Notas abertas e sincronizadas.
+Acha qualquer arquivo na hora.
+Conexão mais segura (1.1.1.1).
+EclipseAdoptium.Temurin.21.JRE
+Formato de mídia desconhecido:
+Assistant Lago - PDF para Word
+Não consegui criar os atalhos.
+Não consegui gravar o arquivo.
+Mensagem para analisar:\n"""\n
+Tipo de arquivo não permitido.
+Vídeo do YouTube (Xerife Tech)
+roda de AppData sem assinatura
+O seu endereço de IP na rede é
+(bloqueou o acesso automático)
+ZIP com senha não é suportado.
+Este vídeo não está disponível
+Painel de hardware desligado.
+Android — espelhar e conectar
+Entrar no YouTube (navegador)
+Cole a chave da API do Gemini
+Busca instantânea de arquivos
+Atualizando em segundo plano…
+Tirar um print (foto da tela)
+Pronto: o fundo muda na hora.
+Escreva ou cole o texto aqui…
+🎮 Testar servidores de jogos
+Nova tarefa… (Enter adiciona)
+Monitor de preços de produtos
+Não consegui capturar a tela.
+--query-gpu=name,memory.total
+% de uso. Quer que eu libere?
+Expand-Archive -LiteralPath '
+Congelando programas pesados…
+Essa data e hora já passaram.
+Resposta inválida do Spotify.
+Não consegui mudar este item.
+Ação de energia desconhecida.
+Mostrando a área de trabalho.
+Remove-AppxPackage -Package '
+O desinstalador não terminou:
+km/h|kmh|quilometros por hora
+Firefox com mais privacidade.
+Pendrive com vários sistemas.
+Gerenciador de senhas grátis.
+Senhas e e-mails disfarçados.
+Jogue com amigos à distância.
+JavaScript fora do navegador.
+Bibliotecas de jogos antigos.
+Oracle.JavaRuntimeEnvironment
+Microsoft.EdgeWebView2Runtime
+Ligue o recebimento primeiro.
+Voltei para o polvo original.
+Adicione pelo menos um passo.
+com.samsung.android.messaging
+Já existe um cofre de senhas.
+assinatura digital inválida (
+Destravar a fila de impressão
+Boa tarde! Como posso ajudar?
+Boa noite! Como posso ajudar?
+Bom dia! Vamos com tudo hoje.
+Por nada, é um prazer ajudar.
+Muito bem! Comemore bastante.
+Confirmar desligar/reiniciar
+IAs na nuvem (planos grátis)
+📁 Escolher pasta ou unidade
+Conversa contínua (segundos)
+Pronto! Voz ligada. Diga “Oi
+📥 Pegar seleção do Explorer
+Incremental (só o que mudou)
+Escolha o arquivo e a senha.
+Falar com alguém no WhatsApp
+Escolha quantas cópias quer.
+Liberar espaço no computador
+Ligue o Economia de bateria.
+Crie um PIN (4 a 12 números)
+Entendendo o que você disse…
+💾 Salvar .ico (para o .exe)
+Pomodoro no painel flutuante
+Nada para fazer nessa pasta.
+Em que vai focar? (opcional)
+Cache de miniaturas e ícones
+A voz online demorou demais.
+O Gemini não devolveu áudio.
+servicos|servicos do windows
+Celular pareado e conectado!
+O pareamento por QR expirou.
+Baixando configuração da voz
+memória já estava organizada
+Ferramenta do Assistant Lago
+Isso só funciona no Windows.
+Ação de janela desconhecida.
+pasta com o nome do programa
+caminho protegido, não apago
+Reuniões e chat de trabalho.
+Print com setas e marcações.
+Abre e cria .zip, .rar, .7z.
+Cria pendrive de instalação.
+Limpeza de arquivos inúteis.
+Criptografa pastas e discos.
+Arquivos na nuvem do Google.
+A maior loja de jogos de PC.
+Microsoft.VCRedist.2015+.x64
+Microsoft.VCRedist.2015+.x86
+Para programas mais antigos.
+Não consegui abrir o FFmpeg:
+", mas não é o site oficial.
+Atenção: tem sinais de golpe
+Esse atalho não é permitido.
+Esse site não está na lista.
+Não achei essa dose de hoje.
+Configuração dos pais salva.
+Muito estável no mundo todo.
+Não há texto para processar.
+Não achei o cofre de senhas.
+O winget terminou com aviso:
+Tudo ótimo por aqui! E você?
+Valeu! Você também é demais.
+Hoje não é feriado nacional.
+A requisição demorou mais de
+Microfone do Assistant Lago
+🎙️ Conversar por voz com o
+Lembretes, timers e alarmes
+Grudar nas bordas ao soltar
+Lembrar a última aba aberta
+Henri — masculine, affirmée
+Automática (a mais natural)
+Pasta de arquivos recebidos
+modo live, vamos fazer live
+Sua cidade (ex.: São Paulo)
+★ sugerido para a sua placa
+Adicione ao menos um passo.
+Não consegui abrir a imagem
+⬇️ Instalar FFmpeg (winget)
+Onde está o espaço do disco
+Cofre de arquivos (AES-256)
+Aumentar a letra do Windows
+Achar um arquivo que baixei
+Clique em Remover arquivos.
+Solte a imagem do documento
+Escolha a foto do documento
+Dias da semana em que toma:
+Seu nome (aparece no aviso)
+🔔 Testar aviso ao familiar
+Não consegui ler o arquivo.
+O mais rápido para você é o
+Lendo programas instalados…
+🔎 Buscar qualquer programa
+Imagem inteira (sem cortar)
+Relógio no painel flutuante
+Widgets do painel flutuante
+＋ Adicionar pasta de cache…
+Nenhum driver muito antigo.
+Redefinir tamanho da janela
+Não há nada para confirmar.
+Cache de rede (ARP/NetBIOS)
+Cache de editores de imagem
+Remove-ItemProperty -Path '
+O Modo Foco já está ligado.
+O modo gamer já está ativo.
+(?:\\s+de\\s+(?<y>\\d{4}))?
+gerenciador de dispositivos
+gerenciamento do computador
+Expand-Archive -LiteralPath
+Escreva o que devo lembrar.
+VALORANT-Win64-Shipping.exe
+Assistant Lago: reiniciando
+regid.1991-06.com.microsoft
+tarefa agendada do programa
+Mensagens com criptografia.
+Converte e comprime vídeos.
+Adobe.Acrobat.Reader.64-bit
+Mostra o que ocupa o disco.
+Klocman.BulkCrapUninstaller
+Flow-Launcher.Flow-Launcher
+Recupera arquivos apagados.
+File-New-Project.EarTrumpet
+Detalhes da placa de vídeo.
+EpicGames.EpicGamesLauncher
+JetBrains.PyCharm.Community
+Vídeo MP4 menor (comprimir)
+C:\\ffmpeg\\bin\\ffmpeg.exe
+Nenhum arquivo para baixar.
+Preparando o PC para jogar.
+💊 Você já tomou o remédio?
+Idioma de destino inválido.
+Ditado em qualquer programa
+”. Crie em Texto → Atalhos.
+Modo privacidade desligado.
+Macro interrompida no passo
+Modo de texto desconhecido.
+quem está usando a internet
+Bom dia! Como posso ajudar?
+O computador está ligado há
+não consegui mudar o plano
+Esconder este aviso prévio
+Disco livre abaixo de (GB)
+Sensibilidade do microfone
+, começar” para eu voltar.
+Chave salva com segurança.
+Marque pelo menos um item.
+grupo(s) · dá para liberar
+arquivo(s) seriam movidos.
+Cadastrar contato favorito
+👨‍👩‍👧 Controle dos pais
+Compromisso ou aniversário
+Nada nos próximos 60 dias.
+Nenhum QR Code encontrado.
+Captura e gravação de tela
+Organizar e renomear pasta
+Cache de editores de vídeo
+Não achei nada sobre isso.
+Não há nada para desfazer.
+Nenhum programa escolhido.
+Falha no login do Spotify.
+Não encontrei o programa "
+inicia junto com o Windows
+chave protegida, não apago
+🌡️ Hardware e diagnóstico
+Bloqueia anúncios sozinho.
+Programa de e-mail grátis.
+Player clássico e levinho.
+Flashcards para memorizar.
+Microsoft.VisualStudioCode
+Muitos programas precisam.
+visualstudio.microsoft.com
+Tudo já estava atualizado.
+Escreva o nome do remédio.
+area-de-transferencia.json
+com.google.android.youtube
+[a-z]*\s*/i, '').replace(/
+Nenhuma imagem para o PDF.
+Gravação / captura de tela
+Confraternização Universal
+A API do YouTube respondeu
+Assistant Lago — desenhar
+📺 Abrir receptor AirPlay
+Notícias no resumo do dia
+Como eu te ouço e entendo
+Captação: atalho e frases
+Ao dizer a frase de parar
+Gilles — légère et rapide
+Voz do Windows (se usada)
+Cole aqui a chave (gsk_…)
+(pesado para a sua placa)
+Assistant Lago — hardware
+Maiores pastas e arquivos
+Pasta vigiada (Downloads)
+🔁 Atualização automática
+🔊 Ler o que copiei agora
+Procure Tamanho do texto.
+Trocar a senha do Windows
+Esvazie a Lixeira também.
+Diminua o brilho da tela.
+Texto que li no documento
+Marque pelo menos um dia.
+Novo PIN (4 a 12 números)
+Erro ao montar esta tela:
+clique e aperte as teclas
+⏹ Parar macro em execução
+Buscar cualquier programa
+OneDrive.exe\nDiscord.exe
+Avisar com cartão na tela
+Atingi o limite de uso do
+); // même longueur que l
+Não achei notícias agora.
+O Ollama recusou baixar "
+Nenhum Android conectado.
+Baixando a voz (programa)
+Reiniciando o computador.
+Suspendendo o computador.
+' -ErrorAction Stop; 'OK'
+registro de desinstalação
+Você não tem compromissos
+Assistant Lago, faça isso
+Assistente Assistant Lago
+⚙️ Componentes do Windows
+OpenWhisperSystems.Signal
+PeterPawlowski.foobar2000
+Grava a tela e faz lives.
+BlenderFoundation.Blender
+ONLYOFFICE.DesktopEditors
+Bloco de notas turbinado.
+Microsoft.WindowsTerminal
+Print e gravação de tela.
+Temperaturas e voltagens.
+Malwarebytes.Malwarebytes
+Gerenciador de downloads.
+Jogue o PC em outra tela.
+Assistente de IA offline.
+DBeaver.DBeaver.Community
+Para jogos indie antigos.
+Sem imagens para o ícone.
+Não consegui atualizar os
+A imagem é grande demais.
+ainda não foi confirmado.
+ainda não tomou o remédio
+Je n’ai reçu aucun audio.
+Documento do Word criado.
+Não existe a abreviação “
+plano não existe neste PC
+📶 Celular voltou à rede.
+Nome de conexão inválido.
+Já estou instalando esse.
+Modificador desconhecido:
+metas de hoje que faltam:
+% da capacidade original.
+Plano de energia trocado.
+Refazer o cache de ícones
+Reinicie o PC para valer.
+O nome deste computador é
+gigabytes de memória, com
+% de chance por volta das
+⬇ Copiar fotos da câmera
+Backup das configurações
+Usar o OmniRoute no chat
+Baixar a voz selecionada
+Use pelo menos 2 letras.
+Transferência desligada.
+Preencha nome e caminho.
+📄 Cada imagem → seu PDF
+Instalando… pode demorar
+Deixar mais fácil de ver
+📘 Como fazer no Windows
+A tradução aparece aqui.
+📋 Traduzir o que copiei
+Não achei conexão ativa.
+Bonequinhos, robôs e IAs
+Caja fuerte y privacidad
+Buscar qualquer programa
+Registrar o que eu copio
+Capture a tela primeiro.
+Nenhuma pasta escolhida.
+só .mp4, .mkv (opcional)
+Lendo programas abertos…
+Congelar a lista de cima
+Mostrar painel flutuante
+Não consegui fazer isso:
+Cache de fatiadores e 3D
+speech.platform.bing.com
+Gerou áudio de resposta.
+combien de memoire libre
+Não encontrei a cidade "
+luz noturna|modo noturno
+winver|versao do windows
+Isso não parece um link.
+: ''}. Dá para desfazer.
+Assistant Lago - Celular
+com.apple.mobile.battery
+Tudo de volta ao normal.
+Escolha a data e a hora.
+configuracoes do windows
+Home Assistant respondeu
+Com VPN grátis embutida.
+Telegram.TelegramDesktop
+Editor de fotos simples.
+NickeManarin.ScreenToGif
+Design de telas e artes.
+Leitor de PDF levíssimo.
+AntibodySoftware.WizTree
+Mapa do espaço em disco.
+Cofre de senhas offline.
+Acesso remoto e suporte.
+ElectronicArts.EADesktop
+Mojang.MinecraftLauncher
+" é estranho e comprido.
+Não achei texto na tela.
+Fora do horário de uso (
+do tempo de uso de hoje.
+Escreva ou cole o texto.
+Pomodoro: iniciar/pausar
+Moeda ou valor inválido.
+Backup do Assistant Lago
+ID de programa inválido.
+Título com palavra-chave
+Proclamação da República
+Oi! Em que posso ajudar?
+Boa noite! Descanse bem.
+']application\/ld\+json[
+Assistant Lago — teclas
+🔑 Abrir o site do Groq
+📂 Abrir pasta recebida
+🔊 Ouvir amostra da voz
+✔ Chave do Gemini salva
+Copiando… pode demorar.
+JSON inválido na linha:
+Pagamento único, no Pix
+Aguardando o pagamento…
+Arquivos para converter
+📄 Word → Texto simples
+Faça a prévia primeiro.
+🗜️ Compactar arquivos…
+Notificações do celular
+Cole um texto primeiro.
+Mais ajustes do Windows
+🗣️ Narrador do Windows
+Espere dizer Conectado.
+Mudar o papel de parede
+Desinstalar um programa
+Conectar uma impressora
+Clique em Ativar agora.
+sites neste computador?
+↩️ Voltar ao automático
+Ícone do Assistant Lago
+Frase de voz (opcional)
+How to do it in Windows
+Cómo hacerlo en Windows
+👁 Prévia da renomeação
+🚀 PC Boost instantâneo
+Restaurar os de fábrica
+Adobe Media Encoder.exe
+Wondershare Filmora.exe
+Sem conexão com o Groq:
+Só funciona no Windows.
+As principais notícias:
+visualizador de eventos
+propriedades do sistema
+area de trabalho remota
+A placa de vídeo está a
+arquivo não existe mais
+Espelhamento encerrado.
+. Já pode tirar o cabo.
+PhoneExperienceHost.exe
+Desligamento cancelado.
+Assistant Lago, começar
+O navegador mais usado.
+SlackTechnologies.Slack
+Editor de vídeo grátis.
+Revelação de fotos RAW.
+Artes prontas e fáceis.
+Notas ligadas entre si.
+KeePassXCTeam.KeePassXC
+Nuvem com 20 GB grátis.
+Ookla.Speedtest.Desktop
+Para programas 32 bits.
+curseforge.overwolf.com
+developer.microsoft.com
+Áudio FLAC (sem perdas)
+Arquivo não encontrado.
+Arquivo grande demais (
+Abri o link no celular.
+Não consegui compactar:
+Narração e áudio limpos
+Dê um título ao evento.
+aceita conexões de fora
+Independência do Brasil
+Nossa Senhora Aparecida
+dias para acabar o ano.
+Em que ano você nasceu?
+Velocidade da internet
+🧹 Limpar selecionados
+Criado por Xerife Tech
+Quem responde primeiro
+Callirrhoe — tranquila
+Umbriel — descontraída
+s (você pode digitar).
+section.tab[data-subs]
+Cole a chave primeiro.
+Microfone trocado para
+Use o Pix copia e cola
+🧹 Duplicados e espaço
+🔍 Procurar duplicados
+Arquivo para o celular
+O que você quer fazer?
+Cola o que você copiou
+Mudar o volume e o som
+Fazer chamada de vídeo
+🔒 Crie o PIN dos pais
+Traduza algo primeiro.
+🧹 Limpar cache de DNS
+Preencher a forma toda
+🖼️ Usar minha imagem…
+Cotizaciones y precios
+Todo ano (aniversário)
+Apagar esta checklist?
+A receita aparece aqui
+Link do produto (loja)
+Organizar em subpastas
+Silenciar notificações
+Não consegui analisar.
+🎛️ Perfis de ambiente
+Adobe Premiere Pro.exe
+Lixeira só no Windows.
+não aceitou o modelo "
+não devolveu resposta.
+Provedor desconhecido.
+Z\r\nPath:ssml\r\n\r\n
+$a=(Get-ItemProperty '
+Transcrição (te ouvir)
+o PC está sem internet
+gerenciamento de disco
+Perfil não encontrado.
+Gemma (veja a licença)
+Não consegui remover (
+gigas livres no disco.
+Arquivos copiados para
+Tom (masculine, posée)
+MLS (féminine, neutre)
+Voz natural instalada.
+piper não gerou áudio:
+AdobeUpdateService.exe
+Spotify não conectado.
+explorador de arquivos
+gerenciador de tarefas
+Comando grande demais.
+m/s|metros por segundo
+data:image/png;base64,
+🛡️ Segurança e senhas
+Navegador para gamers.
+Player de música leve.
+3D, animação e edição.
+IrfanSkiljan.IrfanView
+Barra de busca rápida.
+Libre Hardware Monitor
+Remove vírus e adware.
+Matemática e gráficos.
+Biblioteca de e-books.
+store.steampowered.com
+Cole o texto primeiro.
+PIN dos pais guardado.
+🎬 Modo edição pronto.
+📵 Recusei uma chamada
+Assistant Lago-backup-
+no catálogo do winget.
+: espera de 1 a 600 s.
+Compartilhar nas redes
+Tarefa não encontrada.
+Hábito não encontrado.
+💧 Hora de beber água!
+O cofre está trancado.
+sem assinatura digital
+Boa noite! Até amanhã.
+Parabéns! Você merece.
+Não conheço essa data.
+Explorador de Arquivos
+Erreur au démarrage :
+Assistant Lago Engine
+abre e foca o painel;
+Iniciar com o Windows
+Modelo de transcrição
+🔑 Pegar chave grátis
+🔎 Procurar microfone
+Voz do Assistant Lago
+Vindemiatrix — gentil
+😴 Em repouso. Diga “
+Remover do computador
+Ainda não instalada (
+Chave não encontrada.
+Escolha onde guardar.
+Backup Assistant Lago
+Segunda opinião da IA
+Imprimir um documento
+🧭 Abrir a tela certa
+⚡ Rotinas de 1 clique
+nenhum bloqueio ativo
+⚡ Testar todos os DNS
+Secundário (opcional)
+📦 Instalar programas
+Programas sospechosos
+Who uses the internet
+Reparación y limpieza
+Como fazer no Windows
+Metas de hoje (até 3)
+Nenhum timer rodando.
+O resumo aparece aqui
+Conversor de unidades
+Link limpo e copiado.
+video/webm;codecs=vp9
+Virou uma nota salva.
+Tipo e depois ano/mês
+googlesyndication.com
+googletagservices.com
+imasdk.googleapis.com
+Esvaziando a lixeira…
+está instável agora (
+tira um print da tela
+trovoadas com granizo
+% de chance de chuva.
+Leve um guarda-chuva.
+Pode chover um pouco.
+monitor de desempenho
+ferramenta de captura
+Notas exportadas para
+caminho não permitido
+EpicGamesLauncher.exe
+Spotify desconectado.
+% da RAM está em uso.
+💬 Conversa e reunião
+Muito personalizável.
+TorProject.TorBrowser
+Música por streaming.
+Editor de vídeo leve.
+SumatraPDF.SumatraPDF
+DigitalScholar.Zotero
+Compactador clássico.
+WinDirStat.WinDirStat
+Bulk Crap Uninstaller
+AutoHotkey.AutoHotkey
+VPN com plano grátis.
+TeamViewer.TeamViewer
+Stellarium.Stellarium
+code.visualstudio.com
+O LibreOffice falhou:
+Já estou atualizando.
+📥 Recebi do celular:
+" adicionada. Fale: "
+familia: ntfy falhou:
+Anotado: dose pulada.
+Anotei que você tomou
+Il n’y a rien à dire.
+🎙️ Ditado desligado.
+Não achei essa macro.
+🍅 Pomodoro concluído
+Vamos voltar ao foco!
+Clássico e confiável.
+CleanBrowsing Família
+Baixando e instalando
+Instalação cancelada.
+com.instagram.android
+com.google.android.gm
+Imagem JPEG inválida.
+Dê um nome ao hábito.
+". Faça backup agora.
+Limpar o cache de DNS
+Você está logado como
+O encurtador recusou:
+Programas retomados.
+Salvar e ligar a voz
+Clique em atualizar.
+▦ Parear por QR Code
+Código de pareamento
+Atalhos de programas
+🧠 Liberar RAM agora
+Charon — informativa
+Volume das respostas
+Abrir pasta de dados
+nav button[data-tab]
+Carregando notícias…
+Não entendi a linha:
+📂 Escolher arquivos
+🗜️ Compactar em ZIP
+Nenhum backup ainda.
+Nome (ex.: Projetos)
+Novo backup agendado
+🧼 Gerar cópia limpa
+🖥️ Área de trabalho
+Nada recebido ainda.
+🎙️ Falar e traduzir
+Não consegui salvar.
+Testando velocidade…
+↻ Ver o que já tenho
+Quadrado arredondado
+✅ Aplicar este ícone
+Modo leve desligado.
+Atalhos atualizados.
+Nenhuma macro ainda.
+Criar / editar macro
+♻️ Restaurar backup…
+Duplicates and space
+Duplicados y espacio
+Resumen de la mañana
+Actualizar programas
+Nome (ex.: macarrão)
+Limpar toda a lista?
+💱 Cotações e preços
+Não consegui salvar!
+otimizar/desinstalar
+Não consegui gravar:
+Procurando restos de
+googleadservices.com
+adservice.google.com
+Não conheço a ação "
+Não achei a rotina "
+Arquivos temporários
+Modo Foco ligado por
+demorou mais de 12 s
+combien de ram libre
+cherche sur internet
+programas e recursos
+agendador de tarefas
+” instalado e ligado
+Falha no pareamento.
+Já estou instalando.
+de memória liberados
+megabits por segundo
+Não entendi a conta.
+Parênteses sobrando.
+Não sei converter de
+OBSProject.OBSStudio
+Grava a tela em GIF.
+Adobe Acrobat Reader
+Junta e divide PDFs.
+Notas e organização.
+FilesCommunity.Files
+Velocidade do disco.
+Periféricos Corsair.
+ElementLabs.LMStudio
+Escrever partituras.
+GitHub.GitHubDesktop
+Docker.DockerDesktop
+workspace.google.com
+dotnet.microsoft.com
+Rotina desconhecida.
+Anotado: você tomou.
+Nada para compactar.
+Chave não permitida.
+Item não encontrado.
+já estava instalado.
+No máximo 60 passos.
+Cartões e tela final
+Agendar a publicação
+Link não encontrado.
+Senha mestra errada.
+: está quase cheio (
+Reparo desconhecido.
+o Dia do Trabalhador
+Não é um ZIP válido.
+cliquei e não abriu
+Tudo bem, cancelei.
+e peça o que quiser
+Atalho: ouvir agora
+Modelo de voz (TTS)
+OpenRouter primeiro
+Médio (recomendado)
+” para eu obedecer.
+Conferindo a chave…
+. Clique para usar.
+Compacto / completo
+Código Pix copiado.
+✕ Tirar os anúncios
+📄 Imagens → um PDF
+Arquivos duplicados
+🔓 Abrir (decifrar)
+Compactar / extrair
+🔄 Procurar de novo
+Não consegui abrir.
+A IA não respondeu.
+🔊 Ler a tela agora
+Clique em Imprimir.
+Clique em Conectar.
+Atualizar o Windows
+Guias passo a passo
+Rotinas de 1 clique
+➕ Cadastrar remédio
+➕ Adicionar horário
+💊 Remédios de hoje
+nav button[data-go]
+Filtrar o catálogo…
+🔎 Buscar no winget
+Digitar/colar texto
+Modo Foco (minutos)
+Idioma da interface
+Duplicados e espaço
+Cofre e privacidade
+Ping e estabilidade
+Programas suspeitos
+Suspicious programs
+Quem usa a internet
+Atualizar programas
+Apagar este hábito?
+Avisar abaixo de R$
+Texto, link, Wi-Fi…
+O que devo lembrar?
+Conversor de moedas
+Abrir desinstalador
+↩ Desfazer o último
+🗑️ Apagar marcados
+🔎 Procurar drivers
+adsafeprotected.com
+pasta personalizada
+cache de rede limpo
+Drivers instalados.
+Responda apenas: ok
+America/Los_Angeles
+America/Mexico_City
+fernando de noronha
+Fernando de Noronha
+monitor de recursos
+Iniciando o Ollama…
+Falha no download (
+piper não instalado
+Abrir pasta/arquivo
+Autorização negada.
+Tecla desconhecida.
+\n… (saída cortada)
+mph|milhas por hora
+Fala Assistant Lago
+📄 Escritório e PDF
+LibreWolf.LibreWolf
+Mozilla.Thunderbird
+HandBrake.HandBrake
+Greenshot.Greenshot
+Notepad++.Notepad++
+Microsoft.PowerToys
+BleachBit.BleachBit
+CodeSector.TeraCopy
+Resumo do hardware.
+Bitwarden.Bitwarden
+Nuvem da Microsoft.
+Tailscale.Tailscale
+LocalSend.LocalSend
+Syncthing.Syncthing
+AppWork.JDownloader
+Overwolf.CurseForge
+Chat de IA offline.
+Musescore.Musescore
+Controle de versão.
+Microsoft.XNARedist
+learn.microsoft.com
+teams.microsoft.com
+Envio interrompido.
+Sem texto para ler.
+esportesdasorte.com
+leagueoflegends.com
+Configuração salva.
+portugais du Brésil
+chinois (simplifié)
+Já estou indexando.
+Escolha um arquivo.
+Reiniciando em 30 s
+Sem filtro, rápido.
+mercadolivre.com.br
+IP de DNS inválido:
+primary validate=no
+index=2 validate=no
+Cache de DNS limpo.
+Tecla desconhecida:
+Dê um nome à macro.
+com.twitter.android
+Dê um nome ou site.
+A senha está vazia.
+O serviço respondeu
+A bateria já perdeu
+O PC está ligado há
+dias sem reiniciar.
+O alho, ou o pente.
+o Dia dos Namorados
+O próximo feriado é
+Me diga os números.
+Este computador tem
+Não achei o canal @
+Nada para retomar.
+Procurar microfone
+Lembrete atrasado:
+aviso(s) esperando
+Adicionar programa
+Nome do assistente
+Sua cidade (clima)
+Modelo de conversa
+Testar tudo (real)
+OmniRoute primeiro
+Zephyr — brilhante
+Sulafat — calorosa
+Fenrir — empolgada
+Schedar — uniforme
+Velocidade da fala
+Testando download…
+Limpeza automática
+Apontar ffmpeg.exe
+Converter arquivos
+arquivos indexados
+extensões: jpg,png
+▶️ Organizar agora
+🔊 Ler o resultado
+Lendo em voz alta.
+Clique em Alterar.
+Explicação simples
+Sem IA configurada
+Explicar documento
+Tirar este horário
+💾 Salvar mudanças
+arquivos/converter
+Esperar (segundos)
+Português (Brasil)
+Copia de seguridad
+Ping and stability
+Ping y estabilidad
+Instalar programas
+Search any program
+Scripts and titles
+Quién usa internet
+Repair and cleanup
+One-click routines
+🌱 Hábitos e metas
+🌅 Resumo da manhã
+🔊 Ler em voz alta
+Controle de gastos
+Alertas de cotação
+trocar este texto…
+Escolha uma pasta.
+🚀 Dar boost agora
+▶ Descongelar tudo
+Salvar como padrão
+Não sobrou nada de
+⬇ Instalar drivers
+🔔 Avisos e janela
+😴 Adormecer agora
+Affinity Photo.exe
+UltiMaker-Cura.exe
+Modo gamer ativado
+graus (sensação de
+G1 Ciência e Saúde
+America/Rio_Branco
+editor de registro
+mapa de caracteres
+Exportar anotações
+Mistral Nemo — 12B
+Baixando o Ollama…
+adb não encontrado
+Falha ao conectar.
+Creative Cloud.exe
+AdobeIPCBroker.exe
+Liberando memória…
+Desligar Modo Foco
+Conexão excelente.
+Spotify conectado!
+Troquei de janela.
+painel de controle
+Digite um comando.
+atalho do programa
+segundo|segundos|s
+minuto|minutos|min
+Ação desconhecida.
+Opa Assistant Lago
+AssistenteZeus/1.0
+Navegação anônima.
+Reuniões em vídeo.
+MusicBrainz.Picard
+MusicBrainz Picard
+Editor de imagens.
+Kingsoft.WPSOffice
+Guru3D.Afterburner
+NVIDIA GeForce NOW
+Google.GoogleDrive
+Arquivos na nuvem.
+Microsoft.OneDrive
+Arquivos por SFTP.
+Speedtest by Ookla
+Blizzard.BattleNet
+Jogos da Blizzard.
+Minecraft Launcher
+Visual Studio Code
+Python.Python.3.12
+docs.microsoft.com
+ubisoftconnect.com
+desktop.github.com
+freefiremobile.com
+💊 Hora do remédio
+Traduis fidèlement
+Nova tarefa rápida
+Desligando em 30 s
+Pomodoro alternado
+🔥 Programa pesado
+Cloudflare Família
+Endereço inválido.
+Lembretes de hoje:
+Cloudflare 1.1.1.1
+Dia do Trabalhador
+o Dia das Crianças
+dia do trabalhador
+A raiz quadrada de
+Você está usando o
+[conteúdo binário:
+Diga o @ do canal.
+no modo aleatório
+🧹 Limpar Windows
+GPU acima de (°C)
+📶 Cabo → sem fio
+Parear com código
+Responder falando
+Voz neural online
+Achird — amigável
+”. Comece com “Oi
+🎤 Voltar a ouvir
+Agora me chame de
+Buscando modelos…
+Padrão do sistema
+(programa aberto)
+Assistant Lago...
+Tirar os anúncios
+📋 Copiar a chave
+Tamanho da imagem
+🔷 → ícone (.ico)
+Converter formato
+📊 Mapa de espaço
+Criando o backup…
+Nome (ex.: Maria)
+Será que é golpe?
+Conectar no Wi-Fi
+Procurar um guia…
+💾 Salvar remédio
+Não consegui ler.
+Continuar sem PIN
+💾 Salvar horário
+O PIN está ativo.
+⚡ DNS mais rápido
+Trocar o DNS para
+Modo leve ligado.
+💾 Salvar atalhos
+Vault and privacy
+Cotações e preços
+Roteiro e títulos
+Inicio de Windows
+Rutinas de 1 clic
+Controle dos pais
+Parental controls
+Nada por aqui. 🎉
+falar em voz alta
+💾 Salvar receita
+Apagar esta nota?
+Texto rápido fixo
+Links de afiliado
+Mostrar o arquivo
+🎮 Placa de vídeo
+CrealityPrint.exe
+Sem conexão com o
+erro desconhecido
+liste de shopping
+bureau de travail
+status do sistema
+pancadas de chuva
+. Hoje a máxima é
+Dólar australiano
+America/Sao_Paulo
+versao do windows
+opcoes de energia
+Atualize a lista.
+Teste de lembrete
+DeepSeek-R1 — 14B
+Baixando o Ollama
+Falha ao extrair:
+GoogleDriveFS.exe
+Modo jogo ligado.
+não estava aberto
+ModernWarfare.exe
+Entrada inválida.
+de memória. Agora
+Janelas de volta.
+prompt de comando
+internet explorer
+Conta incompleta.
+Oi Assistant Lago
+sem-anuncios.json
+🎵 Música e vídeo
+K-Lite Codec Pack
+Audacity.Audacity
+Inkscape.Inkscape
+Desenho vetorial.
+Meltytech.Shotcut
+Foxit.FoxitReader
+Obsidian.Obsidian
+Evernote.Evernote
+Terminal moderno.
+TechPowerUp.GPU-Z
+Nvidia.GeForceNow
+Proton.ProtonPass
+Safing.Portmaster
+Jogos da Ubisoft.
+Playnite.Playnite
+Planetário no PC.
+Editor de código.
+OpenJS.NodeJS.LTS
+Linguagem Python.
+PyCharm Community
+Microsoft.DirectX
+foxitsoftware.com
+bcuninstaller.com
+calibre-ebook.com
+onedrive.live.com
+Vídeo MP4 (H.264)
+C:\\Program Files
+FFmpeg não abriu:
+Caminho inválido.
+familia paisTick:
+(arquivos soltos)
+Arquivo inválido.
+tempo-de-uso.json
+Pasta de projetos
+WhatsApp Business
+com.facebook.orca
+Escreva a tarefa.
+erros de leitura.
+Sexta-feira Santa
+Consciência Negra
+dia dos namorados
+Sempre às ordens.
+Estamos na semana
+YouTube respondeu
+plano de energia
+🌤 Resumo do dia
+CPU acima de (%)
+RAM acima de (%)
+🖥 Espelhar tela
+⬆ Enviar arquivo
+Desconectar tudo
+Limpeza agendada
+Tamanho do ícone
+📖 Como instalar
+Instalar e ligar
+Em repouso agora
+Alta (voz baixa)
+Sons de ativação
+Conectar Spotify
+Limpar histórico
+Testando upload…
+Abri a página do
+Última resposta:
+✕ Fechar anúncio
+✕ Tirar anúncios
+Pix copia e cola
+📋 Copiar código
+Qualidade normal
+Imagens → um PDF
+Mostrar na pasta
+Nada encontrado.
+💾 Salvar regras
+Escolher arquivo
+Área de trabalho
+Ainda não rodou.
+Aumentar a letra
+Clique em Senha.
+🔊 Ler os passos
+⚠️ não confirmou
+Apagar o remédio
+📋 Meus remédios
+🔒 Área dos pais
+⏰ Horário de uso
+💾 Salvar limite
+🔒 Travar a tela
+Inverter idiomas
+💾 Fazer backup…
+Install programs
+Macros and modes
+Habits and goals
+Listas de tareas
+Rates and prices
+Reparo e limpeza
+Explain document
+Control parental
+Hoje e atrasadas
+Próximos 60 dias
+Salvar lembretes
+Lista de compras
+📋 Copiar imagem
+Apagar esta nota
+Bloco temporário
+⏹ Parar gravação
+📸 Capturar tela
+Salvar como nota
+arquivo(s) serão
+Renomear em lote
+Remover da lista
+Modo Foco ligado
+Buscar programa…
+Falar o lembrete
+Posição do aviso
+em Ajustes → IA.
+memória liberada
+, abre o youtube
+lista de compras
+liste de courses
+area de trabalho
+pancadas de neve
+America/New_York
+Australia/Sydney
+America/Santiago
+Cidade do México
+cidade do mexico
+Europe/Amsterdam
+conexoes de rede
+limpeza de disco
+Voltar ao normal
+Escreva o texto.
+Imagem inválida.
+Ótimo em escrita
+Modelo removido.
+Ollama respondeu
+Falha ao copiar.
+Abrindo youtube.
+GalaxyClient.exe
+Plano de energia
+LeagueClient.exe
+Sua internet tem
+Desinstalador de
+O site respondeu
+Mensagens no PC.
+Chat de equipes.
+Música e iPhone.
+Pintura digital.
+ByteDance.CapCut
+Escritório leve.
+Foxit PDF Reader
+Windows Terminal
+QL-Win.QuickLook
+Saúde do SSD/HD.
+Proton.ProtonVPN
+Mods para jogos.
+GeoGebra.Classic
+diskanalyzer.com
+support.logi.com
+malwarebytes.com
+drive.google.com
+Vídeo WebM (VP9)
+Áudio OGG (Opus)
+O FFmpeg falhou:
+Só a rede local.
+Pedido inválido.
+Nada para abrir.
+steampowered.com
+O ntfy respondeu
+⏳ Limite de hoje
+familia remTick:
+Ctrl+Alt+Shift+E
+Ctrl+Alt+Shift+F
+Ctrl+Alt+Shift+T
+Ctrl+Alt+Shift+R
+Ctrl+Alt+Shift+D
+Ctrl+Alt+Shift+P
+Ctrl+Alt+Shift+S
+Ctrl+Alt+Shift+O
+Ctrl+Alt+Shift+X
+Ctrl+Alt+Shift+A
+Ctrl+Alt+Shift+N
+Modo privacidade
+Desenhar na tela
+🏷️ Preço baixou
+Filtro familiar.
+DNS trocado para
+: falta o valor.
+com.whatsapp.w4b
+conexões abertas
+está com saúde "
+dia das criancas
+Olá! Pode falar.
+Rolei um dado de
+Sorteei o número
+Falta 1 dia para
+um ano bissexto.
+um número primo.
+em hexadecimal é
+; você economiza
+A loja respondeu
+Tarefa agendada
+Caminho do .exe
+Agendar limpeza
+Ícone flutuante
+Cor de destaque
+Autonoe — clara
+Despina — suave
+Gacrux — madura
+Algieba — suave
+Algenib — rouca
+Chave removida.
+Placa de vídeo:
+✔ Voz natural “
+feche p/ limpar
+\nRecebidos em:
+Tenho uma chave
+Remover atalhos
+Atalhos rápidos
+Meus documentos
+Um .zip por vez
+💾 Criar backup
+⚡ Backup rápido
+Escreva o nome.
+Olhando a tela…
+Fale ou digite:
+🧓 Tela simples
+🎲 Gerar tópico
+⏳ Limite diário
+🔑 PIN dos pais
+Detectar idioma
+Atalhos globais
+💾 Salvar macro
+DNS mais rápido
+Hábitos e metas
+Hábitos y metas
+Resumo da manhã
+Morning summary
+Escrever com IA
+Escribir con IA
+Guion y títulos
+Update programs
+Boost and focus
+Boost y enfoque
+Voice and audio
+Pantalla simple
+Receitas com IA
+Minhas receitas
+🔔 Testar aviso
+Gravação salva.
+Escolher pasta…
+🗑️ Desinstalar
+Apagar o perfil
+PaintDotNet.exe
+SuperSlicer.exe
+C:\\ProgramData
+Nada foi limpo.
+Cole a chave do
+Ler em voz alta
+Erro do Gemini:
+Chave e modelos
+Resposta vazia.
+Folha Ilustrada
+Ciência e saúde
+Dólar canadense
+America/Chicago
+America/Toronto
+Europe/Istanbul
+America/Noronha
+papel de parede
+Modo Manutenção
+Imagem copiada.
+Lista importada
+feito para você
+OllamaSetup.exe
+O download de "
+" não terminou.
+Falha no envio.
+Falha ao baixar
+Fechar programa
+Está bem lenta.
+Ok, no Spotify.
+Tela bloqueada.
+uma hora e meia
+🤖 IA no seu PC
+Mozilla.Firefox
+Vivaldi.Vivaldi
+Discord.Discord
+Microsoft.Teams
+Microsoft Teams
+Voz para jogos.
+Element.Element
+Spotify.Spotify
+Stremio.Stremio
+XnSoft.XnViewMP
+Notas na nuvem.
+Piriform.Recuva
+CPUID.HWMonitor
+Piriform.Speccy
+MSI Afterburner
+Sensores do PC.
+OpenRGB.OpenRGB
+Cloudflare.Warp
+Cloudflare WARP
+IDRIX.VeraCrypt
+AnyDesk.AnyDesk
+Dropbox.Dropbox
+Ubisoft.Connect
+Ubisoft Connect
+Git com botões.
+Postman.Postman
+Banco de dados.
+screentogif.com
+techpowerup.com
+Áudio M4A (AAC)
+Não encontrado.
+Provável golpe!
+Hora de estudar
+hora de estudar
+sportingbet.com
+betnacional.com
+Hora do remédio
+Atenção: faltam
+Pasta inválida.
+Buscar arquivos
+Ícone aplicado.
+Opção inválida.
+🧠 Memória alta
+arquivos/buscar
+SHA-256 copiado
+AdGuard Família
+O seu DNS atual
+Escolha um DNS.
+Busca inválida.
+Edição + cortes
+Miniatura (A/B)
+Tags e legendas
+faz aniversário
+Valor inválido.
+Plano inválido.
+do seu provedor
+a Independência
+Oi, estou aqui!
+Hoje é feriado:
+De qual número?
+O processador é
+Assistant Lago
+janela esperta
+Bon après-midi
+Create API Key
+⚡ Testar agora
+Avisar por voz
+Salvar comando
+Próximas horas
+Listar modelos
+Puck — animada
+🎤 Ouvir agora
+Testar conexão
+Parar de falar
+Nova anotação…
+✔ Concluído às
+(indisponível:
+Nada agendado.
+Comando salvo!
+Gerando o Pix…
+QR Code do Pix
+Chave copiada.
+Texto editável
+resultado(s) ·
+Regras salvas.
+Imagem/Office…
+Fotos e Office
+#bar [data-t="
+▶️ Rodar agora
+📂 Abrir pasta
+Abrir WhatsApp
+Contato salvo.
+Copiar e colar
+▶ Testar agora
+Não deu certo.
+Horas por dia:
+Ainda sem PIN.
+Usar outro DNS
+Abrir programa
+Comando do CMD
+DNS más rápido
+Macros e modos
+Macros y modos
+Exchange rates
+Nova checklist
+Desmarcar tudo
+🌅 Gerar agora
+subir acima de
+cair abaixo de
+Aviso de chuva
+🧹 Limpar link
+Só estes tipos
+Listas salvas.
+Maior primeiro
+Página oficial
+Driver recente
+Canto esquerdo
+Centro da tela
+Simplify3D.exe
+Service Worker
+Aceitou áudio.
+(?<![a-z0-9])(
+chronometre de
+proxima musica
+que dia e hoje
+combien de ram
+tempo variável
+Tecmundo Games
+Peso argentino
+Asia/Jerusalem
+Asia/Singapore
+Asia/Hong_Kong
+America/Manaus
+significado de
+Llama 3.1 — 8B
+Qwen 3.6 — 27B
+Llama 3.2 — 3B
+3D e impressão
+Baixando a voz
+Battle.net.exe
+CCXProcess.exe
+Abri a busca "
+com o Windows.
+Som reativado.
+bloco de notas
+valor inválido
+colher de sopa
+" na sua casa.
+🧰 Utilitários
+💻 Programação
+Daum.PotPlayer
+Leitor de PDF.
+Nilesoft.Shell
+Nilesoft Shell
+Logitech G HUB
+Corsair.iCUE.5
+Acesso remoto.
+GitHub Desktop
+Docker Desktop
+IDE de Python.
+Java clássico.
+codecguide.com
+obsproject.com
+onlyoffice.com
+codesector.com
+teamviewer.com
+autohotkey.com
+chaturbate.com
+motherless.com
+pokerstars.com
+Remédio salvo.
+Ação inválida.
+PIN incorreto.
+JPEG inválido.
+PDF criado com
+Abrir o editor
+Link inválido.
+Mudo alternado
+Tela bloqueada
+lembretes.json
+Backup salvo (
+Level3 / Lumen
+tempo esgotado
+Roteiro pronto
+Data inválida.
+% de desgaste.
+Google 8.8.8.8
+www.google.com
+Rede saudável.
+Corpus Christi
+o Dia das Mães
+o Dia dos Pais
+Sem problemas!
+do ano. Faltam
+; o total fica
+% de desconto,
+Microsoft Edge
+painel caiu (
+Retângulo (R)
+Olá! Eu sou o
+Groq primeiro
+UPMC — claire
+Voz do Gemini
+Redirect URI:
+ouvindo você…
+Atualizado às
+Achei som em:
+Fechar painel
+PDF → imagens
+pasta destino
+/arquivos.zip
+#bar [data-t]
+Abrir YouTube
+já adicionada
+não confirmou
+PIN guardado.
+Hoje já usou:
+🖥️ Robô tela
+🦾 Robô forte
+🧠 Cérebro IA
+não respondeu
+ms · variação
+Teste de ping
+resultado(s).
+Neon (padrão)
+Minhas macros
+Write with AI
+Inicialização
+Simple screen
+Is it a scam?
+Limpar feitas
+💧 Beber água
+Resumo do dia
+Gerar QR Code
+💾 Salvar PNG
+Novo lembrete
+Aviso na tela
+Salvar fixado
+Salvar regras
+⏺ Gravar tela
+Salvar listas
+Padrão salvo.
+Desinstalar "
+Nada marcado.
+＋ Novo perfil
+Salvar perfil
+Canto direito
+ajustes/geral
+s.youtube.com
+Photoshop.exe
+Lightroom.exe
+Meshmixer.exe
+amazon.com.br
+Voltou vazio.
+)(?![a-z0-9])
+lance le site
+chronometre a
+para a musica
+tira um print
+tout de suite
+cria um timer
+grãos de neve
+G1 Tecnologia
+Folha Esporte
+Folha Mercado
+Folha Ciência
+G1 Pop & Arte
+Europe/London
+Europe/Madrid
+Europe/Lisbon
+Europe/Berlin
+Asia/Shanghai
+Europe/Moscow
+Modo Gravação
+Nova playlist
+Qwen 3.5 — 9B
+Gemma 4 — 12B
+Qwen 3.5 — 4B
+Gemma 4 — 26B
+Qwen 2.5 — 3B
+Licença Llama
+EADesktop.exe
+YourPhone.exe
+" no Spotify.
+, no Spotify.
+as 7 da noite
+nome inválido
+colher de cha
+Google.Chrome
+Google Chrome
+Opera.OperaGX
+ShareX.ShareX
+PDFsam.PDFsam
+Notion.Notion
+Joplin.Joplin
+RARLab.WinRAR
+Ventoy.Ventoy
+Balena.Etcher
+Flow Launcher
+REALiX.HWiNFO
+Logitech.GHUB
+GnuPG.Gpg4win
+Mega.MEGASync
+WinSCP.WinSCP
+Parsec.Parsec
+Ollama.Ollama
+XNA Framework
+microsoft.com
+teamspeak.com
+getsharex.com
+irfanview.com
+voidtools.com
+bitwarden.com
+protonvpn.com
+tailscale.com
+epicgames.com
+jetbrains.com
+⬆️ Programas:
+Parece seguro
+comecar o dia
+hora de jogar
+spankbang.com
+stripchat.com
+bongacams.com
+888casino.com
+parimatch.com
+betmotion.com
+instagram.com
+pinterest.com
+riotgames.com
+PIN removido.
+Senha errada.
+PNG inválido.
+A resposta é:
+é do signo de
+O fatorial de
+ao quadrado é
+livres agora.
+Não entendi.
+Limpar (Del)
+Fechar (Esc)
+Ativar agora
+IAs e chaves
+Salvar chave
+Modos de voz
+MLS — neutre
+Kore — firme
+Leda — jovem
+Aoede — leve
+Orus — firme
+Instalar voz
+zé, zeuzinho
+Porto Alegre
+Cole o token
+Gemini hoje:
+Token salvo.
+Pix de teste
+Sem anúncios
+➕ Nova regra
+\\Do celular
+Letra normal
+Ouvir textos
+PIN dos pais
+🔒 Criar PIN
+sem resposta
+em silêncio…
+🎨 Aparência
+Macro salva.
+Salud del PC
+Boost e foco
+AIs and keys
+IAs y claves
+Tela simples
+min · a cada
+Nova entrada
+a partir das
+Lista vazia.
+🎯 Modo Foco
+Mais recente
+🔍 Só restos
+🧹 Restos de
+Camtasia.exe
+Inkscape.exe
+Cache de DNS
+para limpar.
+Groq Whisper
+Texto vazio.
+volume do pc
+au dessus de
+Sobre o quê?
+Franco suíço
+Europe/Paris
+Buenos Aires
+Asia/Bangkok
+Africa/Cairo
+Gemma 3 — 1B
+A bateria de
+(carregando)
+OneDrive.exe
+WhatsApp.exe
+Telegram.exe
+Boost feito:
+esse esse dé
+dé enne esse
+Conexão boa.
+Som no mudo.
+Tentei abrir
+hora|horas|h
+(sem título)
+transcrição:
+VideoLAN.VLC
+Apple.iTunes
+Edita áudio.
+KDE.Kdenlive
+PDFsam Basic
+Corsair iCUE
+Google Drive
+Jogos da EA.
+Heroic Games
+evernote.com
+ccleaner.com
+O endereço "
+xhamster.com
+brazzers.com
+onlyfans.com
+vaidebet.com
+facebook.com
+snapchat.com
+fortnite.com
+miniclip.com
+(modo foco).
+Tecla vazia.
+com.whatsapp
+ID inválido.
+o fim do ano
+o Tiradentes
+dia das maes
+dia dos pais
+Hoje é o dia
+em binário é
+por extenso:
+Call of Duty
+🔔 Lembrete
+fim da fala
+Liberar RAM
+Nome falado
+Memória RAM
+Salvar nome
+Voz e áudio
+Tom — posée
+Integrações
+Pode falar…
+Carregando…
+[data-cact]
+Disco livre
+Vale em até
+Enviar para
+arquivo(s):
+PDF→imagem:
+nome contém
+Toda semana
+Guardar em:
+⭐ Tudo isso
+Última vez:
+Ver o tempo
+O que fazer
+🚨 É golpe?
+sites agora
+Remover PIN
+💊 Remédios
+mais rápido
+Contraseñas
+Saúde do PC
+Voz y audio
+Entradas R$
+Ler QR Code
+Limpar tudo
+(sem saída)
+Por ano/mês
+Marcar tudo
+item(ns) de
+Confirmação
+⏰ Lembretes
+moatads.com
+innovid.com
+AfterFX.exe
+Resolve.exe
+Filmora.exe
+Shotcut.exe
+C:\\Windows
+IP renovado
+pourrais tu
+minuteur de
+Sem resumo.
+, mínima de
+e máxima de
+G1 Economia
+Folha Mundo
+Los Angeles
+Europe/Rome
+data e hora
+Phi-4 — 14B
+Placa 16 GB
+Placa 24 GB
+Conectado a
+Spotify.exe
+Discord.exe
+Dropbox.exe
+Cortana.exe
+Widgets.exe
+GameBar.exe
+prime video
+download de
+Não achei "
+30 segundos
+oi/opa/fala
+Brave.Brave
+Opera.Opera
+Tor Browser
+Gyan.FFmpeg
+Figma.Figma
+Canva.Canva
+Rufus.Rufus
+Ditto.Ditto
+CPUID.CPU-Z
+Proton Pass
+PuTTY.PuTTY
+Acesso SSH.
+Valve.Steam
+Node.js LTS
+Python 3.12
+Testa APIs.
+vivaldi.com
+discord.com
+spotify.com
+stremio.com
+win-rar.com
+dropbox.com
+postman.com
+corsair.com
+anydesk.com
+GIF animado
+modo estudo
+pornhub.com
+xvideos.com
+redtube.com
+youporn.com
+eporner.com
+tnaflix.com
+betfair.com
+novibet.com
+twitter.com
+na Lixeira.
+Boost feito
+está usando
+ZIP criado:
+LEIA-ME.txt
+youtube.com
+netflix.com
+com.discord
+terça-feira
+Windows.old
+o Réveillon
+o Halloween
+Capricórnio
+Eu escolho:
+']og:title[
+Modo gamer
+Dias úteis
+Tema e cor
+[data-run]
+· sensação
+Começando…
+programa ·
+Muito alta
+PDF → Word
+👁️ Prévia
+pasta(s) →
+Desligado.
+Ler a tela
+Modo fácil
+✅ Já tomei
+Trocar PIN
+⬇ Instalar
+Pôr do sol
+Abrir site
+Daily life
+Manutenção
+Faster DNS
+Subtítulos
+Novo item…
+Automático
+video/webm
+Driver com
+Meu perfil
+CapCut.exe
+Code Cache
+por agora.
+est ce que
+peux tu me
+minuteur a
+e a mínima
+CNN Brasil
+IGN Brasil
+Asia/Tokyo
+Asia/Dubai
+Asia/Seoul
+Rio Branco
+modo aviao
+Apache 2.0
+Raciocínio
+IA local “
+Origin.exe
+Ctrl+Alt+Z
+Ctrl+Alt+M
+Ctrl+Alt+B
+Ctrl+Alt+J
+mégaoctets
+% em uso).
+Start Menu
+concluído.
+o dia todo
+OBS Studio
+WPS Office
+Proton VPN
+Epic Games
+GOG.Galaxy
+GOG Galaxy
+Battle.net
+google.com
+github.com
+capcut.com
+xnview.com
+notion.com
+hwinfo.com
+nvidia.com
+ollama.com
+docker.com
+oracle.com
+chrome.com
+Do celular
+bet365.com
+betano.com
+pixbet.com
+betway.com
+tiktok.com
+reddit.com
+tumblr.com
+roblox.com
+garena.com
+Play/pausa
+💱 Cotação
+arquivos).
+Na agenda:
+para hoje:
+em aberto.
+CSV vazio.
+o Ano Novo
+fim do ano
+o Carnaval
+Meu nome é
+Deu coroa.
+Tabuada do
+está em R$
+Agora não
+Anotações
+Um clique
+modo live
+var(--ok)
+sem chave
+Ligado há
+PDF→Word:
+🔎 Buscar
+💾 Backup
+Só manual
+Tudo isso
+Falar com
+da lista?
+🧹 Limpar
+Português
+💾 Salvar
+✏️ Editar
+Criar PIN
+📋 Copiar
+⭐ Todos (
+Dia a dia
+Día a día
+Segurança
+Easy mode
+Aparência
+Código QR
+PC health
+Relatório
+Histórico
+min antes
+Descrição
+Saídas R$
+Atual: R$
+Tocar som
+Retângulo
+…por este
+👁 Prévia
+📋 Cópias
+Figma.exe
+User Data
+arquivos)
+DNS limpo
+primeiro.
+Voz (TTS)
+por favor
+que horas
+a memoria
+a bateria
+céu limpo
+nova york
+Nova York
+Jerusalém
+Hong Kong
+São Paulo
+no player
+português
+restos de
+Pronto! “
+% de uso.
+Restam só
+Nova nota
+Teams.exe
+Skype.exe
+Steam.exe
+Modo Jogo
+u esse bé
+$1 degrés
+upload de
+5 minutos
+meia hora
+Zoom.Zoom
+Plex.Plex
+GIMP.GIMP
+KDE.Krita
+Paint.NET
+XnView MP
+LM Studio
+Anki.Anki
+brave.com
+opera.com
+slack.com
+apple.com
+figma.com
+cpuid.com
+canva.com
+adobe.com
+Áudio MP3
+Áudio WAV
+C:\\a.pdf
+Meu Drive
+Modo jogo
+modo jogo
+Boa noite
+tube8.com
+blaze.com
+stake.com
+1xbet.com
+bodog.com
+✅ Pronto.
+Modo Foco
+Achei: R$
+Control D
+globo.com
+Não achei
+Boa tarde
+O buraco.
+O piolho.
+A toalha.
+o Finados
+Escorpião
+Sagitário
+Até logo!
+Até mais!
+Deu cara.
+dias para
+, daqui a
+ao cubo é
+e o MDC é
+A média é
+Agora são
+minutos.
+Seta (A)
+Todo dia
+Endereço
+[data-s]
+Licença:
+✔ Em uso
+PC Boost
+É golpe?
+Anúncios
+cópias ·
+Arquivo…
+Por quê?
+📋 Colar
+Falar: "
+todo dia
+Pronto (
+🐙 Ícone
+Símbolos
+Notícias
+Cotações
+Remédios
+🟡 Média
+Todo mês
+Saldo R$
+Conteúdo
+Não deu.
+IA local
+fala.wav
+Diga: ok
+timer de
+y a t il
+a musica
+a imagem
+G1 Mundo
+Amsterdã
+holandês
+Clássico
+03-março
+GTA5.exe
+on-laïne
+Próxima.
+Você tem
+Opera GX
+My Drive
+O link "
+xnxx.com
+porn.com
+cam4.com
+kwai.com
+poki.com
+français
+Exif\0\0
+! Hoje é
+está com
+A chuva.
+trilhões
+ano novo
+a Páscoa
+De nada!
+Eu sou o
+O MMC de
+Pronto.
+✓ Feito
+Sábados
+começar
+Ir para
+← agora
+Memória
+R$ 7,99
+Anúncio
+com Pix
+Página:
+mín. KB
+por mês
+Câmera:
+Francês
+Japonês
+Família
+🤖 Robô
+Círculo
+Español
+QR Code
+Energía
+de hoje
+Hábitos
+Uma vez
+(cópia)
+➕ Criar
+Buscar…
+＋ Criar
+: feche
+cérebro
+Erro do
+peux tu
+tu peux
+timer a
+a pasta
+a lista
+francês
+japonês
+polonês
+com fio
+crítica
+pléyœur
+aï-fone
+androïd
+cé pé u
+gé pé u
+ping de
+Jan.Jan
+Git.Git
+wps.com
+gog.com
+msi.com
+Bom dia
+Próxima
+O disco
+(código
+Daqui a
+O alho.
+trilhão
+bilhões
+milhões
+o Natal
+Aquário
+horas e
+do ano.
+É hoje:
+VS Code
+Feito.
+agora!
+Início
+Padrão
+Amanhã
+Vídeos
+Sábado
+Inglês
+Alemão
+Chinês
+Móvil+
+a cada
+＋ Nova
+{nome}
+de RAM
+sem IA
+qual e
+a tela
+a data
+a nota
+Tóquio
+inglês
+alemão
+chinês
+música
+para "
+Mínimo
+Áudios
+jémini
+no|nos
+EA app
+ea.com
+código
+página
+hábito
+tem só
+amanhã
+sábado
+está a
+: ok ?
+ms). O
+bilhão
+milhão
+Páscoa
+Gêmeos
+Câncer
+Hoje é
+versão
+Saída
+Média
+· voz
+voz “
+Áudio
+Terça
+Erro.
+ótimo
+Móvil
+Ícone
+Saúde
+Tu es
+de la
+, com
+Dólar
+árabe
+média
+)} às
+krôme
+pé cé
+;'OK'
+x.com
+hoje.
+O SSD
+março
+Áries
+Mb/s
+MB/s
+KB/s
+Mês:
+'OK'
+, de
+i pé
+as 7
+está
+Do Q
+três
+Leão
+% de
+Ok.
+Não
+Ok!
+Sáb
+(às
+são
+às
+/a

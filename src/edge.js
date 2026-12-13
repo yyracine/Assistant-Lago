@@ -1,20 +1,20 @@
 'use strict';
 // Voz neural da Microsoft (a mesma do "Ler em voz alta" do Edge): gratuita, sem chave e muito natural.
-// Serviço não oficial: precisa de internet e pode mudar; por isso o Zeus tem Piper e Windows como reserva.
+// Serviço não oficial: precisa de internet e pode mudar; por isso o Assistant Lago tem Piper e Windows como reserva.
 const crypto = require('crypto'); const fs = require('fs'); const path = require('path');
 const TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
 const HOST = 'speech.platform.bing.com';
 const WS_PATH = '/consumer/speech/synthesize/readaloud/edge/v1';
 const CHROME = '143.0.3650.75';
 const VOICES = {
-  'pt-BR-FranciscaNeural': { label: 'Francisca — feminina, clara (a mais parecida com a Alexa)', g: 'F' },
-  'pt-BR-ThalitaMultilingualNeural': { label: 'Thalita — feminina, jovem e expressiva', g: 'F' },
-  'pt-BR-AntonioNeural': { label: 'Antônio — masculina, firme', g: 'M' },
-  'en-US-AvaMultilingualNeural': { label: 'Ava — feminina, suave (multilíngue)', g: 'F' },
-  'en-US-EmmaMultilingualNeural': { label: 'Emma — feminina, calorosa (multilíngue)', g: 'F' },
-  'fr-FR-VivienneMultilingualNeural': { label: 'Vivienne — feminina, elegante (multilíngue)', g: 'F' },
-  'en-US-AndrewMultilingualNeural': { label: 'Andrew — masculina, natural (multilíngue)', g: 'M' },
-  'en-US-BrianMultilingualNeural': { label: 'Brian — masculina, casual (multilíngue)', g: 'M' },
+  'fr-FR-DeniseNeural': { label: 'Denise — féminine, claire (la plus naturelle)', g: 'F' },
+  'fr-FR-EloiseNeural': { label: 'Éloïse — féminine, jeune et expressive', g: 'F' },
+  'fr-FR-HenriNeural': { label: 'Henri — masculine, affirmée', g: 'M' },
+  'fr-FR-VivienneMultilingualNeural': { label: 'Vivienne — féminine, élégante (multilingue)', g: 'F' },
+  'fr-FR-RemyMultilingualNeural': { label: 'Rémy — masculine, naturelle (multilingue)', g: 'M' },
+  'en-US-AvaMultilingualNeural': { label: 'Ava — féminine, douce (multilingue)', g: 'F' },
+  'en-US-EmmaMultilingualNeural': { label: 'Emma — féminine, chaleureuse (multilingue)', g: 'F' },
+  'en-US-AndrewMultilingualNeural': { label: 'Andrew — masculine, naturelle (multilingue)', g: 'M' },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 function secGec(now = Date.now()) { let t = Math.floor(now / 1000) + 11644473600; t -= t % 300; return crypto.createHash('sha256').update(String(BigInt(t) * 10000000n) + TOKEN, 'ascii').digest('hex').toUpperCase(); }
@@ -25,14 +25,14 @@ class EdgeTTS {
     this.dir = dir; this.settings = settings; this.WS = wsImpl; this.host = host; this.secure = secure; this.timeout = timeout; this.cacheDir = path.join(dir, 'cache'); fs.mkdirSync(this.cacheDir, { recursive: true });
     this.failUntil = 0;
   }
-  voiceId() { const v = this.settings.get().voice.edgeVoice; return VOICES[v] ? v : 'pt-BR-FranciscaNeural'; }
+  voiceId() { const v = this.settings.get().voice.edgeVoice; return VOICES[v] ? v : 'fr-FR-DeniseNeural'; }
   // depois de falhar, não tenta de novo por 2 min (vai direto para a voz de reserva e não atrasa a resposta)
   down() { return Date.now() < this.failUntil; }
   _ws() { return this.WS || require('ws'); }
   _url() { return `${this.secure ? 'wss' : 'ws'}://${this.host}${WS_PATH}?TrustedClientToken=${TOKEN}&Sec-MS-GEC=${secGec()}&Sec-MS-GEC-Version=1-${CHROME}&ConnectionId=${crypto.randomUUID().replace(/-/g, '')}`; }
   ssml(text, voice, rate = 1, pitch = 0) {
     const r = Math.round((rate - 1) * 100), p = Math.round(pitch);
-    return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='pt-BR'><voice name='${voice}'><prosody pitch='${p >= 0 ? '+' : ''}${p}Hz' rate='${r >= 0 ? '+' : ''}${r}%' volume='+0%'>${esc(text)}</prosody></voice></speak>`;
+    return `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='fr-FR'><voice name='${voice}'><prosody pitch='${p >= 0 ? '+' : ''}${p}Hz' rate='${r >= 0 ? '+' : ''}${r}%' volume='+0%'>${esc(text)}</prosody></voice></speak>`;
   }
   async synth(text, { rate, voice } = {}) {
     text = String(text || '').trim(); if (!text) throw new Error('Texto vazio.');

@@ -53,7 +53,7 @@ function evalExpr(expr) { // shunting-yard
   return st[0];
 }
 function calc(text) { const e = toExpr(text); if (!/\d/.test(e)) throw new Error('Não entendi a conta.'); return evalExpr(e); }
-const fmtNum = (n) => (Number.isInteger(n) ? n.toLocaleString('pt-BR') : n.toLocaleString('pt-BR', { maximumFractionDigits: 4 }));
+const fmtNum = (n) => (Number.isInteger(n) ? n.toLocaleString('fr-FR') : n.toLocaleString('fr-FR', { maximumFractionDigits: 4 }));
 
 // ---------------- conversão de unidades
 const U = {}; const add = (cat, base, list) => { for (const [names, f] of list) for (const n of names.split('|')) U[n] = { cat, f, base }; };
@@ -127,7 +127,7 @@ function parseIcs(text, from, to) {
 }
 function agendaSpeech(evs, label = 'hoje') {
   if (!evs.length) return `Você não tem compromissos ${label}.`;
-  return `Você tem ${evs.length} compromisso${evs.length > 1 ? 's' : ''} ${label}: ` + evs.slice(0, 6).map((e) => (e.allDay ? 'o dia todo' : e.start.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })) + ', ' + e.title).join('; ') + '.';
+  return `Você tem ${evs.length} compromisso${evs.length > 1 ? 's' : ''} ${label}: ` + evs.slice(0, 6).map((e) => (e.allDay ? 'o dia todo' : e.start.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })) + ', ' + e.title).join('; ') + '.';
 }
 
 // ---------------- casa inteligente (Home Assistant)

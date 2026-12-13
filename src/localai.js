@@ -1,5 +1,5 @@
 'use strict';
-// IA local integrada: instala o Ollama (código aberto), baixa o modelo escolhido e já deixa tudo ligado no Zeus.
+// IA local integrada: instala o Ollama (código aberto), baixa o modelo escolhido e já deixa tudo ligado no Assistant Lago.
 const fs = require('fs'); const os = require('os'); const path = require('path');
 const { spawn, execFile } = require('child_process'); const { EventEmitter } = require('events');
 
@@ -72,7 +72,7 @@ class LocalAI extends EventEmitter {
         const L = Object.values(layers); const tot = L.reduce((a, x) => a + x.t, 0), cur = L.reduce((a, x) => a + x.c, 0); if (tot) this._p(from + (to - from) * cur / tot, `Baixando ${name}: ${(cur / 1e9).toFixed(1)} de ${(tot / 1e9).toFixed(1)} GB`); else this._p(from, j.status || 'Preparando…'); } }
     if (!okEnd) throw new Error('O download de "' + name + '" não terminou.');
   }
-  // instala o que faltar, baixa o modelo, liga no Zeus e deixa o modo automático (Gemini ⇄ local)
+  // instala o que faltar, baixa o modelo, liga no Assistant Lago e deixa o modo automático (Gemini ⇄ local)
   async setup(name) {
     if (this.busy) return { ok: false, message: 'Já estou instalando outra coisa. Aguarde terminar.' };
     this.busy = true; this.cancelled = false;
@@ -86,7 +86,7 @@ class LocalAI extends EventEmitter {
       if (!(await this.ensureRunning(env))) throw new Error('Não consegui iniciar o Ollama.');
       const have = (await this.status()).models.some((m) => m.name === name || m.name === name + ':latest'); if (!have) await this.pull(name);
       this.use(name); this.settings.set({ ai: { ollamaDirApplied: base, ...(appInDir ? { ollamaAppDir: d.app } : {}) } }); this._p(100, 'Pronto! “' + name + '” instalado e ligado' + (d ? ' em ' + d.models : '') + '.', 'ok');
-      return { ok: true, message: 'IA local “' + name + '” instalada e ligada. O Zeus agora usa ela (e o Gemini fica de reserva).' };
+      return { ok: true, message: 'IA local “' + name + '” instalada e ligada. O Assistant Lago agora usa ela (e o Gemini fica de reserva).' };
     } catch (e) { this._p(0, e.message, 'erro'); return { ok: false, message: e.message }; } finally { this.busy = false; this.ctl = null; }
   }
   use(name) { const ai = this.settings.get().ai || {}; this.settings.set({ ollama: { model: name }, ai: { provider: ai.provider === 'gemini' ? 'auto' : ai.provider || 'auto' } }); }

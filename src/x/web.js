@@ -38,8 +38,8 @@ function extractPrice(html) {
   if (!out.length) { const m = /R\$\s*([\d.]+,\d{2})/.exec(html); if (m) push(m[1], 'texto'); }
   return out.length ? out[0] : null;
 }
-async function checkPrice(url, fetchImpl) { const r = await fetchImpl(url, { headers: { 'user-agent': UA, 'accept-language': 'pt-BR,pt;q=0.9' }, redirect: 'follow' }); if (!r.ok) throw new Error('A loja respondeu ' + r.status + (r.status === 403 || r.status === 429 ? ' (bloqueou o acesso automático)' : '') + '.'); const html = await r.text(); const p = extractPrice(html); if (!p) throw new Error('Não achei o preço nessa página (lojas como Shopee e Mercado Livre costumam esconder o preço de leitores automáticos).'); return { price: p.price, title: pageTitle(html), via: p.src }; }
-async function pageText(url, fetchImpl) { const r = await fetchImpl(url, { headers: { 'user-agent': UA, 'accept-language': 'pt-BR,pt;q=0.9' }, redirect: 'follow' }); if (!r.ok) throw new Error('O site respondeu ' + r.status + '.'); const html = await r.text(); return { title: pageTitle(html), text: htmlToText(html).slice(0, 30000) }; }
+async function checkPrice(url, fetchImpl) { const r = await fetchImpl(url, { headers: { 'user-agent': UA, 'accept-language': 'fr-FR,fr;q=0.9' }, redirect: 'follow' }); if (!r.ok) throw new Error('A loja respondeu ' + r.status + (r.status === 403 || r.status === 429 ? ' (bloqueou o acesso automático)' : '') + '.'); const html = await r.text(); const p = extractPrice(html); if (!p) throw new Error('Não achei o preço nessa página (lojas como Shopee e Mercado Livre costumam esconder o preço de leitores automáticos).'); return { price: p.price, title: pageTitle(html), via: p.src }; }
+async function pageText(url, fetchImpl) { const r = await fetchImpl(url, { headers: { 'user-agent': UA, 'accept-language': 'fr-FR,fr;q=0.9' }, redirect: 'follow' }); if (!r.ok) throw new Error('O site respondeu ' + r.status + '.'); const html = await r.text(); return { title: pageTitle(html), text: htmlToText(html).slice(0, 30000) }; }
 
 // ---------- chuva: avisa se a probabilidade passa do limite nas próximas horas
 function rainAlert(w, { threshold = 50, hours = 6 } = {}) {
@@ -47,7 +47,7 @@ function rainAlert(w, { threshold = 50, hours = 6 } = {}) {
   return { pop: hit.pop, at: hit.time, text: `🌧️ Vai chover: ${hit.pop}% de chance por volta das ${hh}h. Leve guarda-chuva!` };
 }
 // ---------- cotações: alertas
-function quoteAlerts(rules, quotes) { const out = []; for (const r of rules) { if (r.on === false) continue; const q = quotes.find((x) => x.code === r.code); if (!q) continue; const hit = r.dir === 'abaixo' ? q.bid <= r.value : q.bid >= r.value; if (hit) out.push({ rule: r, q, text: `💱 ${q.name} está em R$ ${q.bid.toLocaleString('pt-BR', { maximumFractionDigits: 4 })} (${r.dir === 'abaixo' ? 'abaixo' : 'acima'} de ${r.value}).` }); } return out; }
+function quoteAlerts(rules, quotes) { const out = []; for (const r of rules) { if (r.on === false) continue; const q = quotes.find((x) => x.code === r.code); if (!q) continue; const hit = r.dir === 'abaixo' ? q.bid <= r.value : q.bid >= r.value; if (hit) out.push({ rule: r, q, text: `💱 ${q.name} está em R$ ${q.bid.toLocaleString('fr-FR', { maximumFractionDigits: 4 })} (${r.dir === 'abaixo' ? 'abaixo' : 'acima'} de ${r.value}).` }); } return out; }
 
 // ---------- canal do YouTube (API oficial com a chave do usuário)
 async function channelStats(handle, key, fetchImpl) {

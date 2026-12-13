@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — Modo fácil: tela simples, detector de golpe, acessibilidade, guias do Windows, explicar documento e rotinas de 1 clique.
+// Assistant Lago 1.15 — Modo fácil: tela simples, detector de golpe, acessibilidade, guias do Windows, explicar documento e rotinas de 1 clique.
 const fs = require('fs'); const os = require('os'); const path = require('path');
 const P = require('../powershell');
 
@@ -15,7 +15,7 @@ const OCR_PS = [
   "$asTaskG = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]",
   "function Wait-Op($op, [Type]$t) { $task = $asTaskG.MakeGenericMethod($t).Invoke($null, @($op)); $task.Wait(-1) | Out-Null; $task.Result }",
   "$eng = $null",
-  "try { $lang = New-Object Windows.Globalization.Language 'pt-BR'; if ([Windows.Media.Ocr.OcrEngine]::IsLanguageSupported($lang)) { $eng = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang) } } catch {}",
+  "try { $lang = New-Object Windows.Globalization.Language 'fr-FR'; if ([Windows.Media.Ocr.OcrEngine]::IsLanguageSupported($lang)) { $eng = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang) } } catch {}",
   "if (-not $eng) { $eng = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }",
   "if (-not $eng) { Write-Output 'ERRO: o Windows não tem idioma de leitura (OCR) instalado.'; exit 2 }",
   "$file = Wait-Op ([Windows.Storage.StorageFile]::GetFileFromPathAsync($Img)) ([Windows.Storage.StorageFile])",
@@ -79,7 +79,7 @@ function analisaGolpe(texto) {
   const dicas = nivel === 'seguro'
     ? ['Não achei sinais comuns de golpe, mas isso não é garantia.', 'Se pedir dinheiro, senha ou código, desconfie mesmo assim.', 'Na dúvida, ligue para a empresa ou pessoa pelo número que você já tinha.']
     : ['Não clique em nenhum link e não baixe nada dessa mensagem.', 'Não passe senha, código, CPF ou dados do cartão.', 'Não faça Pix ou pagamento. Ligue para a pessoa ou empresa pelo número que você já tinha (nunca o da mensagem).', 'Para checar sua conta, abra você mesmo o aplicativo oficial ou digite o site na barra do navegador.', 'Se já clicou ou passou dados: troque a senha, ligue para o banco e peça para bloquear o cartão.', 'Apague a mensagem e bloqueie o número. Denuncie em denuncia.sp.gov.br ou na delegacia online.'];
-  if (!motivos.length) motivos.push('Nenhum sinal clássico de golpe encontrado nas regras do Zeus.');
+  if (!motivos.length) motivos.push('Nenhum sinal clássico de golpe encontrado nas regras do Assistant Lago.');
   return { ok: true, nivel, titulo: titulos[nivel], pontos: pts, motivos, dicas, links };
 }
 
@@ -88,8 +88,8 @@ const URIS_OK = new Set(['ms-settings:', 'ms-settings:network-wifi', 'ms-setting
 const URI_RE = /^ms-settings:[a-z0-9-]*$/i;
 const SITES_OK = new Set(['https://web.whatsapp.com', 'https://www.youtube.com', 'https://www.google.com/search?q=previs%C3%A3o+do+tempo']);
 
-const PEDIDO_DOC = 'Explique em português bem simples, para uma pessoa com pouca prática, o documento abaixo (texto lido por OCR, pode ter erros). Diga em tópicos curtos: 1) O que é; 2) Valor (se houver); 3) Vencimento ou prazo (se houver); 4) O que a pessoa precisa fazer agora; 5) Algum sinal de alerta (golpe, cobrança estranha). Se não souber, diga que não está claro. Não invente dados.\n\nTEXTO DO DOCUMENTO:\n';
-const SYS_GOLPE = 'Você é um especialista brasileiro em golpes digitais (Pix, WhatsApp, e-mail falso, boletos, falsos bancos, falsa central, golpe do número novo, links falsos). Analise o texto que o usuário mandar e responda em português do Brasil, simples e curto (até 8 linhas): comece com "Veredito: seguro", "Veredito: atenção" ou "Veredito: provável golpe", depois os motivos e o que fazer. Nunca peça para clicar em nada. Não invente fatos sobre o remetente.';
+const PEDIDO_DOC = 'Explique très simplement, pour une personne peu habituée, le document ci-dessous (texte lu par OCR, il peut contenir des erreurs). Réponds en points courts : 1) De quoi il s’agit ; 2) Montant (s’il y en a un) ; 3) Échéance ou délai (s’il y en a) ; 4) Ce que la personne doit faire maintenant ; 5) Un éventuel signal d’alerte (arnaque, facture bizarre). Si tu ne sais pas, dis que ce n’est pas clair. N’invente aucune donnée.\n\nTEXTE DU DOCUMENT :\n';
+const SYS_GOLPE = 'Tu es un spécialiste des arnaques numériques (virements, WhatsApp, faux e-mails, faux organismes, faux conseillers bancaires, arnaque au « nouveau numéro », liens frauduleux). Analyse le texte que l’utilisateur envoie et réponds en français, simplement et brièvement (8 lignes maximum) : commence par « Verdict : sûr », « Verdict : attention » ou « Verdict : probable arnaque », puis les raisons et ce qu’il faut faire. Ne demande jamais de cliquer sur quoi que ce soit. N’invente aucun fait sur l’expéditeur.';
 
 const ROTINAS = {
   bomdia: { name: 'Bom dia', phrases: ['bom dia zeus', 'comecar o dia', 'rotina bom dia'], steps: [{ say: 'Bom dia! Vou te contar como está o dia.' }, { tool: 'clima', args: { quando: 'agora' } }, { tool: 'resumo_do_dia' }, { tool: 'noticias', args: { assunto: 'brasil' } }] },
@@ -157,7 +157,7 @@ module.exports = function register(c) {
     if (fs.statSync(p).size > 40 * 1048576) return { ok: false, message: 'A imagem é grande demais.' };
     const txt = await ocrArquivo(p); if (!txt || txt.length < 8) return { ok: false, message: 'Não consegui ler texto nessa imagem. Tente uma foto mais nítida, bem de frente e com boa luz.' };
     let explicacao = '';
-    try { explicacao = await c.ask(PEDIDO_DOC + txt.slice(0, 6000), { system: 'Você explica documentos brasileiros (contas, boletos, cartas, receitas médicas) em português simples e curto.' }); }
+    try { explicacao = await c.ask(PEDIDO_DOC + txt.slice(0, 6000), { system: 'Tu expliques des documents (factures, avis, courriers, ordonnances) en français simple et court.' }); }
     catch (e) { return { ok: true, texto: txt, explicacao: '', message: String(e.message || e) }; }
     return { ok: true, texto: txt, explicacao };
   });

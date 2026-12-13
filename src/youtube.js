@@ -30,8 +30,8 @@ function parseResults(html) {
   return res;
 }
 async function search(query, { fetchImpl = fetch, limit = 10, base = 'https://www.youtube.com' } = {}) {
-  const url = `${base}/results?search_query=${encodeURIComponent(query)}&sp=EgIQAQ%253D%253D&hl=pt-BR&gl=BR`;
-  const r = await fetchImpl(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } });
+  const url = `${base}/results?search_query=${encodeURIComponent(query)}&sp=EgIQAQ%253D%253D&hl=fr&gl=FR`;
+  const r = await fetchImpl(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'fr-FR,fr;q=0.9', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } });
   if (!r.ok) throw new Error('YouTube respondeu ' + r.status);
   return parseResults(await r.text()).slice(0, limit);
 }
@@ -78,7 +78,7 @@ function parsePlaylist(html) {
 function playlistId(x) { const s = String(x || '').trim(); const m = s.match(/[?&]list=([\w-]{10,64})/); if (m) return m[1]; return /^(PL|OL|UU|RD|LL|FL)[\w-]{8,64}$/.test(s) ? s : ''; }
 async function playlist(urlOrId, { fetchImpl = fetch, base = 'https://www.youtube.com' } = {}) {
   const id = playlistId(urlOrId); if (!id) throw new Error('Cole o link de uma lista do YouTube (com "list=").');
-  const r = await fetchImpl(`${base}/playlist?list=${id}&hl=pt-BR&gl=BR`, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } });
+  const r = await fetchImpl(`${base}/playlist?list=${id}&hl=fr&gl=FR`, { headers: { 'User-Agent': UA, 'Accept-Language': 'fr-FR,fr;q=0.9', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } });
   if (!r.ok) throw new Error('YouTube respondeu ' + r.status); const res = parsePlaylist(await r.text()); if (!res.tracks.length) throw new Error('Não encontrei vídeos nessa lista (ela pode ser privada).'); return res;
 }
 // capa de um vídeo (miniatura do YouTube)

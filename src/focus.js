@@ -1,6 +1,6 @@
 'use strict';
 // Modo Foco: sessão com tempo marcado que silencia as notificações do Windows, congela os programas escolhidos,
-// fecha os que você mandou fechar e devolve tudo ao terminar (ou se o Zeus for fechado).
+// fecha os que você mandou fechar e devolve tudo ao terminar (ou se o Assistant Lago for fechado).
 const { EventEmitter } = require('events');
 const { ps, isWin } = require('./powershell');
 

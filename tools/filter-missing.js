@@ -1,0 +1,11 @@
+'use strict';
+const fs = require('fs'); const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const FR = require(path.join(ROOT, 'renderer/fr-core.js'));
+for (const f of ['ui', 'ui2', 'x', 'msg', 'srcx', 'fr2', 'words', 'words2', 'words3']) require(path.join(ROOT, 'renderer/fr-dict-' + f + '.js'));
+const { isPortuguese } = require('./pt-detect');
+const rows = JSON.parse(fs.readFileSync(path.join(__dirname, 'out/reste-pt.json'), 'utf8'));
+const miss = rows.filter((r) => FR.translate(r.s) === r.s && isPortuguese(r.s));
+fs.writeFileSync(path.join(__dirname, 'out/reste-pt2.json'), JSON.stringify(miss, null, 1), 'utf8');
+fs.writeFileSync(path.join(__dirname, 'out/reste-pt2.txt'), miss.map((r) => JSON.stringify(r.s)).join('\n'), 'utf8');
+console.log('à traduire :', miss.length);

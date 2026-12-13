@@ -1,52 +1,83 @@
-# Assistente Zeus — assistente de voz grátis para Windows
+# Assistant Lago — assistant vocal gratuit pour Windows (version française)
 
-O **Zeus** é um assistente para Windows 10 e 11, em português: você fala ou digita o que quer e ele faz. Limpa o Windows, libera memória, abre sites e programas, cria lembretes, instala programas com 1 clique, escolhe o DNS mais rápido, faz backup e ainda tem um **Modo fácil** e uma aba **Família** pensados para quem tem pouca intimidade com o computador.
+**Assistant Lago** est un assistant pour Windows 10 et 11 : vous parlez (ou vous tapez) et il exécute. Il nettoie Windows, libère de la mémoire, ouvre des sites et des programmes, crée des rappels, installe des programmes en 1 clic, choisit le DNS le plus rapide, fait des sauvegardes, et propose un **Mode facile** ainsi qu'un onglet **Famille** pensés pour ceux qui sont peu à l'aise avec l'ordinateur.
 
-Grátis. Criado por **Xerife Tech** · [xerifetech.com](https://xerifetech.com) · [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech)
+> Cette version est une **traduction française** du projet original *Assistente Zeus* de **Xerife Tech** (voir `LEIA-ME.md` pour la documentation d'origine en portugais). Tout le mérite du logiciel revient à son auteur.
 
-![Tela inicial do Assistente Zeus no Windows](docs/zeus-inicio.png)
+Gratuit. Créé par **Xerife Tech** · [xerifetech.com](https://xerifetech.com) · [youtube.com/@xerifetech](https://www.youtube.com/@xerifetech)
 
-## Download
+## Ce que Assistant Lago fait
 
-| Arquivo | Para quem |
+- **Il vous parle** : dites « Salut Assistant Lago, … » (la voix est facultative et utilise la clé gratuite de Groq) ou tapez dans le chat.
+- **Optimiser** : nettoyage sûr des fichiers temporaires et caches, libération de la RAM, nettoyage programmé, programmes au démarrage, désinstallation et pilotes.
+- **Mode facile** : gros boutons (WhatsApp, YouTube, météo, texte plus grand), contacts favoris WhatsApp, **« C'est une arnaque ? »** pour vérifier un message ou un lien, accessibilité, guides Windows et routines en 1 clic.
+- **Famille** : rappel de médicaments avec alerte à un proche, contrôle parental (sites, horaires et durée d'usage avec PIN) et traducteur, aussi à la voix.
+- **Programmes** : catalogue de programmes qui s'installent seuls via winget, sans publicité.
+- **Internet** : teste et applique le DNS le plus rapide, ping et débit.
+- **Fichiers** : convertir, chercher, doublons, organiser et sauvegarde rapide vers clé USB, disque externe ou OneDrive.
+- Et aussi : téléphone sur le PC, routines, actualités, météo, cotations, productivité, sécurité et maintenance.
+
+## Lancer l'application (depuis les sources)
+
+```bat
+npm install
+npm start
+```
+
+ou double-cliquez sur **`lancer.bat`**.
+
+Pour générer l'installateur et la version portable : **`creer-exe.bat`** (ou `npm run dist`) ; les fichiers sortent dans `dist/`.
+
+Prérequis : Windows 10/11 64 bits et Node.js LTS. Internet pour le chat IA, la météo, les actualités et l'installation de programmes.
+
+## Ce qui a été traduit en français
+
+| Élément | Détail |
 |---|---|
-| [**Assistente-Zeus-Instalador.exe**](https://github.com/XerifeTech-code/assistente-zeus/releases/latest/download/Assistente-Zeus-Instalador.exe) | Instala no PC, cria atalho e pode abrir com o Windows |
-| [**Assistente-Zeus-Portatil.exe**](https://github.com/XerifeTech-code/assistente-zeus/releases/latest/download/Assistente-Zeus-Portatil.exe) | Abre direto, sem instalar (bom para pendrive) |
+| Interface | Panneau, onglets, réglages, infobulles, menus de la barre d'état et boîtes de dialogue natives (`renderer/fr*.js`) |
+| Voix | Voix neuronales françaises (Denise, Éloïse, Henri, Vivienne, Rémy), voix Windows `fr-FR`, prononciation des marques adaptée |
+| Reconnaissance vocale | Transcription en français (Whisper de Groq / Gemini) |
+| Commandes | Les phrases dites en français sont converties vers le moteur de commandes (`src/i18n/fr-cmds.js`), avec nombres, durées et heures en français |
+| IA | Les consignes données aux modèles sont en français : les réponses sont donc en français |
+| Dates et formats | `fr-FR` partout (dates, nombres, recherche YouTube, géocodage météo) |
 
-Cada versão tem o arquivo `.sha256` ao lado, para conferir o download. Como o programa não é assinado, o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações › Executar assim mesmo**.
+Détails techniques :
 
-## O que o Zeus faz
+- `renderer/fr-core.js` — moteur de traduction portugais → français (phrases entières + fragments).
+- `renderer/fr-dict-*.js` — dictionnaires (interface, modules, messages, descriptions d'outils).
+- `renderer/fr.js` — applique la traduction à l'écran, y compris sur le contenu ajouté après le chargement.
+- `src/i18n/fr.js` — côté processus principal : menus, dialogues natifs, notifications et tout ce qui est prononcé.
+- `src/i18n/fr-cmds.js` — pont de commandes français → portugais pour le moteur d'intentions local (compréhension hors ligne).
+- `tests/unit-fr.js` — tests dédiés à la version française (`npm test` l'exécute en premier).
 
-- **Fala com você**: diga "Oi Zeus, …" (a voz é opcional e usa a chave grátis do Groq) ou digite no chat.
-- **Otimizar**: limpeza segura de temporários e caches, liberar RAM, limpeza agendada, programas que abrem com o Windows, desinstalar e drivers.
-- **Modo fácil**: botões grandes (WhatsApp, YouTube, tempo, letra maior), contatos favoritos do WhatsApp, **"É golpe?"** para conferir mensagens e links, acessibilidade, guias do Windows e rotinas de 1 clique.
-- **Família**: lembrete de remédios com aviso ao familiar, controle dos pais (sites, horário e limite de uso com PIN) e tradutor em 8 idiomas, também por voz.
-- **Programas**: catálogo com 156 programas que se instalam sozinhos pelo winget, sem propaganda.
-- **Internet**: testa e aplica o DNS mais rápido, ping e velocidade.
-- **Arquivos**: converter, buscar, duplicados, organizar e backup rápido para pendrive, HD externo ou OneDrive.
-- E mais: celular no PC, rotinas, notícias, clima, cotações, produtividade, segurança e manutenção.
+## Adaptation des commandes
 
-| | |
-|---|---|
-| ![Modo fácil do Zeus com botões grandes](docs/zeus-facil-simples.png) | ![Verificador "É golpe?" do Zeus](docs/zeus-facil-golpe.png) |
-| ![Lembrete de remédios na aba Família](docs/zeus-familia-remedios.png) | ![Catálogo de programas para instalar com 1 clique](docs/zeus-programas-catalogo.png) |
-| ![Teste do DNS mais rápido](docs/zeus-internet-dns.png) | ![Limpeza e otimização do Windows](docs/zeus-otimizar.png) |
+Les outils internes gardent leurs identifiants d'origine (portugais) : c'est invisible pour l'utilisateur, et cela permet de suivre les mises à jour du projet original. Les commandes courantes sont comprises **sans IA** :
 
-## Anúncios e a chave vitalícia
+- « ouvre YouTube », « joue Imagine de John Lennon », « mets le volume à 30 »
+- « quelle heure est-il », « quelle est la date »
+- « rappelle-moi de boire de l'eau dans 10 minutes », « mets une alarme à 7 heures et demie », « mets le minuteur à 5 minutes »
+- « nettoie le PC », « éteins l'ordinateur », « verrouille le PC »
+- « traduis bonjour en anglais », « passe la musique suivante », « capture l'écran »
+- « ouvre le dossier téléchargements », « note acheter du pain », « combien de RAM libre », « météo à Paris »
 
-O Zeus é **totalmente grátis**. Quem ajuda a mantê-lo são os patrocinadores, por isso aparece um anúncio discreto no rodapé. Ele nunca abre janelas sozinho.
+## Publicité et clé à vie
 
-Se quiser, **você pode ser o patrocinador**: em **✕ Fechar anúncio**, um Pix único de **R$ 7,99** tira todos os anúncios e dá uma **chave vitalícia** que vale em até **10 computadores**. Não é versão Pro: o Zeus é o mesmo, só fica limpo.
+Assistant Lago est **entièrement gratuit**. Ce sont les sponsors qui le financent, d'où une publicité discrète en pied de page (elle n'ouvre jamais de fenêtre toute seule).
 
-![Janela para tirar os anúncios do Zeus](docs/zeus-sem-anuncios.png)
+Si vous voulez, **vous pouvez devenir sponsor** : dans **✕ Fermer la publicité**, un paiement unique donne une **clé à vie** valable sur 10 ordinateurs et supprime toutes les publicités.
 
-## Privacidade
+## Confidentialité
 
-O Zeus roda no seu computador. A voz só é ouvida quando você liga o microfone. As chaves de IA ficam guardadas cifradas no seu PC. Para tirar os anúncios, o site recebe só um código do computador (não é seu nome nem seus arquivos) e o pagamento é feito pelo Mercado Pago.
+Assistant Lago tourne sur votre ordinateur. La voix n'est écoutée que lorsque vous activez le microphone. Les clés d'IA sont stockées chiffrées sur votre PC.
 
-## Requisitos
+## Tests
 
-Windows 10 ou 11 (64 bits). Internet para o chat com IA, clima, notícias e instalação de programas.
+```bat
+npm test
+```
+
+Les tests d'origine restent en portugais (ils vérifient le comportement) ; `tests/unit-fr.js` couvre la couche française. Sur une machine sans Python, 7-Zip ni binaire Piper, quelques tests d'environnement échouent (docx/PDF/piper) : c'est indépendant de la traduction.
 
 ---
-© Xerife Tech. Todos os direitos reservados.
+© Xerife Tech. Tous droits réservés. Traduction française non officielle.

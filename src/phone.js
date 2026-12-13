@@ -52,7 +52,7 @@ class Phone extends EventEmitter {
     const devs = (await this.devices()).filter((d) => d.state === 'device');
     if (!devs.length) return { ok: false, message: 'Nenhum Android conectado. Ligue o cabo USB (com depuração USB ativada) ou use o pareamento sem fio por QR Code.' };
     const d = devs.find((x) => x.serial === serial) || devs[0];
-    const p = spawn(sc, ['-s', d.serial, '--window-title', 'Zeus - Celular', '--stay-awake'], { windowsHide: false, env: { ...process.env, ADB: adb }, detached: false, stdio: 'ignore' });
+    const p = spawn(sc, ['-s', d.serial, '--window-title', 'Assistant Lago - Celular', '--stay-awake'], { windowsHide: false, env: { ...process.env, ADB: adb }, detached: false, stdio: 'ignore' });
     this.mirrorProc = p; p.on('close', () => { this.mirrorProc = null; this.emit('update'); }); p.on('error', () => { this.mirrorProc = null; this.emit('update'); });
     this.emit('update'); return { ok: true, message: `Espelhando ${d.model || d.serial} ${d.wifi ? 'sem fio' : 'por cabo'}.` };
   }

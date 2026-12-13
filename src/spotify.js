@@ -1,5 +1,5 @@
 'use strict';
-// Integração opcional com o Spotify (OAuth PKCE no navegador). Sem conectar, o Zeus só abre o Spotify.
+// Integração opcional com o Spotify (OAuth PKCE no navegador). Sem conectar, o Assistant Lago só abre o Spotify.
 const http = require('http'); const crypto = require('crypto');
 const PORT = 48613; const REDIRECT = `http://127.0.0.1:${PORT}/callback`;
 const SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing';
@@ -18,7 +18,7 @@ class Spotify {
         const u = new URL(req.url, REDIRECT);
         if (u.pathname !== '/callback') { res.writeHead(404); return res.end(); }
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-        res.end('<body style="font-family:sans-serif;background:#0b1020;color:#e8f6ff;text-align:center;padding-top:80px"><h2>Zeus conectado ao Spotify ✔</h2><p>Pode fechar esta aba.</p></body>');
+        res.end('<body style="font-family:sans-serif;background:#0b1020;color:#e8f6ff;text-align:center;padding-top:80px"><h2>Assistant Lago conectado ao Spotify ✔</h2><p>Pode fechar esta aba.</p></body>');
         clearTimeout(to); srv.close();
         if (u.searchParams.get('state') !== state) return reject(new Error('Resposta inválida do Spotify.'));
         u.searchParams.get('code') ? resolve(u.searchParams.get('code')) : reject(new Error(u.searchParams.get('error') || 'Autorização negada.'));

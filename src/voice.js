@@ -1,5 +1,5 @@
 'use strict';
-// Sessão de voz: segmento de fala -> transcrição (Gemini) -> gatilho "Oi Zeus" -> Brain -> resposta falada.
+// Sessão de voz: segmento de fala -> transcrição (Gemini) -> gatilho "Oi Assistant Lago" -> Brain -> resposta falada.
 const { createWake } = require('./wake');
 const { norm } = require('./text');
 
@@ -32,7 +32,7 @@ class VoiceSession {
     const groq = !!(this.cloud && this.cloud.key('groq')); // 1.14: a escuta usa o Whisper do Groq (grátis); o Gemini fica de reserva se for reativado
     if (!groq && !this.gemini.hasKey()) { const e = new Error('Para eu te ouvir, cole a chave grátis do Groq em Ajustes → IAs e chaves. (Enquanto isso, digite os comandos no painel.)'); e.soft = true; throw e; }
     const open = this.windowOpen(); const dict = !!this.dictate; // ditado: frases longas valem e não depende do gatilho
-    if (!dict && v.standby && (durationMs || 0) > 2800) { this.emit('stt', { state: 'standby' }); return { skipped: 'standby' }; } // em repouso só vale a pena ouvir frases curtas ("Zeus, começar")
+    if (!dict && v.standby && (durationMs || 0) > 2800) { this.emit('stt', { state: 'standby' }); return { skipped: 'standby' }; } // em repouso só vale a pena ouvir frases curtas ("Assistant Lago, começar")
     // economia de cota: fora da conversa, só vale a pena transcrever falas curtas (comandos); frases longas são TV/conversa
     if (!dict && !open && (durationMs || 0) > (v.maxIdleSec || 7) * 1000) { this.emit('stt', { state: 'long' }); return { skipped: 'long' }; }
     const left = groq ? this.cloud.coolLeft('groq-stt') : this.gemini.coolLeft ? this.gemini.coolLeft('transcribe') : 0;
@@ -56,8 +56,8 @@ class VoiceSession {
     if (this.dictate) { // ditado: o texto vai para onde o cursor estiver
       if (/^(?:zeus,?\s+)?(?:para|parar|pare|fim|encerra\w*)\s+(?:o\s+|do\s+)?ditado[.!]?$/i.test(norm(text))) { if (this.dictate.onStop) this.dictate.onStop(); return { dictation: 'stop' }; }
       this.emit('stt', { state: 'heard', text }); await this.dictate.onText(text); this.setMode('listening'); return { dictated: true }; }
-    let cmd = null; const { parseIntent: PI } = require('./intents'); let w = this.getWake().match(text); if (!w.matched) { const lw = this.getWake().loose(text, (c) => !!PI(c)); if (lw.matched) w = lw; } /* Zeus ≈ Seus/Zeuz/Deus quando o resto é um comando conhecido */ const sameP = (a, p) => { const x = norm(a), y = norm(p); return !!y && (x === y || x.startsWith(y + ' ') || x.endsWith(' ' + y)); };
-    if (v.standby) { // repouso: só reage a "Zeus, <frase de começar>"
+    let cmd = null; const { parseIntent: PI } = require('./intents'); let w = this.getWake().match(text); if (!w.matched) { const lw = this.getWake().loose(text, (c) => !!PI(c)); if (lw.matched) w = lw; } /* Assistant Lago ≈ Seus/Zeuz/Deus quando o resto é um comando conhecido */ const sameP = (a, p) => { const x = norm(a), y = norm(p); return !!y && (x === y || x.startsWith(y + ' ') || x.endsWith(' ' + y)); };
+    if (v.standby) { // repouso: só reage a "Assistant Lago, <frase de começar>"
       if (w.matched && sameP(w.command, v.startPhrase || 'começar')) { this.emit('stt', { state: 'heard', text }); this.emit('chime', 'wake'); if (this.onWake) await this.onWake(); this.openWindow(v.followUpSec || 8); return { wake: true, resumed: true }; }
       this.emit('stt', { state: 'standby', text }); return { ignored: true, standby: true };
     }

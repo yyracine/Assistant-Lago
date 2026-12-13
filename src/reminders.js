@@ -60,7 +60,7 @@ class Reminders extends EventEmitter {
     const hhmm = new Date(it.at).toTimeString().slice(0, 5);
     const nome = { timer: 'Timer', alarm: 'Alarme', reminder: 'Lembrete', schedule: 'Agendado' }[it.type] || 'Item';
     const sameDay = new Date(it.at).toDateString() === new Date(now).toDateString();
-    const quando = left < 3600 * 3 ? `em ${formatDuration(left)}` : sameDay ? `às ${hhmm}` : `em ${new Date(it.at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${hhmm}`;
+    const quando = left < 3600 * 3 ? `em ${formatDuration(left)}` : sameDay ? `às ${hhmm}` : `em ${new Date(it.at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} às ${hhmm}`;
     return `${nome}${it.text ? ' "' + it.text + '"' : ''} ${quando}`;
   }
 }

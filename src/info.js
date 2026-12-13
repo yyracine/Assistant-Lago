@@ -33,7 +33,7 @@ class Info {
   // ---------------- clima
   async geocode(city) {
     const k = 'geo:' + city.toLowerCase(); const c = this.cache.get(k, 7 * 86400000); if (c) return c;
-    const g = await this.json(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=pt&format=json`); const p = g.results && g.results[0];
+    const g = await this.json(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`); const p = g.results && g.results[0];
     if (!p) throw new Error(`Não encontrei a cidade "${city}".`);
     return this.cache.set(k, { name: p.name, region: p.admin1 || '', country: p.country || '', lat: p.latitude, lon: p.longitude });
   }
@@ -50,7 +50,7 @@ class Info {
     return this.cache.set(k, { place: p.name + (p.region ? ', ' + p.region : ''), now: { temp: Math.round(cur.temperature_2m), feels: Math.round(cur.apparent_temperature), humidity: cur.relative_humidity_2m, wind: Math.round(cur.wind_speed_10m), text: txt, icon, day: !!cur.is_day }, hours, days, sunrise: (d.sunrise[0] || '').slice(11, 16), sunset: (d.sunset[0] || '').slice(11, 16), at: this.now() });
   }
   weatherSpeech(w, quando = 'agora') {
-    const dn = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long' });
+    const dn = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long' });
     if (quando === 'semana') return `Previsão da semana em ${w.place}: ` + w.days.slice(0, 5).map((d, i) => `${i === 0 ? 'hoje' : i === 1 ? 'amanhã' : dn(d.date)}, ${d.text}, de ${d.min} a ${d.max} graus${d.pop >= 40 ? ` e ${d.pop}% de chuva` : ''}`).join('; ') + '.';
     if (quando === 'amanha') { const d = w.days[1]; return `Amanhã em ${w.place}: ${d.text}, mínima de ${d.min} e máxima de ${d.max} graus, ${d.pop}% de chance de chuva.`; }
     const d = w.days[0]; const rain = d.pop >= 50 ? ' Leve um guarda-chuva.' : d.pop >= 25 ? ' Pode chover um pouco.' : '';
@@ -106,7 +106,7 @@ class Info {
     if (!out.length) throw new Error('Não consegui as cotações agora.');
     return this.cache.set(key, out);
   }
-  static money(v) { return v >= 1000 ? v.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: v < 1 ? 4 : 2 }); }
+  static money(v) { return v >= 1000 ? v.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) : v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: v < 1 ? 4 : 2 }); }
   quoteSpeech(list) { return list.map((q) => `${q.name} a ${Info.money(q.bid)} reais${Math.abs(q.pct) >= 0.1 ? `, ${q.pct > 0 ? 'subindo' : 'caindo'} ${String(Math.abs(q.pct).toFixed(1)).replace('.', ',')}%` : ''}`).join('. ') + '.'; }
   // converte valores entre moedas usando a cotação em reais de cada uma
   async convert(amount, from, to) {

@@ -1,4 +1,4 @@
-// Zeus 1.9 — núcleo da camada nova: sub-abas, janela redimensionável/adaptável, barra lateral (dock).
+// Assistant Lago 1.9 — núcleo da camada nova: sub-abas, janela redimensionável/adaptável, barra lateral (dock).
 (function () {
   'use strict';
   const api = window.api; const Zp = window.__zp; if (!api || !Zp) return;

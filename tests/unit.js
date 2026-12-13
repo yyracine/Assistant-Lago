@@ -64,7 +64,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'zeus-t-'));
   // ---- settings
   const { Settings } = R('src/settings');
   await t('settings: padrões, merge, nome limpo, segredo', () => {
-    const d = tmp(); const s = new Settings({ dir: d }); assert.strictEqual(s.get().name, 'Zeus'); s.set({ name: '  <Atena>!! ' }); assert.strictEqual(s.get().name, 'Atena');
+    const d = tmp(); const s = new Settings({ dir: d }); assert.strictEqual(s.get().name, 'Assistant Lago'); s.set({ name: '  <Atena>!! ' }); assert.strictEqual(s.get().name, 'Atena');
     s.set({ voice: { speak: false } }); assert.strictEqual(s.get().voice.speak, false); assert.strictEqual(s.get().voice.engine, 'edge');
     s.setSecret('gemini', 'ABC123'); assert.strictEqual(s.secret('gemini'), 'ABC123'); assert.ok(!fs.readFileSync(path.join(d, 'settings.json'), 'utf8').includes('ABC123'));
     assert.ok(!JSON.stringify(s.forUi()).includes('ABC123')); const s2 = new Settings({ dir: d }); assert.strictEqual(s2.get().name, 'Atena'); assert.strictEqual(s2.secret('gemini'), 'ABC123');
@@ -159,8 +159,8 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'zeus-t-'));
   const spoken = []; const modes = []; const vs = new VoiceSession({ settings, gemini: gem, brain, emit, speak: async (x) => spoken.push(x), setMode: (m) => modes.push(m), logger });
   await t('voz: ignora conversa alheia, gatilho puro abre janela, comando direto', async () => {
     transcript = 'a gente se vê amanhã cedo'; assert.ok((await vs.onUtterance({ wavB64: 'AAAA' })).ignored); assert.deepStrictEqual(spoken, []);
-    transcript = 'Opa Zeus'; assert.ok((await vs.onUtterance({ wavB64: 'AAAA' })).wake); transcript = 'abre o google'; const r = await vs.onUtterance({ wavB64: 'AAAA' }); assert.strictEqual(r.tool, 'abrir_site');
-    transcript = 'Fala Zeus, quanto é a hora do sol'; vs.until = 0; const r2 = await vs.onUtterance({ wavB64: 'AAAA' }); assert.ok(/Feito/.test(r2.reply)); assert.ok(spoken.length >= 2); assert.ok(modes.includes('thinking') && modes.includes('speaking'));
+    transcript = 'Opa Lago'; assert.ok((await vs.onUtterance({ wavB64: 'AAAA' })).wake); transcript = 'abre o google'; const r = await vs.onUtterance({ wavB64: 'AAAA' }); assert.strictEqual(r.tool, 'abrir_site');
+    transcript = 'Fala Lago, quanto é a hora do sol'; vs.until = 0; const r2 = await vs.onUtterance({ wavB64: 'AAAA' }); assert.ok(/Feito/.test(r2.reply)); assert.ok(spoken.length >= 2); assert.ok(modes.includes('thinking') && modes.includes('speaking'));
   });
   await t('voz: renomear vale na hora (nome antigo para de funcionar)', async () => { await brain.handle('muda o seu nome para Atena'); vs.until = 0; transcript = 'Oi Zeus abre o google'; assert.ok((await vs.onUtterance({ wavB64: 'AAAA' })).ignored); transcript = 'Oi Atena abre o google'; assert.ok((await vs.onUtterance({ wavB64: 'AAAA' })).tool === 'abrir_site'); });
   await t('voz: limite de transcrições por minuto', async () => { settings.set({ voice: { maxPerMinute: 3 } }); vs.stamps = []; vs.until = 0; transcript = ''; const out = []; for (let i = 0; i < 5; i++) out.push(await vs.onUtterance({ wavB64: 'AAAA' })); assert.ok(out.some((o) => o.skipped === 'rate')); settings.set({ voice: { maxPerMinute: 20 } }); });
@@ -332,7 +332,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'zeus-t-'));
     wss.on('connection', (ws, rq) => { got = { url: rq.url, origin: rq.headers.origin, ua: rq.headers['user-agent'], msgs: [] }; ws.on('message', (d) => { const tx = d.toString(); got.msgs.push(tx); if (/Path:ssml/.test(tx)) { const hdr = Buffer.from('X-RequestId:1\r\nPath:audio\r\n'); const h = Buffer.alloc(2); h.writeUInt16BE(hdr.length); ws.send(Buffer.concat([h, hdr, Buffer.from('MP3DATA1')]), { binary: true }); ws.send(Buffer.concat([h, hdr, Buffer.from('MP3DATA2')]), { binary: true }); ws.send('X-RequestId:1\r\nPath:turn.end\r\n\r\n{}'); } }); });
     const st = new Settings({ dir: tmp() }); const ed = new EdgeTTS({ dir: tmp(), settings: st, wsImpl: WSS, host: '127.0.0.1:' + port, secure: false });
     const b = await ed.synth('Olá & tudo <bem>', { rate: 1.1 }); assert.strictEqual(b.toString(), 'MP3DATA1MP3DATA2'); assert.ok(/TrustedClientToken=/.test(got.url) && /Sec-MS-GEC=[0-9A-F]{64}/.test(got.url) && /Sec-MS-GEC-Version=1-/.test(got.url)); assert.ok(/^chrome-extension:/.test(got.origin) && /Edg\//.test(got.ua));
-    const ss = got.msgs.find((m) => /Path:ssml/.test(m)); assert.ok(/pt-BR-FranciscaNeural/.test(ss) && /rate='\+10%'/.test(ss) && /Olá &amp; tudo &lt;bem&gt;/.test(ss)); assert.ok(got.msgs[0].includes('audio-24khz-48kbitrate-mono-mp3'));
+    const ss = got.msgs.find((m) => /Path:ssml/.test(m)); assert.ok(/fr-FR-DeniseNeural/.test(ss) && /rate='\+10%'/.test(ss) && /Olá &amp; tudo &lt;bem&gt;/.test(ss)); assert.ok(got.msgs[0].includes('audio-24khz-48kbitrate-mono-mp3'));
     got = null; assert.strictEqual((await ed.synth('Olá & tudo <bem>', { rate: 1.1 })).toString(), 'MP3DATA1MP3DATA2'); assert.strictEqual(got, null, 'cache: não conectou de novo');
     wss.close(); const dead = new EdgeTTS({ dir: tmp(), settings: st, wsImpl: WSS, host: '127.0.0.1:1', secure: false, timeout: 1500 }); await assert.rejects(() => dead.synth('x')); assert.ok(dead.down()); await assert.rejects(() => dead.synth('y'), /indisponível/);
   });
@@ -371,7 +371,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'zeus-t-'));
 
   // ---- v1.5: voz natural local (Piper) + pronúncia
   const { LocalPiper } = R('src/piper'); const { pronounce } = R('src/speech');
-  await t('fala: corrige a pronúncia de nomes e siglas antes de falar', () => { const p = pronounce('Abrindo YouTube e Google. Wi-Fi ok, 80% da RAM, 16 GB, 45°C'); for (const x of ['iutúbi', 'gúgol', 'uái-fái', '80 por cento', 'rãm', 'gigabytes', '45 graus']) assert.ok(p.includes(x), x + ' em ' + p); assert.strictEqual(pronounce('Olá, tudo bem?'), 'Olá, tudo bem?'); });
+  await t('fala: corrige a pronúncia de nomes e siglas antes de falar', () => { const p = pronounce('Abrindo YouTube e Google. Wi-Fi ok, 80% da RAM, 16 GB, 45°C'); for (const x of ['youtub', 'gougol', 'oui-fi', '80 pour cent', '16 gigaoctets', '45 degrés']) assert.ok(p.includes(x), x + ' em ' + p); assert.strictEqual(pronounce('Olá, tudo bem?'), 'Olá, tudo bem?'); });
   const fakePiper = (dir) => { fs.mkdirSync(dir, { recursive: true }); const f = path.join(dir, 'piper'); fs.writeFileSync(f, `#!/usr/bin/env node
 const a=process.argv;const g=(k)=>a[a.indexOf(k)+1];let t='';process.stdin.on('data',d=>t+=d);process.stdin.on('end',()=>{if(!require('fs').existsSync(g('--model'))||!require('fs').existsSync(g('--config'))||!g('--length_scale')){process.stderr.write('args');process.exit(2)}
 const n=2000;const b=Buffer.alloc(44+n);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(22050,24);b.writeUInt32LE(44100,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(n,40);b.write(t.trim().slice(0,30),44);require('fs').writeFileSync(g('--output_file'),b)});`); fs.chmodSync(f, 0o755); };
@@ -385,8 +385,8 @@ const n=2000;const b=Buffer.alloc(44+n);b.write('RIFF',0);b.writeUInt32LE(36+n,4
     const bodies = { '/zip': Buffer.alloc(3000, 1), '/json': Buffer.from('{}'), '/onnx': Buffer.alloc(7000, 2) }; let base; const hits = [];
     const sv = http.createServer((q, r) => { hits.push(q.url); const b = bodies[q.url]; if (!b) { r.statusCode = 404; return r.end(); } r.setHeader('content-length', b.length); r.end(b); }); await new Promise((r) => sv.listen(0, '127.0.0.1', r)); base = 'http://127.0.0.1:' + sv.address().port;
     const fx = (u, o) => fetch(/piper_windows_amd64\.zip$/.test(u) ? base + '/zip' : /\.onnx\.json$/.test(u) ? base + '/json' : /\.onnx$/.test(u) ? base + '/onnx' : u, o); assert.ok(/pt_BR-faber-medium/.test(require(path.join(__dirname, '..', 'src/piper')).VOICES ? 'pt_BR-faber-medium' : ''));
-    const st = new Settings({ dir: tmp() }); st.set({ voice: { piperVoice: 'cadu' } }); const pp = new LocalPiper({ dir: tmp(), settings: st, strictSize: false, fetchImpl: fx, extract: async (zip, dest) => fakePiper(path.join(dest, 'piper')) }); const pr = []; pp.on('progress', (p) => pr.push(p.pct));
-    const r = await pp.install(); assert.ok(r.ok, r.message); assert.ok(pp.status().ready && pp.status().voice === 'cadu'); assert.strictEqual(pr[pr.length - 1], 100); assert.deepStrictEqual(hits, ['/zip', '/json', '/onnx']); sv.close();
+    const st = new Settings({ dir: tmp() }); st.set({ voice: { piperVoice: 'tom' } }); const pp = new LocalPiper({ dir: tmp(), settings: st, strictSize: false, fetchImpl: fx, extract: async (zip, dest) => fakePiper(path.join(dest, 'piper')) }); const pr = []; pp.on('progress', (p) => pr.push(p.pct));
+    const r = await pp.install(); assert.ok(r.ok, r.message); assert.ok(pp.status().ready && pp.status().voice === 'tom'); assert.strictEqual(pr[pr.length - 1], 100); assert.deepStrictEqual(hits, ['/zip', '/json', '/onnx']); sv.close();
   });
   await t('configurações: painel vertical antigo migra para 16:9', () => { const d = tmp(); fs.writeFileSync(path.join(d, 'settings.json'), JSON.stringify({ ui: { compact: { w: 400, h: 680 } } })); const s5 = new Settings({ dir: d }); const c = s5.get().ui.compact; assert.ok(Math.abs(c.w / c.h - 16 / 9) < 0.02, JSON.stringify(c)); });
   sysmod.power = origPower; srv.close();
@@ -502,7 +502,7 @@ const n=2000;const b=Buffer.alloc(44+n);b.write('RIFF',0);b.writeUInt32LE(36+n,4
     const c = new CloudAI({ settings: sx, fetchImpl: fk });
     assert.ok(c.enabled('groq') && c.enabled('openrouter') && !c.enabled('xyz')); assert.strictEqual(c.model('groq'), 'openai/gpt-oss-20b'); assert.strictEqual(c.model('openrouter'), 'meu/modelo:free');
     assert.strictEqual(await c.ask('groq', 'oi', { system: 'sys', context: 'CTX' }), 'Resposta pronta.'); const k0 = calls[0]; assert.strictEqual(k0.u, 'https://api.groq.com/openai/v1/chat/completions'); assert.strictEqual(k0.o.headers.authorization, 'Bearer gsk_TESTE'); assert.strictEqual(k0.b.model, 'openai/gpt-oss-20b'); assert.ok(/CTX/.test(k0.b.messages[1].content) && k0.b.messages[0].role === 'system');
-    await c.ask('openrouter', 'oi'); assert.strictEqual(calls[1].u, 'https://openrouter.ai/api/v1/chat/completions'); assert.strictEqual(calls[1].b.model, 'meu/modelo:free'); assert.ok(calls[1].o.headers['X-Title'] === 'Zeus');
+    await c.ask('openrouter', 'oi'); assert.strictEqual(calls[1].u, 'https://openrouter.ai/api/v1/chat/completions'); assert.strictEqual(calls[1].b.model, 'meu/modelo:free'); assert.ok(calls[1].o.headers['X-Title'] === 'Assistant Lago');
     assert.deepStrictEqual(await c.models('groq'), ['a/b:free', 'c/d', 'openai/gpt-oss-20b']); assert.deepStrictEqual(await c.models('openrouter'), ['a/b:free']);
     assert.ok((await c.test('groq')).ok); mode = '401'; const bad = await c.test('groq'); assert.ok(!bad.ok && /recusou a chave/.test(bad.message));
     mode = '429'; await assert.rejects(c.ask('groq', 'oi'), (e) => e.status === 429 && /limite/.test(e.pt)); assert.ok(c.coolLeft('groq') >= 20000 && c.coolLeft('openrouter') === 0, 'só o Groq entra em espera');
@@ -576,13 +576,13 @@ const n=2000;const b=Buffer.alloc(44+n);b.write('RIFF',0);b.writeUInt32LE(36+n,4
     assert.deepStrictEqual(await la.status().then((x) => [x.installed, x.running, x.models.map((m) => m.name)]), [true, true, ['qwen2.5:3b']]); assert.ok((await la.remove('qwen2.5:3b')).ok); assert.strictEqual(s10.get().ollama.model, '');
     assert.ok(!(await la.setup('x'.repeat(2) + '').then((z) => z.ok === false && false)), 'ok'); 
   });
-  await t('repouso por voz: "Zeus, descansar" põe em repouso e só "Zeus, começar" volta', async () => {
-    const s11 = new Settings({ dir: tmp() }); s11.set({ voice: { listening: true } }); const ev = []; let sleeps = 0, wakes = 0; const handled = []; let said = 'Zeus descansar';
+  await t('repouso por voz: "Lago, repos" põe em repouso e só "Lago, commencer" volta', async () => {
+    const s11 = new Settings({ dir: tmp() }); s11.set({ voice: { listening: true } }); const ev = []; let sleeps = 0, wakes = 0; const handled = []; let said = 'Lago repos';
     const vs2 = new VoiceSession({ settings: s11, gemini: { hasKey: () => true, transcribe: async () => said, coolLeft: () => 0 }, brain: { handle: async (c) => { handled.push(c); return { ok: true, reply: 'feito' }; } }, emit: (c, p) => ev.push([c, p]), speak: async () => {}, setMode() {}, logger, onSleep: async () => { sleeps++; s11.set({ voice: { standby: true } }); }, onWake: async () => { wakes++; s11.set({ voice: { standby: false } }); } });
     await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.strictEqual(sleeps, 1); assert.strictEqual(handled.length, 0, 'a frase de parar não vai para o cérebro');
-    said = 'Zeus abre o youtube'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.strictEqual(handled.length, 0, 'em repouso ignora pedidos');
-    said = 'Zeus, o que você acha de pizza e de macarrão e de outras coisas que eu estava falando'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 5000 }); assert.strictEqual(handled.length, 0);
-    said = 'Zeus começar'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.strictEqual(wakes, 1); said = 'Zeus abre o youtube'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.deepStrictEqual(handled, ['abre o youtube']);
+    said = 'Lago abre o youtube'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.strictEqual(handled.length, 0, 'em repouso ignora pedidos');
+    said = 'Lago, o que você acha de pizza e de macarrão e de outras coisas que eu estava falando'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 5000 }); assert.strictEqual(handled.length, 0);
+    said = 'Lago commencer'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.strictEqual(wakes, 1); said = 'Lago abre o youtube'; await vs2.onUtterance({ wavB64: 'AA', durationMs: 1500 }); assert.deepStrictEqual(handled, ['abre o youtube']);
   });
   console.log(`\nunit: ${pass} ok, ${fail} falhas`); if (fail) { console.log(failures.join('\n')); process.exit(1); }
 })();

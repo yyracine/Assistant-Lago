@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — telas extras: backup rápido (Arquivos → Backup), atualizar programas sozinho (Manutenção) e celular pelo Wi-Fi (Manutenção → Celular+).
+// Assistant Lago 1.15 — telas extras: backup rápido (Arquivos → Backup), atualizar programas sozinho (Manutenção) e celular pelo Wi-Fi (Manutenção → Celular+).
 // As telas antigas (conv.js e tools.js) chamam K.exBackupCard, K.exAutoUpdCard e K.exPhoneCards na hora de montar.
 (function () {
   'use strict'; const K = window.__x; if (!K) return; const { h, toast } = K;
@@ -19,7 +19,7 @@
     }
     async function go(label, keys) {
       const src = keys.map((k) => info.sources[k]).filter(Boolean); if (!src.length) return st.say('Não achei essas pastas neste PC.', false); if (!dest.value) return st.say('Escolha onde guardar.', false);
-      const folder = join(dest.value, 'Backup Zeus', safe(info.pc)); const name = label + ' (Zeus)';
+      const folder = join(dest.value, 'Backup Assistant Lago', safe(info.pc)); const name = label + ' (Assistant Lago)';
       st.say('Criando o backup…'); const lst = await K.call('backup:list'); const old = (lst.jobs || []).find((j) => j.name === name);
       const sv = await K.call('backup:save', { job: { id: old && old.id, name, src, dest: folder, mode: 'incremental', keep: 0, schedule: { type: 'weekly', time: '22:00', days: [0] } } });
       if (!sv.ok) return st.say(sv.message, false); const id = sv.job.id; bar.set(0); const off = K.listen('bk' + id, (p) => bar.set(p)); st.say(`Copiando ${label.toLowerCase()} para ${folder}…`);
@@ -37,10 +37,10 @@
     const save = async (patch) => { const r = await K.call('ex:autoupd:set', patch); if (!r.ok) st.say(r.message, false); else { cfg = r.cfg; show(); } };
     const on = K.check('Atualizar tudo automaticamente toda semana', false, (v) => save({ on: v })); const idle = K.check('Só quando o PC estiver parado (sem uso há 3 minutos)', true, (v) => save({ idle: v }));
     day.addEventListener('change', () => save({ day: +day.value })); time.addEventListener('change', () => save({ time: time.value }));
-    function show() { on.input.checked = !!cfg.on; idle.input.checked = cfg.idle !== false; day.value = String(cfg.day | 0); if (cfg.time) time.value = cfg.time; last.textContent = cfg.last ? `Última vez: ${new Date(cfg.last).toLocaleString('pt-BR')}${cfg.result ? ' — ' + cfg.result.message : ''}` : 'Ainda não rodou.'; }
+    function show() { on.input.checked = !!cfg.on; idle.input.checked = cfg.idle !== false; day.value = String(cfg.day | 0); if (cfg.time) time.value = cfg.time; last.textContent = cfg.last ? `Última vez: ${new Date(cfg.last).toLocaleString('fr-FR')}${cfg.result ? ' — ' + cfg.result.message : ''}` : 'Ainda não rodou.'; }
     K.call('ex:autoupd:get').then((r) => { if (r.ok) { cfg = r.cfg; show(); if (r.running) st.say('Atualizando em segundo plano…'); } });
     K.on('ex:autoupd', (p) => { if (p && p.cfg) { cfg = p.cfg; show(); } st.say(p && p.running ? 'Atualizando em segundo plano…' : '', true); });
-    return K.card('🔁 Atualização automática', K.sub('O Zeus roda o winget sozinho no dia e hora escolhidos, sem pedir administrador, e avisa quando terminar. Se o PC estava desligado no horário, atualiza na próxima vez que ligar (até 7 dias depois).'), on, K.row(K.sub('Dia:'), day, K.sub('Hora:'), time), idle, K.row(K.btn('▶️ Rodar agora', async () => { if (!K.ask('Atualizar todos os programas agora? Pode levar vários minutos e continua em segundo plano.')) return; const r = await K.call('ex:autoupd:run'); st.say(r.message, r.ok); })), last, st);
+    return K.card('🔁 Atualização automática', K.sub('O Assistant Lago roda o winget sozinho no dia e hora escolhidos, sem pedir administrador, e avisa quando terminar. Se o PC estava desligado no horário, atualiza na próxima vez que ligar (até 7 dias depois).'), on, K.row(K.sub('Dia:'), day, K.sub('Hora:'), time), idle, K.row(K.btn('▶️ Rodar agora', async () => { if (!K.ask('Atualizar todos os programas agora? Pode levar vários minutos e continua em segundo plano.')) return; const r = await K.call('ex:autoupd:run'); st.say(r.message, r.ok); })), last, st);
   };
 
   // ---------- 3. celular pelo Wi-Fi

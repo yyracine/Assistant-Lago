@@ -24,6 +24,6 @@ async function setEnabled(entry, enabled, { psImpl = ps } = {}) {
   const name = String(entry.name).replace(/'/g, "''"); const first = enabled ? 2 : 3;
   const r = await psImpl(`$p='${a}'; if (-not (Test-Path $p)) { New-Item -Path $p -Force | Out-Null }; $b=New-Object byte[] 12; $b[0]=${first}; Set-ItemProperty -Path $p -Name '${name}' -Value $b -Type Binary -ErrorAction Stop; 'OK'`, { timeout: 15000 });
   if (/OK/.test(r.stdout)) return { ok: true, message: `${entry.name} ${enabled ? 'volta a iniciar' : 'não inicia mais'} com o Windows.` };
-  return { ok: false, message: entry.scope === 'machine' ? 'Este item é de todo o computador e precisa de administrador. Abra o Zeus como administrador para mudar.' : 'Não consegui mudar este item.', needsAdmin: entry.scope === 'machine' };
+  return { ok: false, message: entry.scope === 'machine' ? 'Este item é de todo o computador e precisa de administrador. Abra o Assistant Lago como administrador para mudar.' : 'Não consegui mudar este item.', needsAdmin: entry.scope === 'machine' };
 }
 module.exports = { list, setEnabled, idOf, PS_LIST };

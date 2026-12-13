@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.14 — catálogo de programas para instalar pelo winget (fonte oficial "winget" da Microsoft).
+// Assistant Lago 1.14 — catálogo de programas para instalar pelo winget (fonte oficial "winget" da Microsoft).
 // Formato: [id do winget, nome, categoria, descrição curta]. Tudo gratuito ou com versão gratuita; nada pirata.
 const cats = [
   ['nav', '🌐 Navegadores'], ['com', '💬 Conversa e reunião'], ['midia', '🎵 Música e vídeo'], ['cria', '🎨 Criação (foto, vídeo, áudio)'],
@@ -63,7 +63,7 @@ const raw = [
   ['Playnite.Playnite', 'Playnite', 'jogos', 'Junta todas as lojas num lugar só.'], ['Parsec.Parsec', 'Parsec', 'jogos', 'Jogue com amigos à distância.'], ['MoonlightGameStreamingProject.Moonlight', 'Moonlight', 'jogos', 'Jogue o PC em outra tela.'],
   ['Mojang.MinecraftLauncher', 'Minecraft Launcher', 'jogos', 'Inicializador oficial do Minecraft.'], ['HeroicGamesLauncher.HeroicGamesLauncher', 'Heroic Games', 'jogos', 'Epic e GOG num launcher aberto.'], ['Overwolf.CurseForge', 'CurseForge', 'jogos', 'Mods para jogos.'],
   // IA local
-  ['Ollama.Ollama', 'Ollama', 'ia', 'Roda IAs no seu PC (o Zeus usa).'], ['ElementLabs.LMStudio', 'LM Studio', 'ia', 'Baixa e conversa com IAs locais.'], ['nomic.gpt4all', 'GPT4All', 'ia', 'Chat de IA offline.'],
+  ['Ollama.Ollama', 'Ollama', 'ia', 'Roda IAs no seu PC (o Assistant Lago usa).'], ['ElementLabs.LMStudio', 'LM Studio', 'ia', 'Baixa e conversa com IAs locais.'], ['nomic.gpt4all', 'GPT4All', 'ia', 'Chat de IA offline.'],
   ['Jan.Jan', 'Jan', 'ia', 'Assistente de IA offline.'], 
   // estudo
   ['Anki.Anki', 'Anki', 'estudo', 'Flashcards para memorizar.'], ['GeoGebra.Classic', 'GeoGebra', 'estudo', 'Matemática e gráficos.'], ['Stellarium.Stellarium', 'Stellarium', 'estudo', 'Planetário no PC.'],

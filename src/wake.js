@@ -1,8 +1,10 @@
 'use strict';
-// Detecção do gatilho: "Oi Zeus", "Opa Zeus", "Fala Zeus", "Zeus, faça isso"...
+// Detecção do gatilho: "Oi Assistant Lago", "Opa Assistant Lago", "Fala Assistant Lago", "Assistant Lago, faça isso"...
 const { norm, lev } = require('./text');
 
-const PREFIX = new Set(['oi', 'oie', 'opa', 'fala', 'e', 'ai', 'ae', 'eae', 'ei', 'hey', 'ola', 'salve', 'ow', 'ou', 'alo', 'bom', 'boa', 'dia', 'tarde', 'noite', 'olha', 'psiu']);
+const PREFIX = new Set(['oi', 'oie', 'opa', 'fala', 'e', 'ai', 'ae', 'eae', 'ei', 'hey', 'ola', 'salve', 'ow', 'ou', 'alo', 'bom', 'boa', 'dia', 'tarde', 'noite', 'olha', 'psiu',
+  // français : « Salut Assistant Lago », « Hé Assistant Lago », « Coucou Assistant Lago », « Bonjour Assistant Lago », « Dis Assistant Lago »…
+  'salut', 'salu', 'coucou', 'bonjour', 'bonsoir', 'allo', 'he', 'eh', 'oh', 'yo', 'dis', 'dit', 'ecoute', 'viens', 're', 'ok']);
 
 function tokenize(text) {
   const out = []; const re = /[^\s,.;:!?¡¿"“”()\-…]+/g; let m;
@@ -11,7 +13,8 @@ function tokenize(text) {
 }
 const maxDist = (len) => (len <= 3 ? 0 : len <= 5 ? 1 : 2);
 // palavras comuns parecidas com nomes curtos ("seus", "meus"...) que não podem ativar sozinhas
-const COMMON = new Set(['seus', 'meus', 'teus', 'reus', 'ceus', 'deus', 'zeros', 'eu', 'que', 'com', 'como', 'tem', 'nao', 'sim']);
+const COMMON = new Set(['seus', 'meus', 'teus', 'reus', 'ceus', 'deus', 'zeros', 'eu', 'que', 'com', 'como', 'tem', 'nao', 'sim',
+  'ceux', 'ces', 'ses', 'ses', 'des', 'les', 'deux', 'veut', 'peut', 'seul', 'seule', 'ceux ci']);
 
 function createWake(name, aliases = []) {
   const names = [name, ...aliases].map((n) => norm(n).split(' ').filter(Boolean)).filter((a) => a.length);
@@ -40,7 +43,7 @@ function createWake(name, aliases = []) {
     },
   };
 }
-// chave fonética (pt-BR): Zeus ≈ Seus ≈ Zéus ≈ Zeuz ≈ Zeos; usada só quando o resto da frase é um comando que a gente entende
+// chave fonética (pt-BR): Assistant Lago ≈ Seus ≈ Zéus ≈ Zeuz ≈ Zeos; usada só quando o resto da frase é um comando que a gente entende
 const phon = (w) => String(w).replace(/h/g, '').replace(/ç|c(?=[ei])/g, 's').replace(/z/g, 's').replace(/ph/g, 'f').replace(/w/g, 'u').replace(/y/g, 'i').replace(/(.)\1+/g, '$1').replace(/([^aeiou])u$/, '$1u').replace(/eo/g, 'eu');
 function looseMatch(text, names, isCommand) {
   const toks = tokenize(String(text || '')).filter((t) => t.n); if (!toks.length || !isCommand) return { matched: false };

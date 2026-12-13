@@ -3,7 +3,7 @@
 const { ps, run, isWin } = require('./powershell');
 const { formatBytes } = require('./text');
 
-// Nunca suspender nem fechar: sistema, segurança, vídeo/áudio do Windows e o próprio Zeus.
+// Nunca suspender nem fechar: sistema, segurança, vídeo/áudio do Windows e o próprio Assistant Lago.
 const PROTECTED = new Set(['system', 'idle', 'registry', 'smss', 'csrss', 'wininit', 'winlogon', 'services', 'lsass', 'svchost', 'dwm', 'explorer', 'fontdrvhost', 'sihost', 'taskhostw', 'ctfmon', 'runtimebroker', 'searchhost', 'searchindexer', 'startmenuexperiencehost', 'shellexperiencehost', 'textinputhost', 'securityhealthservice', 'securityhealthsystray', 'msmpeng', 'nissrv', 'audiodg', 'conhost', 'wmiprvse', 'spoolsv', 'dllhost', 'taskmgr', 'electron', 'zeus', 'powershell', 'cmd', 'nvcontainer', 'nvdisplay.container', 'nvidia web helper', 'nvidia share', 'amdrsserv', 'radeonsoftware', 'igfxem', 'igfxhk', 'rtkauduservice64', 'rtkngui64', 'lockapp', 'applicationframehost', 'wudfhost', 'dasHost'.toLowerCase(), 'memory compression', 'secure system', 'vmmem', 'msedgewebview2']);
 const isProtected = (name) => PROTECTED.has(String(name || '').toLowerCase().replace(/\.exe$/, ''));
 

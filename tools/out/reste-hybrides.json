@@ -1,0 +1,57 @@
+[
+ {
+  "orig": "Internet",
+  "hybride": "Internet",
+  "where": "vue actuelle"
+ },
+ {
+  "orig": "🧠 Liberar RAM",
+  "hybride": "🧠 Libérer la RAM",
+  "where": "vue actuelle"
+ },
+ {
+  "orig": "Internet [title]",
+  "hybride": "Internet [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "orig": "📥 Pegar seleção do Explorer",
+  "hybride": "📥 Prendre la sélection de l’Explorateur",
+  "where": "inicio / arquivos"
+ },
+ {
+  "orig": "Notas ligadas entre si.",
+  "hybride": "Notes reliées entre elles.",
+  "where": "inicio / programas"
+ },
+ {
+  "orig": "Detalhes da placa de vídeo.",
+  "hybride": "Détails de la carte graphique.",
+  "where": "inicio / programas"
+ },
+ {
+  "orig": "Testa a velocidade da internet.",
+  "hybride": "Teste la vitesse d’Internet.",
+  "where": "inicio / programas"
+ },
+ {
+  "orig": "A maior loja de jogos de PC.",
+  "hybride": "La plus grande boutique de jeux PC.",
+  "where": "inicio / programas"
+ },
+ {
+  "orig": "Velocidade da internet",
+  "hybride": "Vitesse d’Internet",
+  "where": "onglet sistema"
+ },
+ {
+  "orig": "Liberar RAM",
+  "hybride": "Libérer la RAM",
+  "where": "onglet sistema"
+ },
+ {
+  "orig": "Bateria do controle abaixo de (%)",
+  "hybride": "Batterie de la manette en dessous de (%)",
+  "where": "onglet sistema"
+ }
+]

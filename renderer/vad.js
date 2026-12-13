@@ -5,7 +5,7 @@
   const SENS = { baixa: 0.014, media: 0.008, alta: 0.0045 };
 
   class Segmenter {
-    // fala curtinha (só o nome, "Zeus..."): espera um pouco mais (shortHangMs) para juntar com o resto do pedido
+    // fala curtinha (só o nome, "Assistant Lago..."): espera um pouco mais (shortHangMs) para juntar com o resto do pedido
     constructor(o = {}) {
       this.sr = o.sampleRate || 16000;
       this.frame = Math.round(this.sr * 0.02);

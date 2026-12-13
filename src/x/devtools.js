@@ -13,7 +13,7 @@ const TEXT_OPS = {
   limpar_formatacao: (t) => t.replace(/[\u200b\u200c\u200d\ufeff]/g, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, '-').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim(),
   tirar_linhas_vazias: (t) => t.split(/\r?\n/).filter((l) => l.trim()).join('\n'),
   tirar_duplicadas: (t) => { const s = new Set(); return t.split(/\r?\n/).filter((l) => { const k = l.trim().toLowerCase(); if (s.has(k)) return false; s.add(k); return true; }).join('\n'); },
-  ordenar_linhas: (t) => t.split(/\r?\n/).sort((a, b) => a.localeCompare(b, 'pt-BR')).join('\n'),
+  ordenar_linhas: (t) => t.split(/\r?\n/).sort((a, b) => a.localeCompare(b, 'fr-FR')).join('\n'),
   inverter_linhas: (t) => t.split(/\r?\n/).reverse().join('\n'),
   numerar_linhas: (t) => t.split(/\r?\n/).map((l, i) => `${i + 1}. ${l}`).join('\n'),
   slug: (t) => fold(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
@@ -82,9 +82,9 @@ function convertUnit(cat, v, from, to) {
 const hashes = (text) => Object.fromEntries(['md5', 'sha1', 'sha256', 'sha512'].map((a) => [a, crypto.createHash(a).update(String(text), 'utf8').digest('hex')]));
 const b64 = { enc: (t) => Buffer.from(String(t), 'utf8').toString('base64'), dec: (t) => Buffer.from(String(t).replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8') };
 function jsonTool(t, mode) { const o = JSON.parse(t); return mode === 'min' ? JSON.stringify(o) : JSON.stringify(o, null, 2); }
-function jwtDecode(t) { const p = String(t).trim().split('.'); if (p.length < 2) throw new Error('Isso não parece um JWT.'); const j = (x) => JSON.parse(b64.dec(x)); const out = { cabecalho: j(p[0]), dados: j(p[1]) }; if (out.dados.exp) out.expira_em = new Date(out.dados.exp * 1000).toLocaleString('pt-BR'); return out; }
+function jwtDecode(t) { const p = String(t).trim().split('.'); if (p.length < 2) throw new Error('Isso não parece um JWT.'); const j = (x) => JSON.parse(b64.dec(x)); const out = { cabecalho: j(p[0]), dados: j(p[1]) }; if (out.dados.exp) out.expira_em = new Date(out.dados.exp * 1000).toLocaleString('fr-FR'); return out; }
 function regexTest(pattern, flags, text) { const re = new RegExp(pattern, flags.includes('g') ? flags : flags + 'g'); const out = []; let m; let guard = 0; while ((m = re.exec(text)) && guard++ < 500) { out.push({ i: m.index, m: m[0], g: m.slice(1) }); if (m[0] === '') re.lastIndex++; } return out; }
-function timestamp(v) { v = String(v).trim(); if (/^\d{9,13}$/.test(v)) { const n = v.length > 10 ? +v : +v * 1000; const d = new Date(n); return { iso: d.toISOString(), local: d.toLocaleString('pt-BR'), unix: Math.floor(n / 1000) }; } const d = new Date(v); if (isNaN(d)) throw new Error('Data não reconhecida.'); return { iso: d.toISOString(), local: d.toLocaleString('pt-BR'), unix: Math.floor(d.getTime() / 1000) }; }
+function timestamp(v) { v = String(v).trim(); if (/^\d{9,13}$/.test(v)) { const n = v.length > 10 ? +v : +v * 1000; const d = new Date(n); return { iso: d.toISOString(), local: d.toLocaleString('fr-FR'), unix: Math.floor(n / 1000) }; } const d = new Date(v); if (isNaN(d)) throw new Error('Data não reconhecida.'); return { iso: d.toISOString(), local: d.toLocaleString('fr-FR'), unix: Math.floor(d.getTime() / 1000) }; }
 function colorConv(v) {
   v = String(v).trim(); let r, g, b; let m;
   if ((m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v))) { let h = m[1]; if (h.length === 3) h = [...h].map((x) => x + x).join(''); [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }

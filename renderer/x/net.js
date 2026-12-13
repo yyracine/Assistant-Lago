@@ -1,4 +1,4 @@
-// Zeus 1.14 — abas Internet (DNS mais rápido, escolher DNS, ping) e Programas (instalar pelo winget).
+// Assistant Lago 1.14 — abas Internet (DNS mais rápido, escolher DNS, ping) e Programas (instalar pelo winget).
 (function () {
   'use strict';
   const K = window.__x; if (!K) return; const { h, toast } = K;
@@ -60,7 +60,7 @@
         const r = await K.call('apps:install', { id: it.id, name: it.name }); running.delete(it.id); if (r.ok) inst.add(it.id.toLowerCase()); st.say(r.message, !!r.ok); toast(r.message, r.ok ? '' : 'erro'); const b = BTN.get(it.id); if (b) { b.classList.remove('xprog', 'xind'); b.style.removeProperty('--p'); } draw(); }
       const setCat = (c) => { cat = c; chips.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.c === c)); draw(); };
       q.addEventListener('input', draw);
-      pane.append(K.card('Instalar programas com 1 clique', K.sub('Catálogo com os programas mais usados, gratuitos ou com versão grátis. O Zeus instala pelo winget (o instalador oficial da Microsoft), sempre da fonte original, sem propaganda nem “baixaki”.'), K.row(q, K.btn('↻ Ver o que já tenho', async () => { st.say('Lendo programas instalados…'); const r = await K.call('apps:installed', { force: true }); if (r.ok) { inst = new Set(r.ids); st.say(''); draw(); } else st.say(r.message, false); }, { cls: 'ghost' })), chips, st), grid);
+      pane.append(K.card('Instalar programas com 1 clique', K.sub('Catálogo com os programas mais usados, gratuitos ou com versão grátis. O Assistant Lago instala pelo winget (o instalador oficial da Microsoft), sempre da fonte original, sem propaganda nem “baixaki”.'), K.row(q, K.btn('↻ Ver o que já tenho', async () => { st.say('Lendo programas instalados…'); const r = await K.call('apps:installed', { force: true }); if (r.ok) { inst = new Set(r.ids); st.say(''); draw(); } else st.say(r.message, false); }, { cls: 'ghost' })), chips, st), grid);
       (async () => { const r = await K.call('apps:catalog'); if (!r.ok) return st.say(r.message, false); items = r.items; cats = r.cats; chips.replaceChildren(...[{ id: 'todos', label: '⭐ Todos (' + items.length + ')' }, ...cats].map((c) => { const b = h('button', { class: 'ghost chip', text: c.label, onclick: () => setCat(c.id) }); b.dataset.c = c.id; return b; })); setCat('todos');
         st.say('Conferindo o que já está instalado…'); const i = await K.call('apps:installed', {}); if (i.ok) { inst = new Set(i.ids); st.say(''); draw(); } else st.say(i.message, false); })();
     } },

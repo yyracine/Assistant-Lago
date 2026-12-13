@@ -1,11 +1,12 @@
 'use strict';
-// Ajustes no texto antes de falar: nomes em inglês e siglas que as vozes em português leem errado.
+// Ajustements du texte avant la parole (version française) : les marques et sigles
+// anglophones sont réécrits pour que la voix française les prononce correctement.
 const MAP = [
-  [/\byou\s?tube\b/gi, 'iutúbi'], [/\bgoogle\b/gi, 'gúgol'], [/\bwi-?fi\b/gi, 'uái-fái'], [/\bwhats\s?app\b/gi, 'uótsapi'], [/\bspotify\b/gi, 'espotifái'], [/\bshopee\b/gi, 'chopí'],
-  [/\btik\s?tok\b/gi, 'tique toque'], [/\bface\s?book\b/gi, 'feicebuque'], [/\binstagram\b/gi, 'instagrã'], [/\bwindows\b/gi, 'uíndous'], [/\bgemini\b/gi, 'gêmini'], [/\bchrome\b/gi, 'crôme'],
-  [/\bonline\b/gi, 'onláin'], [/\bmouse\b/gi, 'mauze'], [/\bplayer\b/gi, 'plêier'], [/\bprint\b/gi, 'print'], [/\bbluetooth\b/gi, 'blutuf'], [/\biphone\b/gi, 'aifone'], [/\bandroid\b/gi, 'andróide'],
-  [/\bcpu\b/gi, 'cê pê u'], [/\bgpu\b/gi, 'gê pê u'], [/\bssd\b/gi, 'ésse ésse dê'], [/\bpc\b/gi, 'pê cê'], [/\bram\b/gi, 'rãm'], [/\busb\b/gi, 'u ésse bê'], [/\bdns\b/gi, 'dê ene ésse'], [/\bip\b/gi, 'i pê'],
-  [/\bGB\b/g, 'gigabytes'], [/\bMB\b/g, 'megabytes'], [/\bKB\b/g, 'kilobytes'], [/\bGHz\b/gi, 'giga-hertz'], [/(\d)\s?°\s?C\b/g, '$1 graus'], [/(\d)\s?%/g, '$1 por cento'], [/&/g, ' e '],
+  [/\byou\s?tube\b/gi, 'youtub'], [/\bgoogle\b/gi, 'gougol'], [/\bwi-?fi\b/gi, 'oui-fi'], [/\bwhats\s?app\b/gi, 'ouatsap'], [/\bspotify\b/gi, 'spotifaille'], [/\bshopee\b/gi, 'chopi'],
+  [/\btik\s?tok\b/gi, 'tik tok'], [/\bface\s?book\b/gi, 'fessebouc'], [/\binstagram\b/gi, 'instagrram'], [/\bwindows\b/gi, 'ouindauze'], [/\bgemini\b/gi, 'jémini'], [/\bchrome\b/gi, 'krôme'],
+  [/\bonline\b/gi, 'on-laïne'], [/\bmouse\b/gi, 'mawss'], [/\bplayer\b/gi, 'pléyœur'], [/\bbluetooth\b/gi, 'bloutouss'], [/\biphone\b/gi, 'aï-fone'], [/\bandroid\b/gi, 'androïd'],
+  [/\bcpu\b/gi, 'cé pé u'], [/\bgpu\b/gi, 'gé pé u'], [/\bssd\b/gi, 'esse esse dé'], [/\bpc\b/gi, 'pé cé'], [/\bram\b/gi, 'ram'], [/\busb\b/gi, 'u esse bé'], [/\bdns\b/gi, 'dé enne esse'], [/\bip\b/gi, 'i pé'],
+  [/\bGB\b/g, 'gigaoctets'], [/\bMB\b/g, 'mégaoctets'], [/\bKB\b/g, 'kilooctets'], [/\bGHz\b/gi, 'gigahertz'], [/(\d)\s?°\s?C\b/g, '$1 degrés'], [/(\d)\s?%/g, '$1 pour cent'], [/&/g, ' et '],
 ];
 function pronounce(text) { let s = String(text || ''); for (const [re, to] of MAP) s = s.replace(re, to); return s.replace(/\s+/g, ' ').trim(); }
 module.exports = { pronounce };

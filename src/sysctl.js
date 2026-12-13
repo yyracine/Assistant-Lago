@@ -24,8 +24,8 @@ async function power(acao, minutos = 0) {
   if (!isWin) return NO_WIN;
   const sec = Math.max(0, Math.round(minutos * 60));
   switch (acao) {
-    case 'desligar': await run('shutdown.exe', ['/s', '/t', String(sec), '/c', 'Zeus: desligando o computador']); return { ok: true, message: sec ? `Ok, o computador desliga em ${minutos} minuto${minutos === 1 ? '' : 's'}. Diga "cancelar desligamento" se mudar de ideia.` : 'Desligando o computador em 5 segundos.' , data: {} };
-    case 'reiniciar': await run('shutdown.exe', ['/r', '/t', String(sec), '/c', 'Zeus: reiniciando']); return { ok: true, message: sec ? `Reiniciando em ${minutos} minuto${minutos === 1 ? '' : 's'}.` : 'Reiniciando o computador.' };
+    case 'desligar': await run('shutdown.exe', ['/s', '/t', String(sec), '/c', 'Assistant Lago: desligando o computador']); return { ok: true, message: sec ? `Ok, o computador desliga em ${minutos} minuto${minutos === 1 ? '' : 's'}. Diga "cancelar desligamento" se mudar de ideia.` : 'Desligando o computador em 5 segundos.' , data: {} };
+    case 'reiniciar': await run('shutdown.exe', ['/r', '/t', String(sec), '/c', 'Assistant Lago: reiniciando']); return { ok: true, message: sec ? `Reiniciando em ${minutos} minuto${minutos === 1 ? '' : 's'}.` : 'Reiniciando o computador.' };
     case 'cancelar': { const r = await run('shutdown.exe', ['/a']); return r.code === 0 ? { ok: true, message: 'Desligamento cancelado.' } : { ok: true, message: 'Não havia nenhum desligamento agendado.' }; }
     case 'hibernar': await run('shutdown.exe', ['/h']); return { ok: true, message: 'Hibernando.' };
     case 'suspender': await run('rundll32.exe', ['powrprof.dll,SetSuspendState', '0,1,0']); return { ok: true, message: 'Suspendendo o computador.' };

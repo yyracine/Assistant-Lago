@@ -1,4 +1,4 @@
-// Painel flutuante de hardware: CPU, GPU, RAM e rede, em neon. Atualizado pelo Zeus a cada ~2 s.
+// Painel flutuante de hardware: CPU, GPU, RAM e rede, em neon. Atualizado pelo Assistant Lago a cada ~2 s.
 (function () {
   'use strict';
   const api = window.api; const $ = (s) => document.querySelector(s); const w = $('#w');

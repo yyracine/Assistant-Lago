@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.15 — Modo fácil: tela simples, detector de golpe, acessibilidade, guias do Windows, explicar documento, rotinas de 1 clique.
+// Assistant Lago 1.15 — Modo fácil: tela simples, detector de golpe, acessibilidade, guias do Windows, explicar documento, rotinas de 1 clique.
 (function () {
   'use strict'; const K = window.__x; if (!K) return; const { h, toast, api } = K;
   let ST = { contatos: [], letraGrande: false, altoContraste: false, lerCopia: false };
@@ -131,7 +131,7 @@
         h('ol', { class: 'fz-ul' }, ...x.steps.map((s) => h('li', { text: (s.say ? nomes.say(s) : nomes.tool(s)) }))),
         K.row(K.btn(x.adicionada ? '🔄 Atualizar' : '➕ Adicionar', async () => { const a = await K.call('facil:rotina', { id: x.id }); msg.say(a.message, !!a.ok); carregaR(); }), x.adicionada ? K.btn('▶ Testar agora', async () => { await api.invoke('tools:run', { name: 'rotina', args: { nome: x.name } }); }) : null, x.adicionada ? K.chip('já adicionada', 'ok') : null))));
     };
-    pane.append(K.card('Rotinas de 1 clique', K.sub('Clique em Adicionar e depois é só falar a frase para o Zeus fazer tudo de uma vez. Elas ficam também em Ajustes > Comandos personalizados.'), msg), lista); carregaR();
+    pane.append(K.card('Rotinas de 1 clique', K.sub('Clique em Adicionar e depois é só falar a frase para o Assistant Lago fazer tudo de uma vez. Elas ficam também em Ajustes > Comandos personalizados.'), msg), lista); carregaR();
   }
 
   K.tab({ id: 'facil', icon: '🤝', label: 'Modo fácil', subs: [

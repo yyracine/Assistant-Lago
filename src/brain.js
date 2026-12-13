@@ -1,15 +1,16 @@
 'use strict';
 const { norm } = require('./text');
 const { parseIntent } = require('./intents');
+const { frToPt } = require('./i18n/fr-cmds'); // version française : commandes FR -> mots PT du moteur local
 const { declarations } = require('./tools');
 const { engineOrder } = require('./aiorder'); const { Gemini, friendly } = require('./gemini');
 
-const YES = /^(sim|pode|pode sim|confirma|confirmo|confirmado|isso|isso mesmo|manda ver|claro|com certeza|positivo|ok|beleza|uhum|aham|vai|faz isso|fecha|pode ser|quero|desliga|reinicia|vamos)$/;
-const NO = /^(nao|nao quero|cancela|cancelar|deixa|deixa quieto|esquece|melhor nao|negativo|nem pensar|para|pare|desiste|deixa pra la)$/;
+const YES = /^(sim|pode|pode sim|confirma|confirmo|confirmado|isso|isso mesmo|manda ver|claro|com certeza|positivo|ok|beleza|uhum|aham|vai|faz isso|fecha|pode ser|quero|desliga|reinicia|vamos|oui|oui vas y|vas y|d accord|confirme|je confirme|c est ca|exactement|bien sur|evidemment|ok pour moi|fais le|d accord pour|go)$/;
+const NO = /^(nao|nao quero|cancela|cancelar|deixa|deixa quieto|esquece|melhor nao|negativo|nem pensar|para|pare|desiste|deixa pra la|non|non merci|annule|annuler|laisse|laisse tomber|oublie|pas maintenant|surtout pas|jamais|arrete)$/;
 
 const REFINE = new Set(['youtube', 'spotify', 'abrir_site', 'abrir_app']); // 'pesquisar' (navegador) vai com as suas palavras exatas, sem a IA reescrever
 const okUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /\./.test(x.hostname) && !/^(?:localhost|\d+\.\d+\.\d+\.\d+)$/.test(x.hostname); } catch { return false; } };
-// Converte a decisão do Gemini em uma ação do Zeus (ou null = manter a interpretação local).
+// Converte a decisão do Gemini em uma ação do Assistant Lago (ou null = manter a interpretação local).
 function mapRefine(r, it) {
   if (!r || !r.acao || r.acao === 'manter') return null; const q = String(r.consulta || '').trim().slice(0, 200);
   switch (r.acao) {
@@ -30,7 +31,7 @@ class Brain {
   }
   system() {
     const n = this.settings.get().name; const now = new Date();
-    return `Você é ${n}, um assistente de voz que roda no computador Windows do usuário (estilo Alexa, mas com controle do PC). Responda SEMPRE em português do Brasil, em tom simpático e direto, com frases curtas (é lido em voz alta): no máximo 3 frases, sem markdown, sem listas, sem emojis, sem URLs. REGRA DE OURO: tudo acontece aqui dentro do assistente. Músicas e vídeos tocam no player do Zeus (ferramenta youtube); perguntas, explicações e assuntos você responde falando (use pesquisar_inteligente para fatos atuais) — NUNCA abra o navegador, o Google ou o YouTube externo, a menos que o usuário peça explicitamente \"no navegador\", \"no Google\" ou \"abre o site\". Quando o usuário pedir uma ação no computador, use as ferramentas disponíveis em vez de explicar como fazer. Para perguntas sobre fatos atuais, use pesquisar_inteligente. Para contar histórias ou conversar, responda normalmente (pode ser mais longo). Agora são ${now.toLocaleString('pt-BR')}.`;
+    return `Tu es ${n}, un assistant vocal qui tourne sur l'ordinateur Windows de l'utilisateur (style Alexa, mais avec le contrôle du PC). Réponds TOUJOURS en français, sur un ton sympathique et direct, avec des phrases courtes (le texte est lu à voix haute) : 3 phrases maximum, sans markdown, sans listes, sans emojis, sans URL. RÈGLE D'OR : tout se passe ici, dans l'assistant. Les musiques et vidéos se jouent dans le lecteur de ${n} (outil youtube) ; aux questions, explications et sujets tu réponds en parlant (utilise pesquisar_inteligente pour les faits d'actualité) — n'ouvre JAMAIS le navigateur, Google ou YouTube externe, sauf si l'utilisateur demande explicitement \"dans le navigateur\", \"sur Google\" ou \"ouvre le site\". Quand l'utilisateur demande une action sur l'ordinateur, utilise les outils disponibles au lieu d'expliquer comment faire. Pour les questions d'actualité, utilise pesquisar_inteligente. Pour raconter des histoires ou discuter, réponds normalement (tu peux être plus long). Les noms des outils et de leurs paramètres sont en portugais : c'est normal, ce sont les identifiants internes. Il est actuellement ${now.toLocaleString('fr-FR')}.`;
   }
   async exec(name, args = {}, { confirmed = false } = {}) {
     const t = this.tools[name]; if (!t) return { ok: false, message: `Não conheço a ação "${name}".` };
@@ -85,7 +86,7 @@ class Brain {
       this.pending = null; this.emit('confirm', null);
     }
     const c = this.customMatch(text); if (c) return this._done(await this.runSteps(c));
-    const it = parseIntent(text);
+    const it = parseIntent(frToPt(text)) || parseIntent(text);
     if (it && this.tools[it.tool]) {
       let use = it; // Gemini só entra para acertar a busca exata (nomes de músicas, canais, sites...); a transcrição é local
       if (REFINE.has(it.tool) && this.settings.get().gemini.refine === true) {

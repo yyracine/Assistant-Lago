@@ -42,34 +42,34 @@ const APP_NAMES = { 'com.whatsapp': 'WhatsApp', 'com.whatsapp.w4b': 'WhatsApp Bu
 const escText = (t) => String(t).replace(/[^\x20-\x7e]/g, '').replace(/ /g, '%s').replace(/([\\'"&|;<>()$`!*?{}\[\]~#^])/g, '\\$1');
 
 // ---------- resumo da manhã
-function composeMorning({ name = 'Zeus', now = new Date(), weather, tasks, agendaToday = [], reminders = [], quotes = [], news = [] }) {
+function composeMorning({ name = 'Assistant Lago', now = new Date(), weather, tasks, agendaToday = [], reminders = [], quotes = [], news = [] }) {
   const h = now.getHours(); const sal = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; const parts = []; const items = [];
-  const dia = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); parts.push(`${sal}! Hoje é ${dia}.`);
+  const dia = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); parts.push(`${sal}! Hoje é ${dia}.`);
   if (weather) { parts.push(weather); items.push({ k: 'clima', t: weather }); }
   if (agendaToday.length) { const s = 'Na agenda: ' + agendaToday.slice(0, 4).map((e) => (e.time ? e.time + ' ' : '') + e.title).join('; ') + '.'; parts.push(s); items.push({ k: 'agenda', t: s }); }
   if (reminders.length) { const s = 'Lembretes de hoje: ' + reminders.slice(0, 4).map((r) => r.text || r.title || r).join('; ') + '.'; parts.push(s); items.push({ k: 'lembretes', t: s }); }
   if (tasks) { parts.push(tasks); items.push({ k: 'tarefas', t: tasks }); }
-  if (quotes.length) { const s = quotes.slice(0, 2).map((q) => `${q.name} a ${q.bid.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} reais`).join(', ') + '.'; parts.push(s); items.push({ k: 'cotacoes', t: s }); }
+  if (quotes.length) { const s = quotes.slice(0, 2).map((q) => `${q.name} a ${q.bid.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} reais`).join(', ') + '.'; parts.push(s); items.push({ k: 'cotacoes', t: s }); }
   if (news.length) { const s = 'Manchete: ' + news[0].title; parts.push(s); items.push({ k: 'noticias', t: s }); }
   return { text: parts.join(' '), items };
 }
 
 // ---------- prompts de texto com IA
 const TXT_MODES = {
-  corrigir: (t) => `Corrija ortografia, gramática e pontuação do texto abaixo, mantendo o sentido, o tom e a formatação. Responda SOMENTE com o texto corrigido.\n\n${t}`,
-  formal: (t) => `Reescreva em tom formal e profissional, em português do Brasil, sem mudar o sentido. Responda SOMENTE com o texto.\n\n${t}`,
-  informal: (t) => `Reescreva em tom leve, natural e simpático, em português do Brasil. Responda SOMENTE com o texto.\n\n${t}`,
-  curto: (t) => `Reescreva de forma mais curta e direta, mantendo as informações importantes. Responda SOMENTE com o texto.\n\n${t}`,
-  resumir: (t) => `Resuma em português do Brasil, em até 5 tópicos curtos, só com o que está no texto (não invente nada).\n\n${t}`,
-  traduzir_en: (t) => `Traduza para inglês natural. Responda SOMENTE com a tradução.\n\n${t}`,
-  traduzir_pt: (t) => `Traduza para português do Brasil natural. Responda SOMENTE com a tradução.\n\n${t}`,
-  traduzir_es: (t) => `Traduza para espanhol natural. Responda SOMENTE com a tradução.\n\n${t}`,
-  titulos: (t) => `Crie 8 opções de título para um vídeo de tecnologia no YouTube (pt-BR) sobre o tema abaixo. Títulos curtos (até 60 caracteres), com gancho e palavra-chave no começo, sem clickbait enganoso. Uma por linha, numeradas.\n\nTema: ${t}`,
-  roteiro: (t) => `Escreva um roteiro de vídeo para YouTube (pt-BR, tom amigável de quem ensina tecnologia) sobre: ${t}\nEstrutura: GANCHO (primeiros 10 s), INTRO curta, 4 a 6 BLOCOS com o que mostrar na tela e o que falar, CTA final (curtir, se inscrever, link na descrição). Seja direto, sem enrolação.`,
-  descricao: (t) => `Escreva a descrição de um vídeo do YouTube (pt-BR) sobre: ${t}\nInclua: 2 linhas de resumo com palavras-chave, CAPÍTULOS de exemplo (00:00 …), um espaço para LINKS DE AFILIADO ("🛒 Produtos citados: [coloque os links]"), aviso de que alguns links são de afiliado, e 10 hashtags.`,
-  tags: (t) => `Liste 20 tags de YouTube (pt-BR e algumas em inglês) para o vídeo sobre: ${t}. Uma linha só, separadas por vírgula, sem hashtags.`,
-  explicar: (t) => `Explique de forma simples, em português do Brasil, como se fosse para um iniciante:\n\n${t}`,
-  receita: (t) => `Dê uma receita prática de: ${t}. Formato: INGREDIENTES (lista com quantidades) e MODO DE PREPARO (passos curtos numerados), tempo total e rendimento. Em português do Brasil.`,
+  corrigir: (t) => `Corrige l'orthographe, la grammaire et la ponctuation du texte ci-dessous, en gardant le sens, le ton et la mise en forme. Réponds UNIQUEMENT avec le texte corrigé.\n\n${t}`,
+  formal: (t) => `Réécris sur un ton formel et professionnel, en français, sans changer le sens. Réponds UNIQUEMENT avec le texte.\n\n${t}`,
+  informal: (t) => `Réécris sur un ton léger, naturel et sympathique, en français. Réponds UNIQUEMENT avec le texte.\n\n${t}`,
+  curto: (t) => `Réécris de façon plus courte et directe, en gardant les informations importantes. Réponds UNIQUEMENT avec le texte.\n\n${t}`,
+  resumir: (t) => `Résume en français, en 5 points courts maximum, uniquement avec ce qui est dans le texte (n'invente rien).\n\n${t}`,
+  traduzir_en: (t) => `Traduis en anglais naturel. Réponds UNIQUEMENT avec la traduction.\n\n${t}`,
+  traduzir_pt: (t) => `Traduis en français naturel. Réponds UNIQUEMENT avec la traduction.\n\n${t}`,
+  traduzir_es: (t) => `Traduis en espagnol naturel. Réponds UNIQUEMENT avec la traduction.\n\n${t}`,
+  titulos: (t) => `Crée 8 propositions de titre pour une vidéo tech sur YouTube (en français) sur le thème ci-dessous. Titres courts (60 caractères max), avec une accroche et un mot-clé au début, sans putaclic trompeur. Un par ligne, numérotés.\n\nThème : ${t}`,
+  roteiro: (t) => `Écris un script de vidéo YouTube (en français, ton amical de quelqu'un qui enseigne la tech) sur : ${t}\nStructure : ACCROCHE (10 premières s), INTRO courte, 4 à 6 BLOCS avec ce qu'il faut montrer à l'écran et ce qu'il faut dire, CTA final (like, abonnement, lien en description). Sois direct, sans blabla.`,
+  descricao: (t) => `Écris la description d'une vidéo YouTube (en français) sur : ${t}\nInclus : 2 lignes de résumé avec mots-clés, des CHAPITRES d'exemple (00:00 …), un espace pour les LIENS D'AFFILIATION ("🛒 Produits cités : [mettez les liens]"), une mention indiquant que certains liens sont affiliés, et 10 hashtags.`,
+  tags: (t) => `Liste 20 tags YouTube (en français et quelques-uns en anglais) pour la vidéo sur : ${t}. Une seule ligne, séparés par des virgules, sans hashtags.`,
+  explicar: (t) => `Explique simplement, en français, comme pour un débutant :\n\n${t}`,
+  receita: (t) => `Donne une recette pratique de : ${t}. Format : INGRÉDIENTS (liste avec quantités) et PRÉPARATION (étapes courtes numérotées), temps total et nombre de portions. En français.`,
 };
 const buildTextPrompt = (mode, text) => { const f = TXT_MODES[mode]; if (!f) throw new Error('Modo de texto desconhecido.'); const t = String(text || '').trim(); if (!t) throw new Error('Não há texto para processar.'); return f(t.slice(0, 12000)); };
 const cleanAi = (s) => String(s || '').replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();

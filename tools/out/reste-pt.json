@@ -1,0 +1,4078 @@
+[
+ {
+  "s": "Assistant Lago",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "aguardando",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🔇 Mic",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Início",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Otimizar",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sistema",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Celular",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Rotinas",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🌤️",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Info",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ajustes",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ferramentas",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Arquivos",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Produtivo",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Dia a dia",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Texto",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🛡️",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Segurança",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Manutenção",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Internet",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Programas",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Modo fácil",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Família",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Personalizar",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Diga",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "“Oi",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "e peça o que quiser",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🎤 Ouvindo… fale “Oi",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Olá! Eu sou o",
+  "where": "vue actuelle"
+ },
+ {
+  "s": ". Posso limpar o Windows, liberar RAM, abrir sites e programas, criar lembretes, controlar o PC e muito mais. Fale ou digite um comando.",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🧹 Limpar Windows",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🧠 Liberar RAM",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "📸 Print",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "📊 Status",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🌤 Resumo do dia",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🔒 Privacidade",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Todo dia",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Segundas",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Domingos",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sábados",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Dias úteis",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Automático (IA grátis; se faltar, IA local ou Wikipédia)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sem IA: só Wikipédia (e Google se não houver artigo)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sempre abrir a pesquisa no navegador",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Automático: OmniRoute → Groq → OpenRouter → IA local",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Groq primeiro",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "OpenRouter primeiro",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "OmniRoute primeiro",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "IA local primeiro (mais privado)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Só IA local (funciona sem internet)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ficar em repouso (só ouve \"Assistant Lago, começar\" e gasta quase nada)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Desligar o microfone (só volta pelo atalho ou bandeja)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Padrão do sistema",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Neural online (estilo Alexa) — grátis, a mais natural ✔",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Neural local (Piper) — offline, sem limite",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Windows — robótica, instantânea",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Denise — féminine, claire (la plus naturelle)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Éloïse — féminine, jeune et expressive",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Henri — masculine, affirmée",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Vivienne — féminine, élégante (multilingue)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Rémy — masculine, naturelle (multilingue)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ava — féminine, douce (multilingue)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Emma — féminine, chaleureuse (multilingue)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Andrew — masculine, naturelle (multilingue)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Siwis — naturelle (recommandée)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Tom — posée",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "UPMC — claire",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Gilles — légère et rapide",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "MLS — neutre",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Kore — firme",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Zephyr — brilhante",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Leda — jovem",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Aoede — leve",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sulafat — calorosa",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Achird — amigável",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Callirrhoe — tranquila",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Vindemiatrix — gentil",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Autonoe — clara",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Despina — suave",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Gacrux — madura",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Puck — animada",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Charon — informativa",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Fenrir — empolgada",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Orus — firme",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Algieba — suave",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Schedar — uniforme",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Umbriel — descontraída",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Algenib — rouca",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Automática (a mais natural)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Desligado",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Fraco",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Médio (recomendado)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Forte (ambiente muito barulhento)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Baixa (ambiente barulhento)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Média",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Alta (voz baixa)",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Patrocinado · ajuda a manter o Assistant Lago grátis",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "✕ Fechar anúncio",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "v1.16.1",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ir para uma aba… ou pergunte ao Assistant Lago (Enter) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Cole aqui a chave (gsk_…) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Microfone desligado: uso manual. Clique para ligar a voz. [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Parar de falar [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Fixar o painel aberto (ou dois cliques no ícone do Assistant Lago) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ferramentas laterais (Ctrl+J) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Janela completa (clique duplo no topo) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Recolher [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Arquivos [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Produtivo [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Dia a dia [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Texto [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Segurança [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Manutenção [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Internet [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Programas [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Modo fácil [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Família [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Personalizar [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Anotações, lembretes, área de transferência e ferramentas (Ctrl+J) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Digite um comando… (ex.: abre o youtube) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Falar agora (sem dizer o nome) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Enviar [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "192.168.0.20:5555 [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "123456 [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Nova anotação… [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "modo live [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "modo live, vamos fazer live [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "abrir_site {\"url\":\"https://studio.youtube.com\"}\nabrir_app {\"nome\":\"obs\"}\ndizer Tudo pronto para a live! [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "filmora [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "C:\\Program Files\\...\\Filmora.exe [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Sua cidade (ex.: São Paulo) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Atualizar [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Assistant Lago [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "zé, zeuzinho [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Ciano [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Verde [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Roxo [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Laranja [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Rosa [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Vermelho [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Amarelo [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Azul [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Porto Alegre [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Cole a chave da API do Gemini [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Cole a chave do Groq (começa com gsk_…) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Modelo [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Cole a chave do OpenRouter (começa com sk-or-…) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "http://127.0.0.1:20128/v1 [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Chave (opcional) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Combo ou modelo (clique em Listar) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Padrão do Windows (unidade C:) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Outro modelo do Ollama (ex.: mistral:7b) [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "descansar [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "começar [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Baixa a voz escolhida acima (e o programa, se faltar) [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "https://calendar.google.com/calendar/ical/.../basic.ics [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "http://homeassistant.local:8123 [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Cole o token [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Documentos\\Assistant Lago\\Recebidos [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Documentos\\Assistant Lago\\Compartilhado [placeholder]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Tirar os anúncios [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "Anúncio [title]",
+  "where": "vue actuelle"
+ },
+ {
+  "s": "🔄 Converter",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "🔎 Buscar",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "🧹 Duplicados e espaço",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "🗂️ Organizar",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "💾 Backup",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "🔐 Cofre e privacidade",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Converter arquivos",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "📂 Escolher arquivos",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Imagem:",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "PNG",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "JPG",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "WebP",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "PDF→imagem:",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Qualidade normal",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Alta",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Muito alta",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Página:",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Carta",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Tamanho da imagem",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "PDF→Word:",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Texto editável",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Fiel ao layout (páginas como imagem)",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Atalhos rápidos",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Botão direito em qualquer arquivo → Enviar para → Assistant Lago. Ou selecione no Explorer e aperte Ctrl+Alt+Shift+P. Também dá para arrastar arquivos para cá.",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "⚡ Instalar atalhos “Enviar para”",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Remover atalhos",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "📥 Pegar seleção do Explorer",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Pasta de saída (vazio = ao lado do arquivo) [placeholder]",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "Aparece no menu do botão direito: Enviar para → Assistant Lago - Converter para PDF… [title]",
+  "where": "inicio / arquivos"
+ },
+ {
+  "s": "✅ Tarefas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🍅 Foco",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🌱 Hábitos e metas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "📅 Agenda",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "💧 Bem-estar",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "⏱️ Timers",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "📋 Checklists",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🌅 Resumo da manhã",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Tarefas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🔴 Alta",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🟡 Média",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "⚪ Baixa",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "avisar",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Você está em dia: nenhuma tarefa em aberto.",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Abertas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Hoje e atrasadas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Feitas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Todas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Limpar feitas",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Nada por aqui. 🎉",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "Nova tarefa… (Enter adiciona) [placeholder]",
+  "where": "inicio / prod"
+ },
+ {
+  "s": "🛒 Compras",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "🍳 Receitas",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "💰 Gastos",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "💱 Cotações e preços",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "🧮 Calculadora",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "▦ QR Code",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "Lista de compras",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "Por voz: “Assistant Lago, adiciona leite e pão na lista de compras”.",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "compras",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "📋 Copiar",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "Limpar",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "Lista vazia.",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "Adicionar item (ex.: arroz, leite e 2 ovos) [placeholder]",
+  "where": "inicio / dia"
+ },
+ {
+  "s": "✨ Escrever com IA",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "📰 Resumir",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🎬 Roteiro e títulos",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "⚡ Expansor",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🎙️ Ditado",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🔤 Ferramentas",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "💬 Legendas",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Corretor, reescritor e tradutor",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Selecione um texto em qualquer programa e use Ctrl+Alt+Shift+F (corrigir) ou Ctrl+Alt+Shift+T (traduzir): eu troco o texto no lugar.",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "✍️ Corrigir",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "👔 Formal",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "😊 Informal",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "✂️ Mais curto",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "📝 Resumir",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🇺🇸 → Inglês",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🇧🇷 → Português",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🇪🇸 → Espanhol",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "💡 Explicar simples",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "⬆️ Usar resultado como entrada",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: Apache 2.0 [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: Licença Llama (uso comercial permitido na maioria dos casos) [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: MIT [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: Qwen Research (veja a licença) [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: Licença Llama [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Licença: Gemma (veja a licença) [title]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "Cole ou digite o texto aqui… [placeholder]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "O resultado aparece aqui [placeholder]",
+  "where": "inicio / texto"
+ },
+ {
+  "s": "🔑 Senhas",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🕵️ Vazamentos",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🧐 Programas suspeitos",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🌐 Quem usa a internet",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🙈 Privacidade",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Gerador de senhas fortes",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "tamanho",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "símbolos",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🎲 Gerar",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Criar cofre de senhas",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Tudo fica cifrado (AES-256) neste PC. A senha-mestra não tem recuperação: se esquecer, perde os dados.",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🔐 Criar cofre",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Senha gerada [placeholder]",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Crie uma senha-mestra [placeholder]",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "Repita a senha-mestra [placeholder]",
+  "where": "inicio / seguranca"
+ },
+ {
+  "s": "🩺 Saúde do PC",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "🔋 Energia",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "⬆️ Atualizar programas",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "🛠️ Reparo e limpeza",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "📶 Rede",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "📊 Relatório",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "📱 Celular+",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "Saúde do PC",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "Discos (SMART), bateria, espaço e tempo ligado.",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "🩺 Verificar",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "Alertas inteligentes",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "Avisar quando o disco estiver quase cheio",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "Avisar quando um programa usar muita CPU (mais leve desligado)",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "A memória alta por mais de 2 minutos também gera um aviso.",
+  "where": "inicio / manut"
+ },
+ {
+  "s": "⚡ DNS mais rápido",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "📶 Ping e estabilidade",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "DNS: o “catálogo de endereços” da internet",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "Um DNS mais rápido faz os sites e jogos começarem a carregar antes, e alguns ainda bloqueiam golpes, anúncios ou conteúdo adulto. O teste mede cada um daqui da sua casa e mostra o melhor.",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "⚡ Testar todos os DNS",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "↩️ Voltar ao automático",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "🧹 Limpar cache de DNS",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "Usar outro DNS",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "Aplicar",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "DNS principal (ex.: 1.1.1.1) [placeholder]",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "Secundário (opcional) [placeholder]",
+  "where": "inicio / internet"
+ },
+ {
+  "s": "📦 Instalar programas",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🔎 Buscar qualquer programa",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Instalar programas com 1 clique",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Catálogo com os programas mais usados, gratuitos ou com versão grátis. O Assistant Lago instala pelo winget (o instalador oficial da Microsoft), sempre da fonte original, sem propaganda nem “baixaki”.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "↻ Ver o que já tenho",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "⭐ Todos (156)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🌐 Navegadores",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "💬 Conversa e reunião",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🎵 Música e vídeo",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🎨 Criação (foto, vídeo, áudio)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "📄 Escritório e PDF",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🧰 Utilitários",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🌡️ Hardware e diagnóstico",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🛡️ Segurança e senhas",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "📡 Internet, nuvem e acesso remoto",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🎮 Jogos",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🤖 IA no seu PC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "📚 Estudo",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "💻 Programação",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "⚙️ Componentes do Windows",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Google Chrome",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Google.Chrome",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "O navegador mais usado.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "⬇ Instalar",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Firefox",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mozilla.Firefox",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Navegador aberto e focado em privacidade.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Brave",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Brave.Brave",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bloqueia anúncios sozinho.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Opera",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Opera.Opera",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Com VPN grátis embutida.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Opera GX",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Opera.OperaGX",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Navegador para gamers.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Vivaldi",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Vivaldi.Vivaldi",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Muito personalizável.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Tor Browser",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TorProject.TorBrowser",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Navegação anônima.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LibreWolf",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LibreWolf.LibreWolf",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Firefox com mais privacidade.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Thunderbird",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mozilla.Thunderbird",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Programa de e-mail grátis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Telegram",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Telegram.TelegramDesktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mensagens no PC.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Discord",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Discord.Discord",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Voz e chat para grupos e jogos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Zoom",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Zoom.Zoom",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Reuniões em vídeo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft Teams",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.Teams",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Reuniões e chat de trabalho.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Slack",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "SlackTechnologies.Slack",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Chat de equipes.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Signal",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OpenWhisperSystems.Signal",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mensagens com criptografia.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TeamSpeak",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TeamSpeakSystems.TeamSpeakClient",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Voz para jogos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Element",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Element.Element",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Chat aberto (Matrix).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "VLC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "VideoLAN.VLC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Toca qualquer vídeo ou música.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "✔ Instalado",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Spotify",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Spotify.Spotify",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Música por streaming.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PotPlayer",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Daum.PotPlayer",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Player de vídeo leve e completo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MPC-HC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "clsid2.mpc-hc",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Player clássico e levinho.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "K-Lite Codec Pack",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CodecGuide.K-LiteCodecPack.Standard",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Codecs para abrir todo tipo de vídeo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "foobar2000",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PeterPawlowski.foobar2000",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Player de música leve.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "iTunes",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Apple.iTunes",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Música e iPhone.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Plex",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Plex.Plex",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Sua biblioteca de filmes em qualquer tela.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Stremio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Stremio.Stremio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Central de filmes e séries (use fontes legais).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "HandBrake",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "HandBrake.HandBrake",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Converte e comprime vídeos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "FFmpeg",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Gyan.FFmpeg",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ferramenta de conversão de mídia (linha de comando).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MusicBrainz Picard",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MusicBrainz.Picard",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Arruma nome e capa das músicas.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OBS Studio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OBSProject.OBSStudio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Grava a tela e faz lives.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Audacity",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Audacity.Audacity",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Edita áudio.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GIMP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GIMP.GIMP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de imagens.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Krita",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "KDE.Krita",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Pintura digital.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Inkscape",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Inkscape.Inkscape",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Desenho vetorial.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Blender",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "BlenderFoundation.Blender",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "3D, animação e edição.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Paint.NET",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "dotPDN.PaintDotNet",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de fotos simples.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Kdenlive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "KDE.Kdenlive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de vídeo grátis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Shotcut",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Meltytech.Shotcut",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de vídeo leve.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ShareX",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ShareX.ShareX",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Print, gravação de tela e GIF.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Greenshot",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Greenshot.Greenshot",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Print com setas e marcações.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ScreenToGif",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "NickeManarin.ScreenToGif",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Grava a tela em GIF.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "darktable",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "darktable.darktable",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Revelação de fotos RAW.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Figma",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Figma.Figma",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Design de telas e artes.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Canva",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Canva.Canva",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Artes prontas e fáceis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CapCut",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ByteDance.CapCut",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de vídeo para redes sociais.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "XnView MP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "XnSoft.XnViewMP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Visualizador e conversor de imagens.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "IrfanView",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "IrfanSkiljan.IrfanView",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Visualizador de imagens rapidíssimo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LibreOffice",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TheDocumentFoundation.LibreOffice",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Pacote de escritório grátis (Word, Excel…).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ONLYOFFICE",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ONLYOFFICE.DesktopEditors",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Escritório compatível com Office.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WPS Office",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Kingsoft.WPSOffice",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Escritório leve.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Adobe Acrobat Reader",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Adobe.Acrobat.Reader.64-bit",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Leitor de PDF.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "SumatraPDF",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "SumatraPDF.SumatraPDF",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Leitor de PDF levíssimo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Foxit PDF Reader",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Foxit.FoxitReader",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PDFsam Basic",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PDFsam.PDFsam",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Junta e divide PDFs.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notion",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notion.Notion",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notas e organização.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Obsidian",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Obsidian.Obsidian",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notas ligadas entre si.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Evernote",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Evernote.Evernote",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notas na nuvem.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Joplin",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Joplin.Joplin",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notas abertas e sincronizadas.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Zotero",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "DigitalScholar.Zotero",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Organiza referências de trabalhos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "7-Zip",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "7zip.7zip",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Abre e cria .zip, .rar, .7z.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WinRAR",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "RARLab.WinRAR",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Compactador clássico.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notepad++",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Notepad++.Notepad++",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bloco de notas turbinado.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Everything",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "voidtools.Everything",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Acha qualquer arquivo na hora.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PowerToys",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.PowerToys",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ferramentas extras da Microsoft para o Windows.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WizTree",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AntibodySoftware.WizTree",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mostra o que ocupa o disco.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WinDirStat",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WinDirStat.WinDirStat",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mapa do espaço em disco.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Rufus",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Rufus.Rufus",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cria pendrive de instalação.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ventoy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ventoy.Ventoy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Pendrive com vários sistemas.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "balenaEtcher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Balena.Etcher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Grava imagens em pendrive/cartão.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "qBittorrent",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "qBittorrent.qBittorrent",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cliente de torrent sem anúncios (use para conteúdo legal).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bulk Crap Uninstaller",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Klocman.BulkCrapUninstaller",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Desinstala vários programas de uma vez.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "BleachBit",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "BleachBit.BleachBit",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Limpeza de arquivos inúteis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Flow Launcher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Flow-Launcher.Flow-Launcher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Barra de busca rápida.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AutoHotkey",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AutoHotkey.AutoHotkey",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Atalhos e automações de teclado.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Windows Terminal",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.WindowsTerminal",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Terminal moderno.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ditto",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ditto.Ditto",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Histórico da área de transferência.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "QuickLook",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "QL-Win.QuickLook",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Espia arquivos com a barra de espaço.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Files",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "FilesCommunity.Files",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Explorador de arquivos moderno.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TeraCopy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CodeSector.TeraCopy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cópia de arquivos mais rápida e segura.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Recuva",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Piriform.Recuva",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Recupera arquivos apagados.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "EarTrumpet",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "File-New-Project.EarTrumpet",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Volume por programa na bandeja.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Nilesoft Shell",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Nilesoft.Shell",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Menu do botão direito turbinado.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🌡️",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CPU-Z",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CPUID.CPU-Z",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Detalhes do processador e memória.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GPU-Z",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TechPowerUp.GPU-Z",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Detalhes da placa de vídeo.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "HWMonitor",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CPUID.HWMonitor",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Temperaturas e voltagens.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "HWiNFO",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "REALiX.HWiNFO",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Tudo sobre o hardware e sensores.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CrystalDiskInfo",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CrystalDewWorld.CrystalDiskInfo",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Saúde do SSD/HD.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CrystalDiskMark",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CrystalDewWorld.CrystalDiskMark",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Velocidade do disco.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Speccy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Piriform.Speccy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Resumo do hardware.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MSI Afterburner",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Guru3D.Afterburner",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Monitor de FPS e ajuste da placa.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Libre Hardware Monitor",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LibreHardwareMonitor.LibreHardwareMonitor",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Sensores do PC.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Logitech G HUB",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Logitech.GHUB",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mouse, teclado e headset Logitech.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Corsair iCUE",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Corsair.iCUE.5",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Periféricos Corsair.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OpenRGB",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OpenRGB.OpenRGB",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Controla o RGB de várias marcas.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "NVIDIA GeForce NOW",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Nvidia.GeForceNow",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogue na nuvem, até em PC fraco.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bitwarden",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bitwarden.Bitwarden",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Gerenciador de senhas grátis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "KeePassXC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "KeePassXCTeam.KeePassXC",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cofre de senhas offline.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Malwarebytes",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Malwarebytes.Malwarebytes",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Remove vírus e adware.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Proton VPN",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Proton.ProtonVPN",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "VPN com plano grátis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cloudflare WARP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Cloudflare.Warp",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Conexão mais segura (1.1.1.1).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Proton Pass",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Proton.ProtonPass",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Senhas e e-mails disfarçados.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "VeraCrypt",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "IDRIX.VeraCrypt",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Criptografa pastas e discos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Gpg4win",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GnuPG.Gpg4win",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Criptografia de e-mails e arquivos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Portmaster",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Safing.Portmaster",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Firewall que mostra quem usa a internet.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AnyDesk",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AnyDesk.AnyDesk",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Acesso remoto.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TeamViewer",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "TeamViewer.TeamViewer",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Acesso remoto e suporte.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Google Drive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Google.GoogleDrive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Arquivos na nuvem do Google.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Dropbox",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Dropbox.Dropbox",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Arquivos na nuvem.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MEGA",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mega.MEGASync",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Nuvem com 20 GB grátis.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OneDrive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.OneDrive",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Nuvem da Microsoft.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Tailscale",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Tailscale.Tailscale",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Liga seus aparelhos como se estivessem na mesma rede.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LocalSend",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LocalSend.LocalSend",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Manda arquivos para o celular pelo Wi-Fi.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WinSCP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WinSCP.WinSCP",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Arquivos por SFTP.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PuTTY",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PuTTY.PuTTY",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Acesso SSH.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Syncthing",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Syncthing.Syncthing",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Sincroniza pastas entre PCs sem nuvem.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Speedtest by Ookla",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ookla.Speedtest.Desktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Testa a velocidade da internet.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "JDownloader",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "AppWork.JDownloader",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Gerenciador de downloads.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Steam",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Valve.Steam",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "A maior loja de jogos de PC.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Epic Games",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "EpicGames.EpicGamesLauncher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Loja com jogos grátis toda semana.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "EA app",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ElectronicArts.EADesktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogos da EA.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ubisoft Connect",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ubisoft.Connect",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogos da Ubisoft.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GOG Galaxy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GOG.Galaxy",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogos sem DRM e biblioteca unificada.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Battle.net",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Blizzard.BattleNet",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogos da Blizzard.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Playnite",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Playnite.Playnite",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Junta todas as lojas num lugar só.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Parsec",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Parsec.Parsec",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogue com amigos à distância.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Moonlight",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MoonlightGameStreamingProject.Moonlight",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jogue o PC em outra tela.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Minecraft Launcher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mojang.MinecraftLauncher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Inicializador oficial do Minecraft.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Heroic Games",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "HeroicGamesLauncher.HeroicGamesLauncher",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Epic e GOG num launcher aberto.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "CurseForge",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Overwolf.CurseForge",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Mods para jogos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ollama",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Ollama.Ollama",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Roda IAs no seu PC (o Assistant Lago usa).",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "LM Studio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "ElementLabs.LMStudio",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Baixa e conversa com IAs locais.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GPT4All",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "nomic.gpt4all",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Chat de IA offline.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jan",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Jan.Jan",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Assistente de IA offline.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Anki",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Anki.Anki",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Flashcards para memorizar.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GeoGebra",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GeoGebra.Classic",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Matemática e gráficos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Stellarium",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Stellarium.Stellarium",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Planetário no PC.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Calibre",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "calibre.calibre",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Biblioteca de e-books.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "MuseScore",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Musescore.Musescore",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Escrever partituras.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Visual Studio Code",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.VisualStudioCode",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Editor de código.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Git",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Git.Git",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Controle de versão.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GitHub Desktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "GitHub.GitHubDesktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Git com botões.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Node.js LTS",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "OpenJS.NodeJS.LTS",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "JavaScript fora do navegador.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Python 3.12",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Python.Python.3.12",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Linguagem Python.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Docker Desktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Docker.DockerDesktop",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Containers.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "PyCharm Community",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "JetBrains.PyCharm.Community",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "IDE de Python.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Postman",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Postman.Postman",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Testa APIs.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "DBeaver",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "DBeaver.DBeaver.Community",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Banco de dados.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Visual C++ 2015-2022 (64 bits)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.VCRedist.2015+.x64",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Muitos jogos e programas precisam.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Visual C++ 2015-2022 (32 bits)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.VCRedist.2015+.x86",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Para programas 32 bits.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "DirectX (runtime)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.DirectX",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Bibliotecas de jogos antigos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": ".NET Desktop Runtime 8",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.DotNet.DesktopRuntime.8",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Muitos programas precisam.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": ".NET Desktop Runtime 6",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.DotNet.DesktopRuntime.6",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Para programas mais antigos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Java 21 (Temurin)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "EclipseAdoptium.Temurin.21.JRE",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Para programas e jogos em Java.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Java (Oracle JRE 8)",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Oracle.JavaRuntimeEnvironment",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Java clássico.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "XNA Framework",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.XNARedist",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Para jogos indie antigos.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "WebView2",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Microsoft.EdgeWebView2Runtime",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Componente que vários apps usam.",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "Filtrar o catálogo… [placeholder]",
+  "where": "inicio / programas"
+ },
+ {
+  "s": "🧓 Tela simples",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "🚨 É golpe?",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "♿ Acessibilidade",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "📘 Como fazer no Windows",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "📄 Explicar documento",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "⚡ Rotinas de 1 clique",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "O que você quer fazer?",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Abrir WhatsApp",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Abrir YouTube",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Ver o tempo",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Aumentar a letra",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Falar com alguém no WhatsApp",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Nenhum contato ainda. Cadastre embaixo.",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "O botão abre a conversa no WhatsApp (link oficial wa.me).",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Cadastrar contato favorito",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "➕ Adicionar",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Nome (ex.: Maria) [placeholder]",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "Número com DDD (ex.: 11 91234-5678) [placeholder]",
+  "where": "inicio / facil"
+ },
+ {
+  "s": "💊 Remédios",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "👨‍👩‍👧 Controle dos pais",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "🌍 Tradutor",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "💊 Remédios de hoje",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Nenhum remédio programado para hoje.",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "➕ Cadastrar remédio",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "➕ Adicionar horário",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Nenhum horário ainda. Escolha a hora e clique em \"Adicionar horário\".",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Dias da semana em que toma:",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Dom",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Seg",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Ter",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Qua",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Qui",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Sex",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Sáb",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "💾 Salvar remédio",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "📋 Meus remédios",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Você ainda não cadastrou remédios.",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "📲 Aviso para um familiar (grátis, pelo ntfy)",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Se você não confirmar o remédio, o Assistant Lago repete o aviso uma vez e depois manda uma mensagem para o celular de um familiar.",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Esperar",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "minutos antes de repetir/avisar",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Avisar um familiar se eu não confirmar",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "🎲 Gerar tópico",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "💾 Salvar",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "🔔 Testar aviso ao familiar",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Como o familiar recebe, em 3 passos:",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "1) No celular dele, instale o app grátis \"ntfy\" (Play Store ou App Store).",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "2) Abra o app, toque em + e assine o mesmo tópico que está escrito acima (copie exatamente).",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "3) Clique em \"Testar aviso ao familiar\": a mensagem deve aparecer no celular dele. Quem souber o tópico lê as mensagens, então use o tópico aleatório e não conte a estranhos.",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "🕘 Histórico (últimos 60 dias)",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "O histórico aparece aqui depois que você confirmar as doses.",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Nome do remédio (ex.: Losartana) [placeholder]",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Dose (ex.: 1 comprimido, 50 mg) [placeholder]",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Observação (ex.: depois do almoço) [placeholder]",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Seu nome (aparece no aviso) [placeholder]",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "Tópico do ntfy (ex.: zeus-familia-a1b2c3d4) [placeholder]",
+  "where": "inicio / familia"
+ },
+ {
+  "s": "🐙 Ícone",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "🎨 Aparência",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "⌨️ Atalhos",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "🤖 Macros e modos",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "🌎 Idioma",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "Idioma da interface",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "Traduz os menus e botões principais. As respostas do Assistant Lago seguem em português; as de IA podem ser pedidas em outro idioma.",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "Português (Brasil)",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "English",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "Español",
+  "where": "inicio / pers"
+ },
+ {
+  "s": "🧹 Limpeza",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🚀 Boost e foco",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🔌 Inicialização",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🗑️ Desinstalar",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🧩 Drivers",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Limpezas seguras (só esvaziam caches e temporários). Podem ser repetidas sempre.",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Analisando…",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🔍 Analisar",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🧹 Limpar selecionados",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Memória RAM",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🧠 Liberar RAM agora",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Limpeza agendada",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Agendar limpeza",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "🎬 Caches de editores de vídeo, imagem e fatiadores 3D",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "O Assistant Lago acha sozinho os caches de DaVinci, Premiere, Filmora, CapCut, Photoshop, Blender, Cura, PrusaSlicer, Bambu Studio e outros — só pastas de cache/temporários/logs. Nunca toca em projetos, mídia, bibliotecas nem backups, e pula o programa se ele estiver aberto. Marque os itens acima e clique em “Limpar selecionados”.",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Pastas de cache que você mesmo escolheu:",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Nenhuma.",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "＋ Adicionar pasta de cache…",
+  "where": "onglet otimizar"
+ },
+ {
+  "s": "Para áudio/vídeo falta o FFmpeg (grátis).",
+  "where": "otimizar / arquivos"
+ },
+ {
+  "s": "⬇️ Instalar FFmpeg (winget)",
+  "where": "otimizar / arquivos"
+ },
+ {
+  "s": "Apontar ffmpeg.exe",
+  "where": "otimizar / arquivos"
+ },
+ {
+  "s": "Agora: Wi-Fi → 192.168.1.254",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Cloudflare",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "1.1.1.1 · 1.0.0.1",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Rápido e focado em privacidade.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Usar",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Google",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "8.8.8.8 · 8.8.4.4",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Muito estável no mundo todo.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Quad9",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "9.9.9.9 · 149.112.112.112",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Bloqueia sites de golpe e vírus.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "OpenDNS (Cisco)",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "208.67.222.222 · 208.67.220.220",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Clássico e confiável.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "AdGuard",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "94.140.14.14 · 94.140.15.15",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Bloqueia anúncios e rastreadores em todos os programas.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Control D",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "76.76.2.0 · 76.76.10.0",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Sem filtro, rápido.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Cloudflare Família",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "1.1.1.3 · 1.0.0.3",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Bloqueia vírus e conteúdo adulto (bom para crianças).",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "AdGuard Família",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "94.140.14.15 · 94.140.15.16",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Anúncios + conteúdo adulto bloqueados, busca segura.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "CleanBrowsing Família",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "185.228.168.168 · 185.228.169.168",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Filtro familiar.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Level3 / Lumen",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "4.2.2.1 · 4.2.2.2",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "Backbone grande, às vezes o mais rápido no Brasil.",
+  "where": "otimizar / internet"
+ },
+ {
+  "s": "CPU",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "86%",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Memória",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "65%",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "10.4 GB / 15.9 GB",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Disco livre",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "31.9 GB",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "de 118.1 GB",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Ligado há",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "16.8 h",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Velocidade da internet",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "⚡ Testar agora",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Download",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Mb/s",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Upload",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Ping",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Modo gamer",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Ativar agora",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Ativar sozinho ao abrir um jogo",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Programas de jogos (um por linha, ex.: cod.exe)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Fechar ao ativar (um por linha, ex.: onedrive.exe)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Liberar RAM",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Plano de energia alto desempenho",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Baterias",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Clique em atualizar.",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "↻ Atualizar baterias",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Alertas",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Avisar por voz",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "CPU acima de (%)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "RAM acima de (%)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "GPU acima de (°C)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Disco livre abaixo de (GB)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Bateria do controle abaixo de (%)",
+  "where": "onglet sistema"
+ },
+ {
+  "s": "Android — espelhar e conectar",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Verificando…",
+  "where": "onglet celular"
+ },
+ {
+  "s": "⬇ Instalar ferramentas (scrcpy/adb)",
+  "where": "onglet celular"
+ },
+ {
+  "s": "🖥 Espelhar tela",
+  "where": "onglet celular"
+ },
+ {
+  "s": "⏹ Parar",
+  "where": "onglet celular"
+ },
+ {
+  "s": "📶 Cabo → sem fio",
+  "where": "onglet celular"
+ },
+ {
+  "s": "▦ Parear por QR Code",
+  "where": "onglet celular"
+ },
+ {
+  "s": "⬆ Enviar arquivo",
+  "where": "onglet celular"
+ },
+ {
+  "s": "⬇ Copiar fotos da câmera",
+  "where": "onglet celular"
+ },
+ {
+  "s": "IP:porta (conectar)",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Código de pareamento",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Conectar",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Parear com código",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Desconectar tudo",
+  "where": "onglet celular"
+ },
+ {
+  "s": "iPhone",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Espelhamento sem fio via AirPlay (precisa de um receptor, ex.: UxPlay, configurado em Ajustes). Fotos e vídeos: use a transferência por Wi‑Fi abaixo. A bateria do iPhone só aparece por USB com libimobiledevice.",
+  "where": "onglet celular"
+ },
+ {
+  "s": "📺 Abrir receptor AirPlay",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Transferência de arquivos por Wi‑Fi (iPhone e Android)",
+  "where": "onglet celular"
+ },
+ {
+  "s": "Ligue, escaneie o QR com a câmera do celular e envie fotos/vídeos ao PC (ou baixe arquivos do PC).",
+  "where": "onglet celular"
+ },
+ {
+  "s": "▶ Ligar",
+  "where": "onglet celular"
+ },
+ {
+  "s": "⏹ Desligar",
+  "where": "onglet celular"
+ },
+ {
+  "s": "📂 Abrir pasta recebida",
+  "where": "onglet celular"
+ },
+ {
+  "s": "🎛️ Perfis de ambiente",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Um clique prepara o PC para um cenário (ou diga “modo gravação”). Edite os passos como quiser.",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "🎬 Modo Gravação",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Fechar programa → Fechar programa → PC Boost → Modo Foco (minutos) → Volume (0-100) → Abrir programa → Falar",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "▶ Ativar",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "🛠️ Modo Manutenção",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Abrir pasta/arquivo → Abrir pasta/arquivo → Abrir pasta/arquivo → Falar",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "🎮 Modo Jogo",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Modo gamer → Plano de energia → Modo Foco (minutos) → Falar",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "↩️ Voltar ao normal",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Desligar Modo Foco → Modo gamer → Plano de energia → Volume (0-100) → Falar",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "＋ Novo perfil",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Restaurar os de fábrica",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Lembretes, timers e alarmes",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Nada agendado.",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Diga: “me lembra de tomar água em 10 minutos”, “timer de 5 minutos”, “alarme às 7 e meia”.",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Anotações",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Comandos e rotinas personalizados",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Nenhum comando personalizado ainda.",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Nome",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Frases que ativam (separe por vírgula)",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Passos (um por linha). Exemplos:",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Salvar comando",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Atalhos de programas",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Cadastre programas para abrir por voz (“abre o filmora”).",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Nome falado",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Caminho do .exe",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Adicionar programa",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Editar [title]",
+  "where": "onglet rotinas"
+ },
+ {
+  "s": "Feche o programa e analise de novo [title]",
+  "where": "rotinas / familia"
+ },
+ {
+  "s": "🌤️ Clima",
+  "where": "onglet info"
+ },
+ {
+  "s": "📰 Notícias",
+  "where": "onglet info"
+ },
+ {
+  "s": "💱 Cotações",
+  "where": "onglet info"
+ },
+ {
+  "s": "Buscar",
+  "where": "onglet info"
+ },
+ {
+  "s": "Digite sua cidade acima para ver o clima.",
+  "where": "onglet info"
+ },
+ {
+  "s": "Próximas horas",
+  "where": "onglet info"
+ },
+ {
+  "s": "Semana",
+  "where": "onglet info"
+ },
+ {
+  "s": "Geral",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "IAs e chaves",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Voz e áudio",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Integrações",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Histórico",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "↻ Atualizar",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Limpar histórico",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Abrir pasta de dados",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:50:21",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "[app] Assistant Lago 1.16.1 iniciado",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:47:41",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:47:32",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "[erro] painel caiu (crashed): recarregando",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:43:06",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:42:14",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "[erro] edge voz: A voz online recusou a conexão (403).",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:42:13",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "[aviso] O processador está em 98% de uso.",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:39:42",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:35:55",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "14:35:20",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "Assistant Lago 1.16.1 iniciado [title]",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "painel caiu (crashed): recarregando [title]",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "edge voz: A voz online recusou a conexão (403). [title]",
+  "where": "onglet ajustes"
+ },
+ {
+  "s": "O processador está em 98% de uso. [title]",
+  "where": "onglet ajustes"
+ }
+]

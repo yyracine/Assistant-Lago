@@ -1,5 +1,5 @@
 'use strict';
-// Zeus 1.14 — abas novas: Internet (testar e escolher DNS, ping) e Programas (instalar pelo winget).
+// Assistant Lago 1.14 — abas novas: Internet (testar e escolher DNS, ping) e Programas (instalar pelo winget).
 const dns = require('dns').promises;
 const P = require('../powershell');
 const CATALOG = require('./catalogo');

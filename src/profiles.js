@@ -12,7 +12,7 @@ const DEFAULTS = [
   { id: 'jogo', name: 'Modo Jogo', icon: '🎮', warn: '', steps: [{ t: 'gamer', v: true }, { t: 'power', v: 'alto' }, { t: 'focus', v: 180 }, { t: 'say', v: 'Modo jogo ligado.' }] },
   { id: 'normal', name: 'Voltar ao normal', icon: '↩️', warn: '', steps: [{ t: 'unfocus' }, { t: 'gamer', v: false }, { t: 'power', v: 'equilibrado' }, { t: 'volume', v: 40 }, { t: 'say', v: 'Tudo de volta ao normal.' }] },
 ];
-const TYPES = { app: 'Abrir programa', site: 'Abrir site', open: 'Abrir pasta/arquivo', close: 'Fechar programa', boost: 'PC Boost', focus: 'Modo Foco (minutos)', unfocus: 'Desligar Modo Foco', gamer: 'Modo gamer', volume: 'Volume (0-100)', power: 'Plano de energia', say: 'Falar', wait: 'Esperar (segundos)', tool: 'Ferramenta do Zeus' };
+const TYPES = { app: 'Abrir programa', site: 'Abrir site', open: 'Abrir pasta/arquivo', close: 'Fechar programa', boost: 'PC Boost', focus: 'Modo Foco (minutos)', unfocus: 'Desligar Modo Foco', gamer: 'Modo gamer', volume: 'Volume (0-100)', power: 'Plano de energia', say: 'Falar', wait: 'Esperar (segundos)', tool: 'Ferramenta do Assistant Lago' };
 function cleanProfile(p) {
   const steps = (Array.isArray(p.steps) ? p.steps : []).filter((s) => s && TYPES[s.t]).slice(0, 40).map((s) => ({ t: s.t, ...(s.v !== undefined ? { v: s.v } : {}), ...(s.a ? { a: s.a } : {}) }));
   return { id: String(p.id || Date.now().toString(36)).replace(/[^\w-]/g, '').slice(0, 30), name: String(p.name || 'Perfil').trim().slice(0, 40) || 'Perfil', icon: String(p.icon || '⚙️').slice(0, 4), warn: String(p.warn || '').slice(0, 300), steps };

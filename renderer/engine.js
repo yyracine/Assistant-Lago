@@ -89,9 +89,9 @@
       currentAudio.delete(a); URL.revokeObjectURL(url);
     } finally { pause(false); api.send('voice:playEnd', { id }); }
   }
-  // melhor voz em português instalada no Windows: a escolhida; senão as "naturais/online" e depois as femininas conhecidas
-  function ptVoices() { return speechSynthesis.getVoices().filter((x) => /^pt/i.test(x.lang)); }
-  function pickVoice() { const l = ptVoices(); return l.find((x) => cfg.winVoice && x.name === cfg.winVoice) || l.find((x) => /natural|online/i.test(x.name) && /pt[-_]BR/i.test(x.lang)) || l.find((x) => /francisca|thalita|maria|antonio/i.test(x.name) && /pt[-_]BR/i.test(x.lang)) || l.find((x) => /pt[-_]BR/i.test(x.lang)) || l[0]; }
+  // meilleure voix française installée sous Windows : celle choisie ; sinon les « naturelles/en ligne » puis les connues
+  function ptVoices() { return speechSynthesis.getVoices().filter((x) => /^fr/i.test(x.lang)); }
+  function pickVoice() { const l = ptVoices(); return l.find((x) => cfg.winVoice && x.name === cfg.winVoice) || l.find((x) => /natural|online/i.test(x.name) && /fr[-_]FR/i.test(x.lang)) || l.find((x) => /denise|eloise|henri|vivienne|hortense|julie|paul/i.test(x.name) && /fr[-_]FR/i.test(x.lang)) || l.find((x) => /fr[-_]FR/i.test(x.lang)) || l[0]; }
   const sendVoices = () => { try { api.send('voice:winVoices', ptVoices().map((x) => ({ name: x.name, lang: x.lang }))); } catch {} };
   try { speechSynthesis.onvoiceschanged = sendVoices; sendVoices(); } catch {}
   function speakLocal(id, text) {
@@ -99,7 +99,7 @@
     const done = () => { if (fin) return; fin = true; clearTimeout(guard); pause(false); api.send('voice:playEnd', { id }); };
     const guard = setTimeout(done, 3000 + text.length * 110); // segurança: se o Windows não disparar "fim da fala"
     try {
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; u.volume = Math.max(0, Math.min(1, cfg.volume)); const v = pickVoice(); u.rate = Math.max(0.6, Math.min(1.5, cfg.rate || 1));
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.volume = Math.max(0, Math.min(1, cfg.volume)); const v = pickVoice(); u.rate = Math.max(0.6, Math.min(1.5, cfg.rate || 1));
       if (v) u.voice = v; u.onend = done; u.onerror = done; speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch { done(); }
   }

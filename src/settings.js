@@ -4,15 +4,15 @@ const fs = require('fs'); const path = require('path'); const { EventEmitter } =
 const { DEFAULTS: PROFILE_DEFAULTS } = require('./profiles');
 const DEFAULTS = {
   version: 1,
-  name: 'Zeus', aliases: [],
+  name: 'Assistant Lago', aliases: ['Lago', 'Assistant'],
   gemini: { balance: true, modelChat: 'gemini-2.5-flash', modelTranscribe: 'gemini-2.5-flash-lite', modelsV: 2, modelTts: 'gemini-2.5-flash-preview-tts', baseUrl: 'https://generativelanguage.googleapis.com', news: true, refine: true, off: true },
-  voice: { listening: false, speak: true, engine: 'edge', edgeVoice: 'pt-BR-FranciscaNeural', piperVoice: 'faber', quiet: false, quietOnGame: false, shortSpeech: true, standby: false, stopMode: 'standby', startPhrase: 'começar', stopPhrase: 'descansar', rate: 1, winVoice: '', voiceName: 'Kore', followUpSec: 8, sensitivity: 'media', micId: '', outId: '', chime: true, volume: 1, maxPerMinute: 12, maxIdleSec: 7, stt: 'auto', denoise: 'medio', voiceV: 6 },
+  voice: { listening: false, speak: true, engine: 'edge', edgeVoice: 'fr-FR-DeniseNeural', piperVoice: 'siwis', quiet: false, quietOnGame: false, shortSpeech: true, standby: false, stopMode: 'standby', startPhrase: 'commencer', stopPhrase: 'repos', rate: 1, winVoice: '', voiceName: 'Kore', followUpSec: 8, sensitivity: 'media', micId: '', outId: '', chime: true, volume: 1, maxPerMinute: 12, maxIdleSec: 7, stt: 'auto', denoise: 'medio', voiceV: 6 },
   ui: { lastTab: 'inicio', lastSubs: {}, rememberTab: true, dimWhenIdle: true, adaptive: true, autoGrow: true, dock: false, dockTab: 'notas', orbX: null, orbY: null, orbSize: 64, snap: true, hints: {}, lite: false, accent: '#00e5ff', compact: { w: 900, h: 506 }, full: null },
   system: { autostart: true, startHidden: true, confirmDanger: true, hotkeyTalk: 'Ctrl+Alt+Z', hotkeyMute: 'Ctrl+Alt+M', hotkeyBoost: 'Ctrl+Alt+B', hotkeyDock: 'Ctrl+Alt+J', city: '', icsUrl: '', mediaVideo: 'player', mediaMusic: 'player', internalV: 1, duck: true },
   search: { mode: 'auto' },
   ai: { provider: 'auto', fallback: true, searchGemini: true, groqModel: 'openai/gpt-oss-20b', orModel: 'google/gemma-4-31b-it:free', ollamaDir: '', ollamaDirApplied: '', ollamaAppInDir: false, ollamaAppDir: '', omniOn: false, omniUrl: 'http://127.0.0.1:20128/v1', omniModel: '' },
   ollama: { url: 'http://127.0.0.1:11434', model: '' },
-  info: { topics: ['brasil', 'tecnologia'], quotes: ['USD', 'EUR', 'GBP', 'BTC', 'ETH', 'ARS'] },
+  info: { topics: ['france', 'technologie'], quotes: ['USD', 'EUR', 'GBP', 'BTC', 'ETH', 'CHF'] },
   home: { url: '' },
   apps: [], customCommands: [],
   gamer: { auto: false, processes: ['cod.exe', 'ModernWarfare.exe', 'cs2.exe', 'VALORANT-Win64-Shipping.exe', 'FortniteClient-Win64-Shipping.exe', 'GTA5.exe', 'LeagueClient.exe'], freeRam: true, closeApps: [], powerPlan: false },
@@ -49,7 +49,7 @@ class Settings extends EventEmitter {
     try { this.secrets = JSON.parse(fs.readFileSync(this.sfile, 'utf8')); } catch { this.secrets = {}; }
     if (raw && !(raw.gemini && raw.gemini.modelsV === 2)) { const d = DEFAULTS.gemini; Object.assign(this.data.gemini, { modelChat: d.modelChat, modelTranscribe: d.modelTranscribe, modelTts: d.modelTts, modelsV: 2 }); this.data.voice.maxPerMinute = DEFAULTS.voice.maxPerMinute; } // v1.1.2: volta aos modelos estáveis
     if (raw && !(raw.voice && raw.voice.voiceV >= 5)) { const keep = raw.voice && raw.voice.engine === 'gemini' && raw.voice.voiceV >= 3; this.data.voice.engine = keep ? 'gemini' : 'edge'; this.data.voice.voiceV = 5; } // v1.6: voz neural online (estilo Alexa) por padrão; Piper e Windows ficam de reserva
-    if (raw && !(raw.system && raw.system.internalV === 1)) { this.data.system.mediaVideo = 'player'; this.data.system.mediaMusic = 'player'; this.data.system.internalV = 1; } // v1.6.3: tudo abre/toca dentro do Zeus; navegador só quando você pedir
+    if (raw && !(raw.system && raw.system.internalV === 1)) { this.data.system.mediaVideo = 'player'; this.data.system.mediaMusic = 'player'; this.data.system.internalV = 1; } // v1.6.3: tudo abre/toca dentro do Assistant Lago; navegador só quando você pedir
     if (raw && !(raw.voice && raw.voice.voiceV >= 6)) { this.data.voice.voiceV = 6; if (!this.hasSecret('groq')) this.data.voice.listening = false; } // v1.14: voz agora usa o Groq (grátis); sem a chave começa desligada
     if (this.data.voice.engine === 'gemini') this.data.voice.engine = 'edge'; // v1.14: Gemini desativado
     if (/gemini/.test(String((this.data.ai || {}).provider || ''))) this.data.ai.provider = 'auto';

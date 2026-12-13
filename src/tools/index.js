@@ -31,7 +31,7 @@ function buildTools(d) {
     { confirmWhen: (a) => (['desligar', 'reiniciar', 'hibernar'].includes(a.acao) ? `Quer mesmo ${a.acao === 'desligar' ? 'desligar' : a.acao === 'reiniciar' ? 'reiniciar' : 'hibernar'} o computador${a.minutos ? ' em ' + a.minutos + ' minutos' : ' agora'}?` : null) });
   def('volume', 'Controla o volume do Windows.', obj({ acao: S('Ação', { enum: ['definir', 'subir', 'descer', 'mudo'] }), valor: N('0-100 (percentual, ou passo) ou true/false para mudo') }, ['acao']), (a) => sys.volume(a.acao, a.valor));
   def('brilho', 'Controla o brilho da tela (notebooks).', obj({ acao: S('Ação', { enum: ['definir', 'subir', 'descer'] }), valor: N('0-100') }, ['acao']), (a) => sys.brightness(a.acao, a.valor));
-  def('captura_tela', 'Tira um print da tela e salva em Imagens/Zeus.', obj(), async () => { const p = await d.screenshot(); return p ? { ok: true, message: 'Print salvo em ' + p } : { ok: false, message: 'Não consegui capturar a tela.' }; });
+  def('captura_tela', 'Tira um print da tela e salva em Imagens/Assistant Lago.', obj(), async () => { const p = await d.screenshot(); return p ? { ok: true, message: 'Print salvo em ' + p } : { ok: false, message: 'Não consegui capturar a tela.' }; });
   def('janelas', 'Controla janelas do Windows.', obj({ acao: S('Ação', { enum: ['minimizar_tudo', 'restaurar', 'trocar'] }) }, ['acao']), (a) => sys.windows(a.acao));
   def('abrir_app', 'Abre um programa instalado (ex.: calculadora, Filmora, Steam).', obj({ nome: S('Nome do programa') }, ['nome']), async (a) => { const r = await sys.openApp(a.nome, cfg().apps); if (r && r.ok === false) { const { resolveSite } = require('../sites'); const st = resolveSite(a.nome); if (st && st.url) { await d.openExternal(st.url); return { ok: true, message: `Não achei o programa ${a.nome} instalado, então abri o site.` }; } } return r; });
 
@@ -50,7 +50,7 @@ function buildTools(d) {
       // 1) modo "sem IA": só fontes abertas (Wikipédia); se não houver artigo, abre a pesquisa exata no navegador
       if (mode === 'semia') { const r = await wiki(); return r || browser('Não achei um artigo sobre isso na Wikipédia. '); }
       // 2) IAs na ordem do momento (Gemini com pesquisa na web na frente; Groq/OpenRouter/IA local respondem com a Wikipédia como apoio)
-      const w0 = await wiki(); const r = await askAny(ctx(), `Pesquise na internet e responda de forma direta e curta (no máximo 4 frases), em português do Brasil: ${q}`, { grounded: true, context: w0 && w0.data ? w0.data.text : '', system: 'Você é um assistente de voz. Responda em texto simples, sem markdown, sem listas e sem URLs.' });
+      const w0 = await wiki(); const r = await askAny(ctx(), `Cherche sur Internet et réponds de façon directe et courte (4 phrases maximum), en français : ${q}`, { grounded: true, context: w0 && w0.data ? w0.data.text : '', system: 'Tu es un assistant vocal. Réponds en texte simple, sans markdown, sans listes et sans URL.' });
       if (r.ok) return { ok: true, message: r.text };
       // 4) fontes abertas / navegador
       return (await wiki()) || browser('Sem IA disponível e sem artigo na Wikipédia. ');
@@ -59,7 +59,7 @@ function buildTools(d) {
     async (a) => {
       if (a.modo === 'canal') {
         const u = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(a.consulta) + '&sp=EgIQAg%253D%253D'; let direct = null;
-        try { const r = await d.fetch(u.replace('%253D', '%3D'), { headers: { 'accept-language': 'pt-BR,pt;q=0.9', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36' } }); const h = await r.text(); const i = h.indexOf('"channelRenderer"'); if (i >= 0) direct = (h.slice(i, i + 6000).match(/"canonicalBaseUrl":"(\/(?:@|channel\/|c\/|user\/)[^"]+)"/) || [])[1] || null; } catch {}
+        try { const r = await d.fetch(u.replace('%253D', '%3D'), { headers: { 'accept-language': 'fr-FR,fr;q=0.9', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36' } }); const h = await r.text(); const i = h.indexOf('"channelRenderer"'); if (i >= 0) direct = (h.slice(i, i + 6000).match(/"canonicalBaseUrl":"(\/(?:@|channel\/|c\/|user\/)[^"]+)"/) || [])[1] || null; } catch {}
         await d.openExternal(direct ? 'https://www.youtube.com' + direct : u.replace('%253D', '%3D')); return { ok: true, message: direct ? `Abrindo o canal ${a.consulta}.` : `Procurando o canal "${a.consulta}" no YouTube.` };
       }
       const modo = a.modo === 'musica' ? 'musica' : 'video'; // 1.14: sem player interno (SpotTube saiu); tudo abre no navegador
@@ -109,12 +109,12 @@ function buildTools(d) {
   });
   def('area_de_transferencia', 'Resume, traduz ou explica o texto que o usuário copiou (Ctrl+C).', obj({ acao: S('Ação', { enum: ['resumir', 'traduzir', 'explicar'] }), idioma: S('Idioma de destino') }, ['acao']), async (a) => {
     const txt = (d.clipboard.read() || '').trim(); if (!txt) return { ok: false, message: 'Não há texto copiado.' };
-    const p = { resumir: 'Resuma em poucas frases', traduzir: `Traduza para ${a.idioma || 'português'}`, explicar: 'Explique de forma simples' }[a.acao] || 'Resuma';
+    const p = { resumir: 'Résume en quelques phrases', traduzir: `Traduis en ${a.idioma || 'français'}`, explicar: 'Explique simplement' }[a.acao] || 'Résume';
     const r = await askAny(ctx(), `${p} o texto a seguir. Responda em texto simples, sem markdown.\n\n${txt.slice(0, 8000)}`); return r.ok ? { ok: true, message: r.text } : { ok: false, message: 'Preciso de uma IA para isso. Cole uma chave (Groq, OpenRouter ou Gemini) em IAs.' };
   });
   def('resumo_do_dia', 'Resumo do dia: data, clima, lembretes e notícias.', obj(), async () => d.dailySummary());
   def('hora_data', 'Informa a hora ou a data atual.', obj({ tipo: S('hora ou data', { enum: ['hora', 'data'] }) }), (a) => {
-    const n = new Date(); return { ok: true, message: a.tipo === 'data' ? 'Hoje é ' + n.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'São ' + n.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' e ').replace(/ e 00$/, ' em ponto') + '.' };
+    const n = new Date(); return { ok: true, message: a.tipo === 'data' ? 'Hoje é ' + n.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'São ' + n.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' e ').replace(/ e 00$/, ' em ponto') + '.' };
   });
   def('rotina', 'Executa uma rotina personalizada cadastrada pelo usuário.', obj({ nome: S('Nome da rotina') }, ['nome']), (a) => d.runRoutine(a.nome));
 
@@ -167,13 +167,13 @@ function buildTools(d) {
     async (a) => { try { return await d.ha.act(a.acao, a.dispositivo); } catch (e) { return { ok: false, message: e.message }; } });
   def('olhar_tela', 'Olha para a tela do computador e responde uma pergunta sobre o que está nela (ex.: "o que é esse erro?", "resume o que estou lendo").', obj({ pergunta: S('O que o usuário quer saber sobre a tela') }),
     async (a) => { if (!d.gemini.hasKey()) return { ok: false, message: 'Olhar a tela usa o Gemini, que está desativado nesta versão.' }; const b64 = await d.screenshotB64(); if (!b64) return { ok: false, message: 'Não consegui capturar a tela.' };
-      const t = await d.gemini.askImage(`${a.pergunta || 'Descreva o que está na tela e o que posso fazer a seguir.'}\nResponda em português do Brasil, em no máximo 4 frases, texto simples, para ser lido em voz alta.`, b64); return { ok: true, message: t || 'Não consegui entender a tela.' }; });
-  def('modo_silencioso', 'Liga/desliga o modo silencioso: o Zeus continua obedecendo, mas só mostra as respostas em texto (sem falar).', obj({ ativar: { type: 'boolean' } }, ['ativar']),
+      const t = await d.gemini.askImage(`${a.pergunta || 'Décris ce qui est à l’écran et ce que je peux faire ensuite.'}\nRéponds en français, en 4 phrases maximum, texte simple, pour être lu à voix haute.`, b64); return { ok: true, message: t || 'Je n’ai pas réussi à comprendre l’écran.' }; });
+  def('modo_silencioso', 'Liga/desliga o modo silencioso: o Assistant Lago continua obedecendo, mas só mostra as respostas em texto (sem falar).', obj({ ativar: { type: 'boolean' } }, ['ativar']),
     (a) => { d.setQuiet(a.ativar); return { ok: true, message: a.ativar ? 'Modo silencioso ligado. Vou responder só por texto.' : 'Voltei a falar.' }; });
   def('tecla_midia', 'Controla qualquer player do Windows com as teclas de mídia (tocar/pausar, próxima, anterior, parar).', obj({ tecla: S('Tecla', { enum: ['tocar_pausar', 'proxima', 'anterior', 'parar'] }) }, ['tecla']), (a) => sys.mediaKey(a.tecla));
 
   // ---------- interface
-  def('interface', 'Controla o próprio Zeus: minimizar/maximizar painel, abrir/fechar painel, silenciar microfone (privacidade), calar a voz.', obj({ acao: S('Ação', { enum: ['minimizar', 'maximizar', 'abrir_painel', 'fechar_painel', 'abrir_ajustes', 'abrir_aba', 'mudo_mic', 'calar'] }), valor: { type: 'boolean' }, aba: S('Aba para abrir', { enum: ['inicio', 'player', 'spottube', 'clima', 'noticias', 'cotacoes', 'limpeza', 'otimizar', 'desinstalar', 'inicializacao', 'drivers', 'foco', 'sistema', 'celular', 'rotinas', 'perfis', 'notas', 'lembretes', 'ferramentas', 'ia', 'historico', 'ajustes'] }) }, ['acao']), async (a) => d.ui.action(a.acao, a.acao === 'abrir_aba' ? a.aba : a.valor));
+  def('interface', 'Controla o próprio Assistant Lago: minimizar/maximizar painel, abrir/fechar painel, silenciar microfone (privacidade), calar a voz.', obj({ acao: S('Ação', { enum: ['minimizar', 'maximizar', 'abrir_painel', 'fechar_painel', 'abrir_ajustes', 'abrir_aba', 'mudo_mic', 'calar'] }), valor: { type: 'boolean' }, aba: S('Aba para abrir', { enum: ['inicio', 'player', 'spottube', 'clima', 'noticias', 'cotacoes', 'limpeza', 'otimizar', 'desinstalar', 'inicializacao', 'drivers', 'foco', 'sistema', 'celular', 'rotinas', 'perfis', 'notas', 'lembretes', 'ferramentas', 'ia', 'historico', 'ajustes'] }) }, ['acao']), async (a) => d.ui.action(a.acao, a.acao === 'abrir_aba' ? a.aba : a.valor));
   require('./extra')(def, d, { S, N, obj });
   require('./x110')(def, d, { S, N, obj });
   require('./x111')(def, d, { S, N, obj });

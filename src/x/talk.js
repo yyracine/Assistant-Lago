@@ -41,11 +41,11 @@ function reply(a, ctx = {}) {
     case 'amor': return pick(['Que fofo! Eu também gosto muito de ajudar você.', 'Fico feliz com o carinho! Conte comigo.']);
     case 'desculpa': return pick(['Sem problemas!', 'Tudo bem, não precisa se desculpar.']);
     case 'parabens': return pick(['Parabéns! Você merece.', 'Muito bem! Comemore bastante.']);
-    case 'quem_sou': return `Eu sou o ${ctx.name || 'Zeus'}, seu assistente de voz para o Windows, criado pela Xerife Tech.`;
+    case 'quem_sou': return `Eu sou o ${ctx.name || 'Assistant Lago'}, seu assistente de voz para o Windows, criado pela Xerife Tech.`;
     case 'criador': return 'Fui criado pela Xerife Tech, do canal Xerife Tech no YouTube.';
     case 'funcao': return 'Eu abro programas e sites, abro músicas e vídeos no YouTube, controlo o volume e o brilho, faço contas, converto arquivos, anoto lembretes e tarefas, mostro o clima e as notícias, limpo e otimizo o computador, e muito mais. É só pedir.';
     case 'idade': return 'Sou um assistente digital, então não tenho idade, mas estou sempre sendo atualizado.';
-    case 'nome_dado': return `Meu nome é ${ctx.name || 'Zeus'}. Você pode mudar nos ajustes ou dizendo: muda seu nome para outro.`;
+    case 'nome_dado': return `Meu nome é ${ctx.name || 'Assistant Lago'}. Você pode mudar nos ajustes ou dizendo: muda seu nome para outro.`;
     case 'sentimento': return 'Eu não sinto como as pessoas, mas gosto de ajudar. E você, como está se sentindo?';
     case 'inteligente': return 'Faço o que posso! Quando preciso de mais, uso uma IA. É só pedir.';
     case 'piada': return pick(JOKES); case 'curiosidade': return pick(FACTS); case 'frase': return pick(QUOTES); case 'conselho': return pick(ADVICE);
@@ -66,7 +66,7 @@ function reply(a, ctx = {}) {
     case 'bissexto': { const y = Number(a.ano) || now.getFullYear(); const b = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; return `${y} ${b ? 'é' : 'não é'} um ano bissexto.`; }
     case 'signo': return `Quem nasce em ${a.dia} de ${MESES[(a.mes || 1) - 1]} é do signo de ${signo(Number(a.dia), Number(a.mes))}.`;
     case 'idade_calc': { const y = Number(a.ano); if (!y) return 'Em que ano você nasceu?'; let n = now.getFullYear() - y; if (a.mes && (now.getMonth() + 1 < a.mes || (now.getMonth() + 1 === a.mes && now.getDate() < (a.dia || 1)))) n--; return `Você tem ${n} anos.`; }
-    case 'hora_mundo': { try { const s = new Intl.DateTimeFormat('pt-BR', { timeZone: a.zona, hour: '2-digit', minute: '2-digit' }).format(now); return `Em ${a.cidade} são ${s}.`; } catch { return 'Não conheço o fuso horário dessa cidade.'; } }
+    case 'hora_mundo': { try { const s = new Intl.DateTimeFormat('fr-FR', { timeZone: a.zona, hour: '2-digit', minute: '2-digit' }).format(now); return `Em ${a.cidade} são ${s}.`; } catch { return 'Não conheço o fuso horário dessa cidade.'; } }
     case 'tabuada': { const n = Math.trunc(v); if (!isFinite(n)) return 'De qual número?'; const o = []; for (let i = 1; i <= 10; i++) o.push(`${n} vezes ${i} é ${n * i}`); return `Tabuada do ${n}: ${o.join('; ')}.`; }
     case 'fatorial': { const n = Math.trunc(v); if (!(n >= 0 && n <= 170)) return 'Só calculo fatorial de zero a cento e setenta.'; let r = 1n; for (let i = 2n; i <= BigInt(n); i++) r *= i; const s = r.toString(); return `O fatorial de ${n} é ${s.length > 40 ? s[0] + ',' + s.slice(1, 6) + ' vezes dez elevado a ' + (s.length - 1) : s}.`; }
     case 'primo': { const n = Math.trunc(v); return `${n} ${isPrime(n) ? 'é' : 'não é'} um número primo.`; }

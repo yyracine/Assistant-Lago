@@ -1,7 +1,7 @@
 'use strict';
 const { why } = require('./http');
 // IAs de texto na nuvem com API compatível com a da OpenAI: Groq e OpenRouter (ambos com plano grátis).
-// Servem de "cérebro" do Zeus para economizar a cota do Gemini. O Gemini continua com a escuta, a voz e a pesquisa na web.
+// Servem de "cérebro" do Assistant Lago para economizar a cota do Gemini. O Gemini continua com a escuta, a voz e a pesquisa na web.
 const PROVIDERS = {
   groq: { name: 'Groq', base: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-20b', field: 'groqModel', keyUrl: 'https://console.groq.com/keys', presets: ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] },
   openrouter: { name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'google/gemma-4-31b-it:free', field: 'orModel', keyUrl: 'https://openrouter.ai/settings/keys', presets: ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-super-vl:free', 'meta/muse-ember-1.1:free', 'google/gemma-4-26b-a4b-it:free'] },
@@ -26,7 +26,7 @@ class CloudAI {
   coolLeft(id) { return Math.max(0, (this.cool[id] || 0) - Date.now()); }
   _headers(id) {
     const h = { 'content-type': 'application/json' }; if (this.key(id)) h.authorization = 'Bearer ' + this.key(id);
-    if (id === 'openrouter') { h['HTTP-Referer'] = 'https://www.youtube.com/@xerifetech'; h['X-Title'] = 'Zeus'; }
+    if (id === 'openrouter') { h['HTTP-Referer'] = 'https://www.youtube.com/@xerifetech'; h['X-Title'] = 'Assistant Lago'; }
     return h;
   }
   _err(id, status, text, retryAfter) {
@@ -109,8 +109,8 @@ class CloudAI {
   }
   // 1.14: reconhecimento de voz grátis pelo Groq (Whisper). wavB64 = áudio WAV 16 kHz em base64.
   canHear() { return !!this.key('groq') && !(this.coolLeft('groq-stt') > 0); }
-  async transcribe(wavB64, name = 'Zeus', timeout = 12000, lang = 'pt') {
-    if (!this.key('groq')) throw new CloudError('Para conversar por voz, cole a chave grátis do Groq em Ajustes → IAs e chaves.', 401, 'groq');
+  async transcribe(wavB64, name = 'Assistant Lago', timeout = 12000, lang = 'fr') {
+    if (!this.key('groq')) throw new CloudError('Pour parler à la voix, collez la clé gratuite de Groq dans Réglages → IA et clés.', 401, 'groq');
     const fd = new FormData(); fd.append('file', new Blob([Buffer.from(wavB64, 'base64')], { type: 'audio/wav' }), 'fala.wav');
     fd.append('model', 'whisper-large-v3-turbo'); if (lang) fd.append('language', lang); // vazio = o Whisper descobre o idioma sozinho fd.append('response_format', 'json'); fd.append('temperature', '0');
     fd.append('prompt', `${name}, oi ${name}.`); // ajuda o Whisper a escrever o nome do assistente certo
